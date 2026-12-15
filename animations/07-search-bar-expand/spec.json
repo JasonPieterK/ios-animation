@@ -15,5 +15,6 @@
     "fieldTextFadeStart": 0.3,
     "pillFadeStart": 0.3,
     "xStartScale": 0.6
-  }
+  },
+  "confidence": {}
 }

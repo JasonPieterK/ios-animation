@@ -20,5 +20,6 @@
       "fractionThreshold": 0.4,
       "velocityDpPerSec": 700
     }
-  }
+  },
+  "confidence": {}
 }

@@ -1,0 +1,32 @@
+{
+  "code": "ANIM-11",
+  "id": "11-pull-to-refresh",
+  "name": "Pull To Refresh \u00b7 Rubber Band",
+  "source_video": "research: Apple UIRefreshControl docs, Stack Overflow/open-source thresholds (50-98 pt scaled with view height); no video",
+  "android_entry": "android-compose/PullToRefresh.kt::PullToRefreshBox",
+  "values": {
+    "dragResistance": 0.5,
+    "thresholdDp": 80,
+    "holdOffsetDp": 60,
+    "maxPullDp": 160,
+    "spinnerDp": 20,
+    "spinnerStrokeDp": 2.5,
+    "spinnerPeriodMs": 1000,
+    "minRefreshMs": 600,
+    "spring": {
+      "dampingRatio": 1.0,
+      "stiffness": 300
+    }
+  },
+  "confidence": {
+    "dragResistance": "estimated",
+    "thresholdDp": "estimated",
+    "holdOffsetDp": "estimated",
+    "maxPullDp": "estimated",
+    "spinnerDp": "estimated",
+    "spinnerStrokeDp": "estimated",
+    "spinnerPeriodMs": "measured",
+    "minRefreshMs": "estimated",
+    "spring": "estimated"
+  }
+}

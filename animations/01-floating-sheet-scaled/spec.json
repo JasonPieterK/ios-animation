@@ -21,5 +21,6 @@
       "velocityDpPerSec": 700
     },
     "behindColor": "#000000"
-  }
+  },
+  "confidence": {}
 }

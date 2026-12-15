@@ -19,5 +19,6 @@
     },
     "closeTweenMs": 180,
     "surfaceColor": "#F2FFFFFF"
-  }
+  },
+  "confidence": {}
 }
