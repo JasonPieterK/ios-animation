@@ -1,6 +1,7 @@
 <!doctype html><meta charset=utf-8><title>%%TITLE%%</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>%%CSS%%</style>
+<nav id=nav>%%NAV%%</nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
 <span class=chip>%%CODE%%</span><h1>%%NAME%%</h1><p>%%SUMMARY%%</p>
@@ -12,3 +13,4 @@
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
 <script>window.SPEC=%%SPEC%%</script><script src=preview.js></script>
+<script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

@@ -86,12 +86,17 @@ CSS = open(f"{R}/tools/preview.css").read()
 shell = open(f"{R}/tools/preview_shell.html").read()
 os.makedirs(f"{R}/previews", exist_ok=True)
 w("previews/preview.js", open(f"{R}/tools/preview.src.js").read())
-for a in C:
+for i, a in enumerate(C):
     spec = dict(code=a['code'], id=a['folder'], name=a['name'], values=a['values'])
+    pv = C[i-1] if i > 0 else None; nx = C[i+1] if i < len(C)-1 else None
+    nav = ('<a class=all href=index.html>☰ All animations</a>'
+           + (f'<a class=prev href="{pv["folder"]}.html">‹ {pv["code"]}</a>' if pv else '<a class="prev off">‹ Prev</a>')
+           + f'<span class=mid>{a["code"]} · {i+1} of {len(C)} · ← → keys</span>'
+           + (f'<a class=next href="{nx["folder"]}.html">{nx["code"]} ›</a>' if nx else '<a class="next off">Next ›</a>'))
     page = (shell.replace("%%TITLE%%", f"{a['code']} · {a['name']}").replace("%%CODE%%", a['code']).replace("%%NAME%%", html.escape(a['name']))
             .replace("%%SUMMARY%%", html.escape(a['summary'])).replace("%%TRIGGER%%", html.escape(a['trigger']))
             .replace("%%PROMPT%%", html.escape(a['prompt'])).replace("%%FOLDER%%", a['folder'])
-            .replace("%%CSS%%", CSS).replace("%%SPEC%%", json.dumps(spec)))
+            .replace("%%NAV%%", nav).replace("%%CSS%%", CSS).replace("%%SPEC%%", json.dumps(spec)))
     w(f"previews/{a['folder']}.html", page)
 cards = "".join(f'<a href="{a["folder"]}.html"><div class=c><iframe src="{a["folder"]}.html?mini" loading=lazy></iframe></div><b><i>{a["code"]}</i> {html.escape(a["name"])}</b></a>' for a in C)
 w("previews/index.html", f"""<!doctype html><meta charset=utf-8><title>iOS animation previews</title>
