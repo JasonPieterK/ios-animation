@@ -11,6 +11,7 @@ Tell your agent the **code**. Example: *"Build ANIM-03 on the chat top bar."* Ag
 | `ANIM-05` | Push Navigation · Slide | `05-push-navigation-slide` | List to detail (a session, a task, a message). |
 | `ANIM-06` | Sidebar · Reveal | `06-sidebar-reveal` | Main navigation: Projects, Code, Artifacts, Recents. |
 | `ANIM-07` | Search Bar · Expand | `07-search-bar-expand` | Sessions or chat list: search plus 'New session' pill at the bottom. |
+| `ANIM-08` | Sidebar · Scaled Card | `08-sidebar-scaled-card` | Workspace or channel switcher (Everything, channels, folders, New channel). |
 
 ## ANIM-01 · Floating Sheet · Scaled Page
 
@@ -157,6 +158,28 @@ Column(Modifier.fillMaxSize()) {
     ExpandingSearchBar(expanded, { expanded = it }, query, { query = it }) {
         Button(onClick = { /* new session */ }) { Text("New session") }
     }
+}
+```
+
+## ANIM-08 · Sidebar · Scaled Card
+
+**Where to put it**
+- Workspace or channel switcher (Everything, channels, folders, New channel).
+- Main navigation on dark-themed apps where a flat slide would look heavy.
+- Any sidebar where the page should feel like a card lifted off the background.
+
+**Prompt to copy**
+> Build ANIM-08 (Sidebar · Scaled Card) as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.
+
+**Wiring**
+```kotlin
+val state = rememberSidebarCardState()
+SidebarCardHost(
+    state,
+    sidebarHeader = { WorkspaceTitle() },
+    sidebarContent = { ChannelList(onChannelClick = { scope.launch { state.close() } }) },
+) {
+    ChatScreen(onMenuClick = { scope.launch { state.open() } })
 }
 ```
 

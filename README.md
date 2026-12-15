@@ -11,6 +11,7 @@ Specs and Android (Jetpack Compose) reference code that copy the **motion** of n
 | `ANIM-05` | [Push Navigation · Slide](animations/05-push-navigation-slide/SPEC.md) | `animations/05-push-navigation-slide/` | [preview](previews/05-push-navigation-slide.html) |
 | `ANIM-06` | [Sidebar · Reveal](animations/06-sidebar-reveal/SPEC.md) | `animations/06-sidebar-reveal/` | [preview](previews/06-sidebar-reveal.html) |
 | `ANIM-07` | [Search Bar · Expand](animations/07-search-bar-expand/SPEC.md) | `animations/07-search-bar-expand/` | [preview](previews/07-search-bar-expand.html) |
+| `ANIM-08` | [Sidebar · Scaled Card](animations/08-sidebar-scaled-card/SPEC.md) | `animations/08-sidebar-scaled-card/` | [preview](previews/08-sidebar-scaled-card.html) |
 
 Tell an agent: **"Build ANIM-03 on the chat top bar."** See `USAGE.md` for where each one goes and prompts to copy.
 

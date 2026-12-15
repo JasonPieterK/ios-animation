@@ -100,10 +100,10 @@ for i, a in enumerate(C):
     w(f"previews/{a['folder']}.html", page)
 cards = "".join(f'<a href="{a["folder"]}.html"><div class=c><iframe src="{a["folder"]}.html?mini" loading=lazy></iframe></div><b><i>{a["code"]}</i> {html.escape(a["name"])}</b></a>' for a in C)
 w("previews/index.html", f"""<!doctype html><meta charset=utf-8><title>iOS animation previews</title>
-<meta name="claude:search" content="Gallery of seven interactive iOS-style animation previews in phone mockups: floating and docked bottom sheets, context menu, push navigation, sidebar and search bar. Tap a card to open one, press its buttons, drag, slow it down and tune values.">
+<meta name="claude:search" content="Gallery of interactive iOS-style animation previews in phone mockups: floating and docked bottom sheets, context menu, push navigation, sidebars and search bar. Tap a card to open one, press its buttons, drag, slow it down and tune values.">
 <style>body{{margin:0;padding:28px;font:14px system-ui;background:#eceae6;color:#222}}h1{{font-size:22px;margin:0 0 4px}}p{{color:#666;margin:0 0 20px}}
 .g{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}}a{{text-decoration:none;color:inherit}}
 .c{{height:470px;overflow:hidden;border-radius:20px;background:#e3e1dc;position:relative}}iframe{{width:430px;height:940px;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none;position:absolute;left:50%;margin-left:-215px;}}
 b{{display:block;margin-top:8px}}i{{font-style:normal;background:#222;color:#fff;border-radius:6px;padding:2px 7px;margin-right:6px;font-size:12px}}</style>
-<h1>iOS animation previews</h1><p>Click a card to open an interactive phone. Tell your agent the code (ANIM-01 to ANIM-07).</p><div class=g>{cards}</div>""")
+<h1>iOS animation previews</h1><p>Click a card to open an interactive phone. Tell your agent the code (for example ANIM-08).</p><div class=g>{cards}</div>""")
 print("built", len(C))

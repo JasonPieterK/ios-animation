@@ -135,6 +135,23 @@
       sc.style.transform = `translateX(${-V.sidebarParallax * W * (1 - p)}px)`; dim.style.opacity = V.sidebarDim * (1 - p); cover.style.display = p > 0.5 ? 'block' : 'none'; };
   };
 
+
+  scenes['08-sidebar-scaled-card'] = () => {
+    const back = el('', { position: 'absolute', inset: 0, background: V.sidebarColor }, phone);
+    el('', { position: 'absolute', top: '62px', left: '20px', font: '600 20px system-ui', color: '#eee' }, back).textContent = 'Workspace';
+    const list = el('', { position: 'absolute', inset: 0 }, back);
+    ['Everything', 'analytics', 'cloveai', 'otter', 'New channel'].forEach((t, i) => { const r = el('u', { position: 'absolute', left: '12px', width: '280px', top: 120 + i * 54 + 'px', height: '44px', borderRadius: '12px', background: i === 0 ? '#2a2a2a' : 'transparent', display: 'flex', alignItems: 'center', gap: '12px', padding: '0 12px', font: '16px system-ui', color: '#eee' }, list); el('', { width: '20px', height: '20px', borderRadius: '5px', background: '#ffffff44' }, r); r.append(t); r.addEventListener('click', () => close()); });
+    const pg = page(phone, { background: '#151515', transformOrigin: '0 50%' }); header(pg, 'Chat', { t: '☰', f: () => (isOpen() ? close() : open()) }, null);
+    pg.querySelectorAll('div').forEach((d) => { if (d.style.color === 'rgb(34, 34, 34)') d.style.color = '#eee'; });
+    rows(pg, 8, 120); pg.querySelectorAll('div').forEach((d) => { if (d.style.background === 'rgb(235, 233, 229)') d.style.background = '#262626'; });
+    const cover = el('', { position: 'absolute', inset: 0, display: 'none' }, pg); cover.addEventListener('click', () => close());
+    const travel = V.pageOffsetFraction * W; let p0 = 0;
+    drag(pg, () => { p0 = sp.x; }, (dx) => { sp.manual = true; sp.x = clamp(p0 + dx / travel); sp.v = 0; }, (vx) => { (vx > V.flingVelocityDpPerSec || (sp.x > 0.5 && vx > -V.flingVelocityDpPerSec)) ? open(vx / travel) : close(vx / travel); });
+    return (p) => { pg.style.transform = `translateX(${p * travel}px) scale(${lerp(1, V.pageScale, p)})`; pg.style.borderRadius = V.pageCornerDp * clamp(p) + 'px';
+      pg.style.boxShadow = p > 0.001 ? `0 0 0 ${V.borderDp}px #ffffff1f` : 'none';
+      list.style.opacity = clamp((p - V.contentFadeStart) / (1 - V.contentFadeStart)); list.style.transform = `translateX(${-V.contentSlideDp * (1 - p)}px)`; cover.style.display = p > 0.5 ? 'block' : 'none'; };
+  };
+
   scenes['07-search-bar-expand'] = () => {
     const pg = page(phone); header(pg, 'Sessions', null, null); rows(pg, 7, 120);
     const kb = keyboard(phone), bar = el('', { position: 'absolute', left: '16px', right: '16px', height: V.circleDp + 'px' }, phone);

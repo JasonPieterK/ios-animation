@@ -2,7 +2,7 @@
 
 Goal: rebuild iOS-native animations in an Android app (Jetpack Compose) so they feel the same.
 
-The user names an animation by **code**: `ANIM-01` … `ANIM-07` (see `README.md`). Example: "Build ANIM-03 on the chat top bar."
+The user names an animation by **code**: `ANIM-01`, `ANIM-02`, … (full list in `README.md`). Example: "Build ANIM-03 on the chat top bar."
 
 1. Find the folder for the code in `README.md` → `animations/<folder>/SPEC.md`. It is the source of truth.
 2. Read `USAGE.md` for where that animation goes and an example wiring. If the user did not say where, ask once, or pick the first example placement.
@@ -14,6 +14,6 @@ The user names an animation by **code**: `ANIM-01` … `ANIM-07` (see `README.md
 8. Animate with `graphicsLayer` (no recomposition or layout per frame).
 9. Do not change values silently. To tune: edit `catalog.json`, run `python3 tools/build.py` (regenerates SPEC.md, spec.json, USAGE.md, README table, previews). Do not hand-edit generated files.
 10. Check every item in the SPEC's acceptance checklist before reporting done.
-11. New animation: add an entry to `catalog.json` (next code `ANIM-08`…), add `android-compose/` code and a scene in `tools/preview.src.js`, then run the build.
+11. New animation: add an entry to `catalog.json` (next free code), add `android-compose/` code and a scene in `tools/preview.src.js`, then run the build.
 
 Do not stack two sheets. Close one before opening another.
