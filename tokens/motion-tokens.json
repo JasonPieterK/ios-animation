@@ -1,0 +1,26 @@
+{
+  "_note": "Shared primitives. Per-animation values live in each spec.json.",
+  "springs": {
+    "critical": {
+      "dampingRatio": 1.0,
+      "stiffness": 400
+    },
+    "snappy": {
+      "dampingRatio": 0.86,
+      "stiffness": 380
+    },
+    "gentle": {
+      "dampingRatio": 0.9,
+      "stiffness": 420
+    }
+  },
+  "cornerDp": {
+    "device": 40,
+    "card": 36,
+    "menu": 20
+  },
+  "dismiss": {
+    "fractionThreshold": 0.4,
+    "velocityDpPerSec": 700
+  }
+}

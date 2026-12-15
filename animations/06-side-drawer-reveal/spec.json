@@ -1,0 +1,17 @@
+{
+  "id": "06-side-drawer-reveal",
+  "title": "Side drawer: page slides away",
+  "source_video": "ScreenRecording 21-09-20 (3.0 s, 60 fps)",
+  "android_entry": "android-compose/SideDrawer.kt::SideDrawerHost",
+  "values": {
+    "pageOffsetFraction": 0.82,
+    "drawerParallax": 0.25,
+    "drawerDim": 0.2,
+    "pageCornerDp": 40,
+    "spring": {
+      "dampingRatio": 1.0,
+      "stiffness": 420
+    },
+    "flingVelocityDpPerSec": 1200
+  }
+}

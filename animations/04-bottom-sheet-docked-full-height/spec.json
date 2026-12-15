@@ -1,0 +1,18 @@
+{
+  "id": "04-bottom-sheet-docked-full-height",
+  "title": "Docked full-height bottom sheet",
+  "source_video": "ScreenRecording 21-08-47 (6.3 s, 60 fps)",
+  "android_entry": "android-compose/FloatingSheet.kt::SheetStyle.Docked",
+  "values": {
+    "sideInsetDp": 0,
+    "bottomInsetDp": 0,
+    "topCornerDp": 40,
+    "heightFraction": 0.92,
+    "scrimAlpha": 0.25,
+    "spring": {
+      "dampingRatio": 0.9,
+      "stiffness": 450
+    },
+    "backgroundScale": 1.0
+  }
+}

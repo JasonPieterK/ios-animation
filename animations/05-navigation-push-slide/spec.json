@@ -1,0 +1,17 @@
+{
+  "id": "05-navigation-push-slide",
+  "title": "Push navigation (slide from right)",
+  "source_video": "ScreenRecording 21-09-06 (2.35 s, 60 fps)",
+  "android_entry": "android-compose/PushNavigation.kt::PushNavigation",
+  "values": {
+    "rootParallax": 0.3,
+    "rootDim": 0.12,
+    "detailCornerDp": 40,
+    "spring": {
+      "dampingRatio": 1.0,
+      "stiffness": 380
+    },
+    "edgeSwipeStripDp": 20,
+    "popVelocityDpPerSec": 1500
+  }
+}
