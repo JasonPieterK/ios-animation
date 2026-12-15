@@ -18,5 +18,6 @@
     "contentSlideDp": 40,
     "flingVelocityDpPerSec": 1200,
     "sidebarColor": "#000000"
-  }
+  },
+  "confidence": {}
 }

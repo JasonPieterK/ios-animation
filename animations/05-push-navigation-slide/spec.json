@@ -14,5 +14,6 @@
     },
     "edgeSwipeStripDp": 20,
     "popVelocityDpPerSec": 1500
-  }
+  },
+  "confidence": {}
 }

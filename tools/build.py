@@ -9,7 +9,7 @@ w = lambda p, s: open(f"{R}/{p}", "w").write(s)
 for a in C:
     d = f"animations/{a['folder']}"
     spec = dict(code=a['code'], id=a['folder'], name=a['name'], source_video=a['video'],
-                android_entry=f"android-compose/{a['kt']}::{a['entry']}", values=a['values'])
+                android_entry=f"android-compose/{a['kt']}::{a['entry']}", values=a['values'], confidence=a.get('confidence', {}))
     w(f"{d}/spec.json", json.dumps(spec, indent=2))
     L = [f"# {a['code']} · {a['name']}", "",
          f"- **Code:** `{a['code']}`  **Folder:** `animations/{a['folder']}/`",
@@ -23,6 +23,9 @@ for a in C:
     for r in a['timeline']:
         r = list(r) + [""] * (5 - len(r)); L.append("| " + " | ".join(r[:5]) + " |")
     L += ["", "## Values", "", "```json", json.dumps(a['values'], indent=2), "```", "",
+          *( ["## Sources and confidence", "Values marked `estimated` are guesses to tune against a device recording. `documented` = stated by a public source. `measured` = from community or video measurement.", ""]
+             + [f"- [{x.get('what') or x['url']}]({x['url']})" for x in a.get('sources', [])]
+             + ["", "| Value | Confidence |", "|---|---|"] + [f"| `{k}` | {v} |" for k, v in a.get('confidence', {}).items()] + [""] if a.get('confidence') or a.get('sources') else [] ),
           "## Where to use it (examples)"] + [f"- {x}" for x in a['placements']] + [
           "", "## Example prompt", f"> {a['prompt']}", "", "## Example wiring (Compose)", "```kotlin", a['snippet'], "```", "",
           "## Rules for the implementing agent",
@@ -78,7 +81,7 @@ AGENTS.md               rules for coding agents
 
 ## Status
 - Android reference code written, **not compiled** (no Android SDK where it was authored).
-- Numbers are estimated from screen recordings; tune on device.
+- ANIM-01 to ANIM-08: measured from screen recordings. ANIM-09 to ANIM-20: researched from public sources, many values only estimated (see each SPEC.md 'Sources and confidence'). Tune on device or replace with measurements from recordings.
 """)
 
 # previews

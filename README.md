@@ -12,6 +12,18 @@ Specs and Android (Jetpack Compose) reference code that copy the **motion** of n
 | `ANIM-06` | [Sidebar · Reveal](animations/06-sidebar-reveal/SPEC.md) | `animations/06-sidebar-reveal/` | [preview](previews/06-sidebar-reveal.html) |
 | `ANIM-07` | [Search Bar · Expand](animations/07-search-bar-expand/SPEC.md) | `animations/07-search-bar-expand/` | [preview](previews/07-search-bar-expand.html) |
 | `ANIM-08` | [Sidebar · Scaled Card](animations/08-sidebar-scaled-card/SPEC.md) | `animations/08-sidebar-scaled-card/` | [preview](previews/08-sidebar-scaled-card.html) |
+| `ANIM-09` | [Toggle Switch · Thumb Slide](animations/09-toggle-switch/SPEC.md) | `animations/09-toggle-switch/` | [preview](previews/09-toggle-switch.html) |
+| `ANIM-10` | [Segmented Control · Sliding Pill](animations/10-segmented-control/SPEC.md) | `animations/10-segmented-control/` | [preview](previews/10-segmented-control.html) |
+| `ANIM-11` | [Pull To Refresh · Rubber Band](animations/11-pull-to-refresh/SPEC.md) | `animations/11-pull-to-refresh/` | [preview](previews/11-pull-to-refresh.html) |
+| `ANIM-12` | [Large Title · Collapse](animations/12-large-title-collapse/SPEC.md) | `animations/12-large-title-collapse/` | [preview](previews/12-large-title-collapse.html) |
+| `ANIM-13` | [Row · Swipe Actions](animations/13-swipe-actions/SPEC.md) | `animations/13-swipe-actions/` | [preview](previews/13-swipe-actions.html) |
+| `ANIM-14` | [Scroll · Rubber Band](animations/14-rubber-band-overscroll/SPEC.md) | `animations/14-rubber-band-overscroll/` | [preview](previews/14-rubber-band-overscroll.html) |
+| `ANIM-15` | [Alert · Dialog](animations/15-alert-dialog/SPEC.md) | `animations/15-alert-dialog/` | [preview](previews/15-alert-dialog.html) |
+| `ANIM-16` | [Action · Sheet](animations/16-action-sheet/SPEC.md) | `animations/16-action-sheet/` | [preview](previews/16-action-sheet.html) |
+| `ANIM-17` | [Banner · Notification](animations/17-banner-notification/SPEC.md) | `animations/17-banner-notification/` | [preview](previews/17-banner-notification.html) |
+| `ANIM-18` | [Tab Bar · Selection](animations/18-tab-bar-selection/SPEC.md) | `animations/18-tab-bar-selection/` | [preview](previews/18-tab-bar-selection.html) |
+| `ANIM-19` | [Sheet · Detents](animations/19-sheet-detents/SPEC.md) | `animations/19-sheet-detents/` | [preview](previews/19-sheet-detents.html) |
+| `ANIM-20` | [Picker · Wheel](animations/20-picker-wheel/SPEC.md) | `animations/20-picker-wheel/` | [preview](previews/20-picker-wheel.html) |
 
 Tell an agent: **"Build ANIM-03 on the chat top bar."** See `USAGE.md` for where each one goes and prompts to copy.
 
@@ -32,4 +44,4 @@ AGENTS.md               rules for coding agents
 
 ## Status
 - Android reference code written, **not compiled** (no Android SDK where it was authored).
-- Numbers are estimated from screen recordings; tune on device.
+- ANIM-01 to ANIM-08: measured from screen recordings. ANIM-09 to ANIM-20: researched from public sources, many values only estimated (see each SPEC.md 'Sources and confidence'). Tune on device or replace with measurements from recordings.

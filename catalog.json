@@ -651,5 +651,1306 @@
   ],
   "prompt": "Build ANIM-08 (Sidebar \u00b7 Scaled Card) as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.",
   "snippet": "val state = rememberSidebarCardState()\nSidebarCardHost(\n    state,\n    sidebarHeader = { WorkspaceTitle() },\n    sidebarContent = { ChannelList(onChannelClick = { scope.launch { state.close() } }) },\n) {\n    ChatScreen(onMenuClick = { scope.launch { state.open() } })\n}"
+ },
+ {
+  "code": "ANIM-09",
+  "folder": "09-toggle-switch",
+  "name": "Toggle Switch \u00b7 Thumb Slide",
+  "kt": "ToggleSwitch.kt",
+  "entry": "ToggleSwitch",
+  "video": "research: Apple UISwitch docs (fixed-size control), public measurements 51x31 pt, community write-ups; no video",
+  "summary": "A pill track with a round thumb. Tapping or dragging the thumb slides it to the other end while the track fades from grey to the accent color. While the finger is down the thumb stretches wider toward the travel direction, then springs back on release.",
+  "trigger": "Tap the switch, or press and drag the thumb across the midpoint and release.",
+  "anatomy": [
+   "Track: 51 x 31 dp pill, fully rounded. Off = light grey, on = accent color.",
+   "Thumb: white circle 27 dp, 2 dp inset from the track edge, soft shadow.",
+   "Press: thumb width grows 27 to 34 dp, anchored to the edge it sits against (grows inward).",
+   "Drag: thumb follows the finger inside the track; release past the midpoint commits, otherwise returns."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Finger down on switch",
+    "\u2014",
+    "\u2014",
+    "starts press stretch"
+   ],
+   [
+    "0-120",
+    "Thumb width",
+    "27 dp",
+    "34 dp",
+    "spring d=0.8 k=900, only while pressed"
+   ],
+   [
+    "0-300",
+    "Thumb x (tap)",
+    "2 dp",
+    "22 dp",
+    "spring d=0.75 k=500 (estimated)"
+   ],
+   [
+    "0-300",
+    "Track color",
+    "off grey",
+    "accent",
+    "same progress value, linear color mix"
+   ],
+   [
+    "release",
+    "Thumb width",
+    "34 dp",
+    "27 dp",
+    "same press spring"
+   ],
+   [
+    "reverse",
+    "Turn off",
+    "",
+    "",
+    "same motion mirrored"
+   ]
+  ],
+  "values": {
+   "trackWidthDp": 51,
+   "trackHeightDp": 31,
+   "thumbDp": 27,
+   "thumbInsetDp": 2,
+   "thumbPressedWidthDp": 34,
+   "thumbShadowDp": 3,
+   "commitFraction": 0.5,
+   "trackOffColor": "#E3E3E3",
+   "trackOnColor": "#34B058",
+   "spring": {
+    "dampingRatio": 0.75,
+    "stiffness": 500
+   },
+   "pressSpring": {
+    "dampingRatio": 0.8,
+    "stiffness": 900
+   }
+  },
+  "gaps": [
+   "Thumb stretch amount and both spring parameters are estimated from slow-motion observation, not documented.",
+   "Haptic tick on commit is not specified; add HapticFeedbackType.TextHandleMove if wanted.",
+   "Dark mode colors not captured."
+  ],
+  "placements": [
+   "Settings rows: notifications, sync, dark mode.",
+   "Form option inside a bottom sheet.",
+   "Permission toggles in onboarding.",
+   "Per-item enable switch in a list."
+  ],
+  "prompt": "Build ANIM-09 (Toggle Switch \u00b7 Thumb Slide) as the notifications toggle in the settings list, with thumb stretch on press.",
+  "snippet": "var on by remember { mutableStateOf(false) }\nToggleSwitch(checked = on, onCheckedChange = { on = it })",
+  "sources": [
+   {
+    "url": "https://developer.apple.com/documentation/uikit/uiswitch/init(frame:).md",
+    "what": "Switch has a fixed system size; frame size is ignored (documented)"
+   },
+   {
+    "url": "https://developer.apple.com/forums/thread/675534",
+    "what": "Developer forum: default size 51 x 31 pt"
+   },
+   {
+    "url": "https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/25104605/changing-uiswitch-width-and-height",
+    "what": "Community: size is fixed at 51x31; scale transform leaves frame unchanged"
+   }
+  ],
+  "confidence": {
+   "trackWidthDp": "documented",
+   "trackHeightDp": "documented",
+   "thumbDp": "measured",
+   "thumbInsetDp": "measured",
+   "thumbPressedWidthDp": "estimated",
+   "thumbShadowDp": "estimated",
+   "commitFraction": "estimated",
+   "trackOffColor": "estimated",
+   "trackOnColor": "estimated",
+   "spring": "estimated",
+   "pressSpring": "estimated"
+  }
+ },
+ {
+  "code": "ANIM-10",
+  "folder": "10-segmented-control",
+  "name": "Segmented Control \u00b7 Sliding Pill",
+  "kt": "SegmentedControl.kt",
+  "entry": "SegmentedControl",
+  "video": "research: Apple HIG segmented controls, UISegmentedControl docs, community measurements; no video",
+  "summary": "A grey rounded bar holds 2-5 equal text segments. A white pill marks the selected one. Tapping another segment slides the pill there with a springy glide; the pressed segment's pill shrinks slightly while the finger is down.",
+  "trigger": "Tap a segment, or press the pill and drag across segments.",
+  "anatomy": [
+   "Track: 32 dp tall rounded rectangle, light grey, full width, equal-width segments.",
+   "Pill: white rounded rectangle inset 2 dp, soft shadow, width = segment width minus insets.",
+   "Labels: centered text; selected label is semibold, unselected regular, color cross-fades.",
+   "Press: the pill under the finger scales to about 0.95 and returns on release."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Finger down on segment",
+    "\u2014",
+    "\u2014",
+    "pill press scale starts"
+   ],
+   [
+    "0-100",
+    "Pill scale",
+    "1.0",
+    "0.95",
+    "spring d=0.8 k=900, only if pressing the pill itself"
+   ],
+   [
+    "0-350",
+    "Pill x",
+    "segment A",
+    "segment B",
+    "spring d=0.85 k=450 (estimated)"
+   ],
+   [
+    "0-350",
+    "Label weight/color",
+    "regular grey",
+    "semibold dark",
+    "cross-fade by distance to pill"
+   ],
+   [
+    "release",
+    "Pill scale",
+    "0.95",
+    "1.0",
+    "press spring"
+   ]
+  ],
+  "values": {
+   "heightDp": 32,
+   "trackCornerDp": 9,
+   "pillInsetDp": 2,
+   "pillCornerDp": 7,
+   "pillPressedScale": 0.95,
+   "labelSp": 13,
+   "pillShadowDp": 2,
+   "trackColor": "#EDEDED",
+   "pillColor": "#FFFFFF",
+   "dragSnapOnRelease": true,
+   "spring": {
+    "dampingRatio": 0.85,
+    "stiffness": 450
+   },
+   "pressSpring": {
+    "dampingRatio": 0.8,
+    "stiffness": 900
+   }
+  },
+  "gaps": [
+   "Springs and press scale are estimated from slow-motion observation.",
+   "Divider fade between unselected segments is not modeled.",
+   "Compose has no native equivalent: this is a custom component."
+  ],
+  "placements": [
+   "Filter row above a list: All / Unread / Starred.",
+   "Day / Week / Month switcher in a calendar header.",
+   "Chat settings: Model A / Model B / Model C.",
+   "Map/list view mode switch."
+  ],
+  "prompt": "Build ANIM-10 (Segmented Control \u00b7 Sliding Pill) as the All/Unread/Starred filter above the inbox list.",
+  "snippet": "var sel by remember { mutableIntStateOf(0) }\nSegmentedControl(listOf(\"All\", \"Unread\", \"Starred\"), sel, onSelect = { sel = it })",
+  "sources": [
+   {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls",
+    "what": "Usage guidance (2-5 segments, equal width). Not fetched in detail"
+   },
+   {
+    "url": "https://developer.apple.com/documentation/uikit/uisegmentedcontrol",
+    "what": "Component reference"
+   }
+  ],
+  "confidence": {
+   "heightDp": "measured",
+   "trackCornerDp": "estimated",
+   "pillInsetDp": "estimated",
+   "pillCornerDp": "estimated",
+   "pillPressedScale": "estimated",
+   "labelSp": "estimated",
+   "pillShadowDp": "estimated",
+   "trackColor": "estimated",
+   "pillColor": "estimated",
+   "spring": "estimated",
+   "pressSpring": "estimated"
+  }
+ },
+ {
+  "code": "ANIM-11",
+  "folder": "11-pull-to-refresh",
+  "name": "Pull To Refresh \u00b7 Rubber Band",
+  "kt": "PullToRefresh.kt",
+  "entry": "PullToRefreshBox",
+  "video": "research: Apple UIRefreshControl docs, Stack Overflow/open-source thresholds (50-98 pt scaled with view height); no video",
+  "summary": "Dragging a scrolled-to-top list downward moves the content with resistance (rubber band). A spinner above the list draws itself in as you pull. Past the threshold, releasing makes the content settle at a hold offset while the spinner spins. When loading ends, the content springs back to the top.",
+  "trigger": "Drag down from the top of a list; release past the threshold.",
+  "anatomy": [
+   "Content: scrolls normally; at top, downward drag moves it with resistance 0.5.",
+   "Spinner: 20 dp ring centered in the revealed gap; arc length and alpha grow with pull progress.",
+   "Threshold: pulled distance (after resistance) of about 80 dp arms the refresh; release below it springs back.",
+   "Hold: while refreshing, content rests 60 dp down, spinner rotates one turn per second.",
+   "Settle: on completion, content springs back to 0 and spinner fades."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Finger drags down at top",
+    "0",
+    "up to 80 dp",
+    "offset = drag * 0.5 (estimated)"
+   ],
+   [
+    "0-armed",
+    "Spinner reveal",
+    "alpha 0, arc 0",
+    "alpha 1, arc 270 deg",
+    "linear in pull / threshold"
+   ],
+   [
+    "release >= threshold",
+    "Content to hold",
+    "pull offset",
+    "60 dp",
+    "spring d=1.0 k=300, fling velocity carried"
+   ],
+   [
+    "hold",
+    "Spinner rotates",
+    "0",
+    "360 deg",
+    "1000 ms per turn, linear, repeating"
+   ],
+   [
+    "done",
+    "Content to top",
+    "60 dp",
+    "0",
+    "spring d=1.0 k=300; spinner alpha to 0"
+   ],
+   [
+    "release < threshold",
+    "Content to top",
+    "pull offset",
+    "0",
+    "same spring, no refresh"
+   ]
+  ],
+  "values": {
+   "dragResistance": 0.5,
+   "thresholdDp": 80,
+   "holdOffsetDp": 60,
+   "maxPullDp": 160,
+   "spinnerDp": 20,
+   "spinnerStrokeDp": 2.5,
+   "spinnerPeriodMs": 1000,
+   "minRefreshMs": 600,
+   "spring": {
+    "dampingRatio": 1.0,
+    "stiffness": 300
+   }
+  },
+  "gaps": [
+   "System trigger distance is not documented; it reportedly scales with view height. 80 dp is a mid-range estimate.",
+   "Haptic on arming not specified.",
+   "Spinner arc sweep curve is estimated.",
+   "Compose Material3 PullToRefreshBox has a different indicator; this spec replaces its motion."
+  ],
+  "placements": [
+   "Chat or session list: refresh recents.",
+   "Feed or inbox list.",
+   "Orders / history screen.",
+   "Any LazyColumn that mirrors server state."
+  ],
+  "prompt": "Build ANIM-11 (Pull To Refresh \u00b7 Rubber Band) on the sessions list, calling reload() when released past the threshold.",
+  "snippet": "var refreshing by remember { mutableStateOf(false) }\nPullToRefreshBox(refreshing, onRefresh = { scope.launch { refreshing = true; reload(); refreshing = false } }) {\n    LazyColumn { items(rows) { RowItem(it) } }\n}",
+  "sources": [
+   {
+    "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol.md",
+    "what": "Component reference: attach to scroll view; no numeric threshold"
+   },
+   {
+    "url": "https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/12710755/uirefreshcontrol-in-landscape",
+    "what": "Pull distance scales with view height; example offset -98"
+   },
+   {
+    "url": "https://keepcoding.io/blog-frr/uitableview-pull-to-refresh/",
+    "what": "Custom example using 50 pt threshold (not system value)"
+   }
+  ],
+  "confidence": {
+   "dragResistance": "estimated",
+   "thresholdDp": "estimated",
+   "holdOffsetDp": "estimated",
+   "maxPullDp": "estimated",
+   "spinnerDp": "estimated",
+   "spinnerStrokeDp": "estimated",
+   "spinnerPeriodMs": "measured",
+   "minRefreshMs": "estimated",
+   "spring": "estimated"
+  }
+ },
+ {
+  "code": "ANIM-12",
+  "folder": "12-large-title-collapse",
+  "name": "Large Title \u00b7 Collapse",
+  "kt": "LargeTitle.kt",
+  "entry": "LargeTitleScaffold",
+  "video": "research: Apple HIG Navigation bars; WWDC17 session 810; community measurements (no video)",
+  "summary": "A big bold title sits above the list. Scrolling up shrinks it away while a small centered title fades in inside the top bar. A blur and a thin line appear under the bar once content slides beneath it. Pulling down past the top stretches the big title.",
+  "trigger": "Scroll the list up/down. Releasing mid-collapse snaps the header to fully open or fully collapsed.",
+  "anatomy": [
+   "Top bar: 44 dp tall, sits under the status bar. Holds back/action buttons and the small centered title.",
+   "Large title area: 52 dp tall region below the bar, 34 sp bold title, left aligned.",
+   "Blur layer: translucent bar background, alpha 0 at rest, 1 once content scrolls under it.",
+   "Hairline: 0.5 dp line at the bottom of the bar, fades in with the blur.",
+   "List: scrolls under the bar."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Scroll at top",
+    "\u2014",
+    "\u2014",
+    "large title fully shown, blur 0, hairline 0"
+   ],
+   [
+    "0-52 dp scroll",
+    "Large title",
+    "alpha 1, scale 1",
+    "alpha 0",
+    "fades out over first ~60% of travel; moves with content"
+   ],
+   [
+    "30-52 dp scroll",
+    "Inline title",
+    "alpha 0",
+    "alpha 1",
+    "fades in over last ~40% of travel"
+   ],
+   [
+    "0-12 dp past collapse",
+    "Blur + hairline",
+    "0",
+    "1",
+    "ramp over 12 dp once content reaches the bar"
+   ],
+   [
+    "release in 0-52",
+    "Snap",
+    "partial",
+    "0 or 1",
+    "spring d=1.0 k=400, nearest end, velocity aware"
+   ],
+   [
+    "pull down < 0",
+    "Overscroll stretch",
+    "scale 1",
+    "up to 1.12",
+    "title scales from bottom-left with the stretch"
+   ]
+  ],
+  "values": {
+   "largeTitleSp": 34,
+   "inlineTitleSp": 17,
+   "navBarDp": 44,
+   "largeAreaDp": 52,
+   "collapseDistanceDp": 52,
+   "largeFadeEndFraction": 0.6,
+   "inlineFadeStartFraction": 0.6,
+   "blurRampDp": 12,
+   "hairlineDp": 0.5,
+   "stretchMaxScale": 1.12,
+   "stretchPerDp": 0.0012,
+   "snapThreshold": 0.5,
+   "spring": {
+    "dampingRatio": 1.0,
+    "stiffness": 400
+   }
+  },
+  "confidence": {
+   "largeTitleSp": "documented",
+   "inlineTitleSp": "documented",
+   "navBarDp": "documented",
+   "largeAreaDp": "measured",
+   "collapseDistanceDp": "measured",
+   "largeFadeEndFraction": "estimated",
+   "inlineFadeStartFraction": "estimated",
+   "blurRampDp": "estimated",
+   "hairlineDp": "measured",
+   "stretchMaxScale": "estimated",
+   "stretchPerDp": "estimated",
+   "snapThreshold": "estimated",
+   "spring": "estimated"
+  },
+  "gaps": [
+   "Exact fade curves and spring values are estimated by eye, not published.",
+   "Standard bar 44 pt and 34 pt title are widely cited; this session could not re-verify them on an Apple page."
+  ],
+  "placements": [
+   "Inbox or mail list screen.",
+   "Settings root screen.",
+   "Files or documents library.",
+   "Search results with a long list."
+  ],
+  "prompt": "Build ANIM-12 (Large Title \u00b7 Collapse) on the Settings screen so the big title shrinks into the top bar as the list scrolls.",
+  "snippet": "LargeTitleScaffold(title = \"Settings\") { listState ->\n    LazyColumn(state = listState) { items(40) { Text(\"Row $it\") } }\n}",
+  "sources": [
+   {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/navigation-bars",
+    "what": "Large title shows when scrolled to top, standard title when scrolled (behavior only)"
+   },
+   {
+    "url": "https://developer.apple.com/videos/play/wwdc2017/810/",
+    "what": "WWDC17 session 810, large title behavior"
+   }
+  ]
+ },
+ {
+  "code": "ANIM-13",
+  "folder": "13-swipe-actions",
+  "name": "Row \u00b7 Swipe Actions",
+  "kt": "SwipeActions.kt",
+  "entry": "SwipeActionRow",
+  "video": "research: Apple UIKit docs UISwipeActionsConfiguration (performsFirstActionWithFullSwipe); community measurements (no video)",
+  "summary": "Dragging a list row left slides it aside and reveals colored action buttons that follow the finger. Release past halfway and they stay open. Drag far across and the first button stretches over the row and fires. Release early and it springs closed.",
+  "trigger": "Horizontal drag on a row, leftward. Tap an open row to close.",
+  "anatomy": [
+   "Row: full width, 64 dp tall, translates in X.",
+   "Actions: 2 buttons of 76 dp each, right aligned behind the row; each is as wide as revealed share.",
+   "First action: outermost button, expands to full width on full swipe.",
+   "Other rows: opening one closes any other open row."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Touch down",
+    "\u2014",
+    "\u2014",
+    "direction lock after 8 dp"
+   ],
+   [
+    "drag",
+    "Row translateX",
+    "0",
+    "-152 dp",
+    "1:1 with finger; buttons revealed equally"
+   ],
+   [
+    "drag >152",
+    "Past buttons",
+    "-152",
+    "-300",
+    "still 1:1, first button grows to fill gap"
+   ],
+   [
+    "release, open < 50%",
+    "Close",
+    "partial",
+    "0",
+    "spring d=0.9 k=500"
+   ],
+   [
+    "release, 50%..full",
+    "Open snap",
+    "partial",
+    "-152",
+    "spring d=0.9 k=500; fling > 800 dp/s opens"
+   ],
+   [
+    "release >= 60% of row width",
+    "Full swipe",
+    "-240",
+    "-width",
+    "first action fires; row slides off then collapses 250 ms"
+   ]
+  ],
+  "values": {
+   "actionWidthDp": 76,
+   "actionCount": 2,
+   "openOffsetDp": 152,
+   "snapFraction": 0.5,
+   "fullSwipeFraction": 0.6,
+   "flingVelocityDpPerSec": 800,
+   "directionLockDp": 8,
+   "fullSwipeCollapseMs": 250,
+   "rowHeightDp": 64,
+   "spring": {
+    "dampingRatio": 0.9,
+    "stiffness": 500
+   }
+  },
+  "confidence": {
+   "actionWidthDp": "estimated",
+   "actionCount": "estimated",
+   "openOffsetDp": "estimated",
+   "snapFraction": "estimated",
+   "fullSwipeFraction": "estimated",
+   "flingVelocityDpPerSec": "estimated",
+   "directionLockDp": "estimated",
+   "fullSwipeCollapseMs": "estimated",
+   "rowHeightDp": "estimated",
+   "spring": "estimated"
+  },
+  "gaps": [
+   "No published number for button width or full-swipe threshold; all values estimated from typical devices (about 74-80 pt buttons).",
+   "Whether the full-swipe action is allowed is an API flag (performsFirstActionWithFullSwipe, documented); the 0.6 trigger fraction is estimated."
+  ],
+  "placements": [
+   "Mail-style inbox: archive and delete.",
+   "Task list: complete and flag.",
+   "Chat list: mute and delete.",
+   "Notes list: pin and delete."
+  ],
+  "prompt": "Build ANIM-13 (Row \u00b7 Swipe Actions) on the chat list with Mute and Delete, full swipe deletes.",
+  "snippet": "SwipeActionRow(\n    actions = listOf(SwipeAction(\"Mute\", Color.Gray) { }, SwipeAction(\"Delete\", Color.Red) { onDelete() }),\n) { Text(\"Row\") }",
+  "sources": [
+   {
+    "url": "https://developer.apple.com/documentation/uikit/uiswipeactionsconfiguration",
+    "what": "performsFirstActionWithFullSwipe flag"
+   },
+   {
+    "url": "https://developer.apple.com/documentation/uikit/uicontextualaction",
+    "what": "contextual actions"
+   },
+   {
+    "url": "https://pub.dev/documentation/flutter_swipe_action_cell/3.1.5/core_cell/SwipeActionCell/fullSwipeFactor.html",
+    "what": "third party default 0.75, only a reference point"
+   }
+  ]
+ },
+ {
+  "code": "ANIM-14",
+  "folder": "14-rubber-band-overscroll",
+  "name": "Scroll \u00b7 Rubber Band",
+  "kt": "RubberBand.kt",
+  "entry": "RubberBandScroll",
+  "video": "research: community reverse engineering of UIScrollView (gist 6961057, medium articles); Apple DecelerationRate constants (no video)",
+  "summary": "Dragging a scroll view past its top or bottom edge moves the content with growing resistance, never beyond the view size. On release it springs back to the edge. A fling that hits the edge overshoots a little, then returns.",
+  "trigger": "Drag or fling a scroll view beyond its first or last item.",
+  "anatomy": [
+   "Content: any scrolling column.",
+   "Overscroll offset: derived from raw finger distance via the rubber-band curve.",
+   "Spring-back: animates offset to 0 on release, carrying finger velocity.",
+   "Fling: exponential decay; at an edge the leftover velocity feeds the overscroll."
+  ],
+  "timeline": [
+   [
+    "drag past edge",
+    "Offset",
+    "0",
+    "< view size",
+    "b = (1 - 1/(x*0.55/d + 1)) * d, x raw distance, d view length"
+   ],
+   [
+    "release",
+    "Spring-back",
+    "offset",
+    "0",
+    "spring d=0.9 k=250 with release velocity"
+   ],
+   [
+    "fling",
+    "Decay",
+    "v0",
+    "0",
+    "velocity *= 0.998^ms (normal), 0.99^ms (fast)"
+   ],
+   [
+    "fling hits edge",
+    "Overshoot",
+    "0",
+    "small",
+    "leftover velocity continues through the same curve, then spring-back"
+   ]
+  ],
+  "values": {
+   "rubberCoefficient": 0.55,
+   "decelerationNormal": 0.998,
+   "decelerationFast": 0.99,
+   "maxOverscrollFractionOfView": 1.0,
+   "stopVelocityDpPerSec": 10,
+   "spring": {
+    "dampingRatio": 0.9,
+    "stiffness": 250
+   }
+  },
+  "confidence": {
+   "rubberCoefficient": "measured",
+   "decelerationNormal": "documented",
+   "decelerationFast": "documented",
+   "maxOverscrollFractionOfView": "measured",
+   "stopVelocityDpPerSec": "estimated",
+   "spring": "estimated"
+  },
+  "gaps": [
+   "0.55 comes from community reverse engineering; two algebraic forms exist and are equivalent.",
+   "Spring-back values estimated; the system uses its own critically-damped-like curve.",
+   "0.998/0.99 per-millisecond rates were not re-verified on a page this session."
+  ],
+  "placements": [
+   "Any long feed or list.",
+   "Settings screen.",
+   "Chat message history.",
+   "Photo grid."
+  ],
+  "prompt": "Build ANIM-14 (Scroll \u00b7 Rubber Band) so the feed stretches past top and bottom and springs back.",
+  "snippet": "RubberBandScroll {\n    Column { repeat(30) { Text(\"Row $it\") } }\n}",
+  "sources": [
+   {
+    "url": "https://gist.github.com/originell/6961057",
+    "what": "rubber band formula, constant 0.55"
+   },
+   {
+    "url": "https://medium.com/@esskeetit/scrolling-mechanics-of-uiscrollview-142adee1142c",
+    "what": "deceleration mechanics"
+   },
+   {
+    "url": "https://www.holko.pl/2014/07/06/inertia-bouncing-rubber-banding-uikit-dynamics/",
+    "what": "inertia and bounce write-up"
+   }
+  ]
+ },
+ {
+  "code": "ANIM-15",
+  "folder": "15-alert-dialog",
+  "name": "Alert \u00b7 Dialog",
+  "kt": "AlertDialog.kt",
+  "entry": "AlertDialogHost",
+  "video": "research: Apple HIG alerts (behavior); community-measured sizes; no video",
+  "summary": "A small centered card pops in over a dimmed page: it scales down from slightly larger than its final size while fading in. Buttons highlight on press. Tapping a button closes it; tapping the dim does nothing.",
+  "trigger": "Tap a destructive or confirm action (for example Delete) on the page.",
+  "anatomy": [
+   "Dim: full-screen black layer, 40% at full.",
+   "Card: 270 dp wide, 14 dp corners, light translucent-look fill, centered.",
+   "Text block: title (bold), message (smaller, centered), 20 dp padding.",
+   "Button row: 44 dp tall rows separated by hairlines; two buttons sit side by side, three or more stack.",
+   "Pressed button: grey fill about 10% black.",
+   "Dismiss: tap a button or back. Tap on the dim is ignored."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap trigger",
+    "\u2014",
+    "\u2014",
+    ""
+   ],
+   [
+    "0-250",
+    "Card scale",
+    "1.10",
+    "1.0",
+    "spring d=0.9 k=500"
+   ],
+   [
+    "0-250",
+    "Card alpha",
+    "0",
+    "1",
+    "same progress"
+   ],
+   [
+    "0-250",
+    "Dim alpha",
+    "0",
+    "0.40",
+    "same progress"
+   ],
+   [
+    "close 0-200",
+    "Reverse (scale to 0.95 equivalent via progress, alpha out)",
+    "",
+    "",
+    "faster spring"
+   ]
+  ],
+  "values": {
+   "widthDp": 270,
+   "cornerDp": 14,
+   "scaleFrom": 1.1,
+   "dimAlpha": 0.4,
+   "buttonHeightDp": 44,
+   "pressedFillAlpha": 0.1,
+   "paddingDp": 20,
+   "spring": {
+    "dampingRatio": 0.9,
+    "stiffness": 500
+   }
+  },
+  "gaps": [
+   "scaleFrom, spring and pressed alpha are estimates; verify against a device recording.",
+   "Real alert uses a blur material; Compose version uses a flat fill."
+  ],
+  "placements": [
+   "Confirm delete of a chat or project.",
+   "Sign out confirmation.",
+   "Discard unsaved draft.",
+   "Permission rationale before a system prompt."
+  ],
+  "prompt": "Build ANIM-15 (Alert \u00b7 Dialog) as the delete-chat confirmation, shown from the chat menu Delete item.",
+  "snippet": "var show by remember { mutableStateOf(false) }\nAlertDialogHost(visible = show, title = \"Delete chat?\", message = \"This cannot be undone.\", buttons = listOf(AlertButton(\"Cancel\") { show = false }, AlertButton(\"Delete\", destructive = true) { show = false; vm.delete() }), onDismissRequest = { show = false })",
+  "sources": [
+   {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/action-sheets",
+    "what": "Action sheet behavior guidance (cancel button separate, tap outside dismisses); no pixel numbers"
+   },
+   {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/alerts",
+    "what": "Alert behavior guidance; no pixel numbers"
+   },
+   {
+    "url": "https://stackoverflow.com/a/42845472",
+    "what": "Community measurement: action sheet width = window width minus 10 pt padding per side (iOS 10 era)"
+   }
+  ],
+  "confidence": {
+   "widthDp": "measured",
+   "cornerDp": "measured",
+   "scaleFrom": "estimated",
+   "dimAlpha": "estimated",
+   "buttonHeightDp": "measured",
+   "pressedFillAlpha": "estimated",
+   "paddingDp": "estimated",
+   "spring": "estimated"
+  }
+ },
+ {
+  "code": "ANIM-16",
+  "folder": "16-action-sheet",
+  "name": "Action \u00b7 Sheet",
+  "kt": "ActionSheet.kt",
+  "entry": "ActionSheetHost",
+  "video": "research: Apple HIG action sheets (behavior); community-measured sizes; no video",
+  "summary": "Two floating rounded groups rise from the bottom over a dimmed page: the action list, then a separate Cancel group below it with a small gap. Tapping outside or Cancel dismisses.",
+  "trigger": "Tap a more or share action; the sheet rises from the bottom edge.",
+  "anatomy": [
+   "Dim: full-screen black, 40% at full.",
+   "Action group: rounded card (13 dp), rows 57 dp, hairline dividers.",
+   "Gap: 8 dp between groups.",
+   "Cancel group: separate rounded card, one 57 dp row, bold text.",
+   "Margins: 8 dp from left, right and bottom (plus safe inset).",
+   "Dismiss: tap dim, Cancel, any action, or back."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap trigger",
+    "\u2014",
+    "\u2014",
+    ""
+   ],
+   [
+    "0-350",
+    "Sheet translateY",
+    "100% of its height + margin",
+    "0",
+    "spring d=1.0 k=400"
+   ],
+   [
+    "0-350",
+    "Dim alpha",
+    "0",
+    "0.40",
+    "same progress"
+   ],
+   [
+    "close 0-300",
+    "Reverse",
+    "",
+    "",
+    "same spring"
+   ]
+  ],
+  "values": {
+   "sideMarginDp": 8,
+   "bottomMarginDp": 8,
+   "cornerDp": 13,
+   "groupGapDp": 8,
+   "rowHeightDp": 57,
+   "dimAlpha": 0.4,
+   "dividerDp": 0.5,
+   "spring": {
+    "dampingRatio": 1.0,
+    "stiffness": 400
+   },
+   "dismissFlingDpPerSec": 800
+  },
+  "gaps": [
+   "Spring, dim alpha and fling threshold are estimates.",
+   "Real sheet uses blur material; Compose version uses flat fill."
+  ],
+  "placements": [
+   "Message long-press options (Copy, Share, Delete).",
+   "Attach menu (Camera, Photos, File).",
+   "Profile photo change.",
+   "Share/export choices from a document."
+  ],
+  "prompt": "Build ANIM-16 (Action \u00b7 Sheet) for the attach button in the chat composer with Photos, Camera, File and a Cancel group.",
+  "snippet": "var show by remember { mutableStateOf(false) }\nActionSheetHost(visible = show, actions = listOf(SheetAction(\"Photos\") { pick() }, SheetAction(\"Delete\", destructive = true) { del() }), onDismissRequest = { show = false })",
+  "sources": [
+   {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/action-sheets",
+    "what": "Action sheet behavior guidance (cancel button separate, tap outside dismisses); no pixel numbers"
+   },
+   {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/alerts",
+    "what": "Alert behavior guidance; no pixel numbers"
+   },
+   {
+    "url": "https://stackoverflow.com/a/42845472",
+    "what": "Community measurement: action sheet width = window width minus 10 pt padding per side (iOS 10 era)"
+   }
+  ],
+  "confidence": {
+   "sideMarginDp": "measured",
+   "bottomMarginDp": "estimated",
+   "cornerDp": "measured",
+   "groupGapDp": "measured",
+   "rowHeightDp": "measured",
+   "dimAlpha": "estimated",
+   "dividerDp": "estimated",
+   "spring": "estimated",
+   "dismissFlingDpPerSec": "estimated"
+  }
+ },
+ {
+  "code": "ANIM-17",
+  "folder": "17-banner-notification",
+  "name": "Banner \u00b7 Notification",
+  "kt": "Banner.kt",
+  "entry": "BannerHost",
+  "video": "research: community-measured banner behavior; no video",
+  "summary": "A rounded card drops in from above the screen top with a slight overshoot, rests near the top, auto-dismisses after about 4 s, and can be swiped up (or flicked) to dismiss early.",
+  "trigger": "An in-app event arrives (message, upload done). Tap the card to open its target.",
+  "anatomy": [
+   "Card: full width minus 8 dp margins, 22 dp corners, about 68 dp tall, soft shadow.",
+   "Content: small app tile, title line, body line, time label.",
+   "Rest position: 8 dp below the top safe area.",
+   "Dismiss: auto after 4 s, swipe or flick up, or tap (opens target)."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Event arrives",
+    "\u2014",
+    "\u2014",
+    ""
+   ],
+   [
+    "0-450",
+    "Card translateY",
+    "-(height+inset)",
+    "0",
+    "spring d=0.75 k=300"
+   ],
+   [
+    "0-450",
+    "Card alpha",
+    "0",
+    "1",
+    "first 40% of progress"
+   ],
+   [
+    "4000",
+    "Auto-dismiss starts",
+    "",
+    "",
+    "timer paused while finger down"
+   ],
+   [
+    "4000-4350",
+    "Card translateY",
+    "0",
+    "-(height+inset)",
+    "spring d=1.0 k=500"
+   ],
+   [
+    "drag",
+    "Follows finger up; rubber-band 0.2 when pulled down",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "values": {
+   "heightDp": 68,
+   "sideMarginDp": 8,
+   "topMarginDp": 8,
+   "cornerDp": 22,
+   "autoDismissMs": 4000,
+   "swipeDismissDp": 24,
+   "swipeFlingDpPerSec": 500,
+   "pullDownResistance": 0.2,
+   "spring": {
+    "dampingRatio": 0.75,
+    "stiffness": 300
+   },
+   "exitSpring": {
+    "dampingRatio": 1.0,
+    "stiffness": 500
+   }
+  },
+  "gaps": [
+   "All durations and springs are estimates; auto-dismiss 4-5 s is commonly reported.",
+   "Notification stacking and queueing not modeled."
+  ],
+  "placements": [
+   "New message while in another screen.",
+   "Background upload finished.",
+   "Offline/online status change.",
+   "Timer or reminder fired."
+  ],
+  "prompt": "Build ANIM-17 (Banner \u00b7 Notification) to show an in-app message-received banner over any screen.",
+  "snippet": "val state = rememberBannerState()\nBannerHost(state) { AppNav() }\nLaunchedEffect(event) { state.show(BannerData(\"Alex\", \"Lunch at 1?\")) }",
+  "sources": [
+   {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/notifications",
+    "what": "Notification behavior guidance; no pixel numbers"
+   }
+  ],
+  "confidence": {
+   "heightDp": "estimated",
+   "sideMarginDp": "estimated",
+   "topMarginDp": "estimated",
+   "cornerDp": "estimated",
+   "autoDismissMs": "estimated",
+   "swipeDismissDp": "estimated",
+   "swipeFlingDpPerSec": "estimated",
+   "pullDownResistance": "estimated",
+   "spring": "estimated",
+   "exitSpring": "estimated"
+  }
+ },
+ {
+  "code": "ANIM-18",
+  "folder": "18-tab-bar-selection",
+  "name": "Tab Bar \u00b7 Selection",
+  "kt": "TabBar.kt",
+  "entry": "SelectionTabBar",
+  "video": "research: Apple HIG tab bars; third-party design wiki (49 pt); estimated springs",
+  "summary": "A bottom bar with 3-5 tabs. Tapping a tab moves a soft pill indicator to it with a spring, brightens the new icon with a small bounce, and fades the old one. Pressing a tab shrinks its icon slightly before release.",
+  "trigger": "Tap a tab. Tap the already selected tab does nothing (or scrolls to top, app decides).",
+  "anatomy": [
+   "Bar: 49 dp tall content area plus bottom safe area, flat light surface with a hairline top divider.",
+   "Tab: equal-width tap target, icon (25 dp) over a short label.",
+   "Indicator: rounded pill behind the selected icon, slides between tabs.",
+   "Floating variant (optional): same bar inset from the screen edges with fully rounded ends. Exact numbers not verified."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Finger down on tab",
+    "scale 1",
+    "0.90",
+    "press spring d=1.0 k=900"
+   ],
+   [
+    "0-300",
+    "Indicator x",
+    "old tab center",
+    "new tab center",
+    "spring d=0.6 k=600"
+   ],
+   [
+    "0-300",
+    "New icon alpha/tint",
+    "0.45",
+    "1.0",
+    "same progress"
+   ],
+   [
+    "0-300",
+    "Old icon alpha/tint",
+    "1.0",
+    "0.45",
+    "same progress"
+   ],
+   [
+    "0-450",
+    "New icon bounce",
+    "1.18",
+    "1.0 (overshoots under)",
+    "spring d=0.35 k=500"
+   ],
+   [
+    "release",
+    "Press scale",
+    "0.90",
+    "1.0",
+    "press spring"
+   ]
+  ],
+  "values": {
+   "barHeightDp": 49,
+   "iconDp": 25,
+   "indicatorWidthDp": 64,
+   "indicatorHeightDp": 32,
+   "unselectedAlpha": 0.45,
+   "pressScale": 0.9,
+   "bounceScale": 1.18,
+   "spring": {
+    "dampingRatio": 0.6,
+    "stiffness": 600
+   },
+   "bounceSpring": {
+    "dampingRatio": 0.35,
+    "stiffness": 500
+   },
+   "pressSpring": {
+    "dampingRatio": 1.0,
+    "stiffness": 900
+   }
+  },
+  "gaps": [
+   "Floating tab bar sizes (inset, corner, height) were not found in a reliable source.",
+   "Springs and bounce scale are estimated, not measured from a recording.",
+   "Indicator pill size is a design choice, not a documented number."
+  ],
+  "placements": [
+   "Main app shell: Home, Search, Library, Profile.",
+   "Chat app: Chats, Projects, Code, Settings.",
+   "Shop app: Browse, Cart, Orders, Account."
+  ],
+  "prompt": "Build ANIM-18 (Tab Bar \u00b7 Selection) as the bottom navigation of the app with four tabs.",
+  "snippet": "var sel by remember { mutableIntStateOf(0) }\nSelectionTabBar(\n    labels = listOf(\"Home\", \"Search\", \"Library\", \"Profile\"),\n    selected = sel,\n    onSelect = { sel = it },\n)",
+  "sources": [
+   {
+    "url": "https://developer-rno.apple.com/design/human-interface-guidelines/components/navigation-and-search/tab-bars",
+    "what": "HIG tab bars: behavior, icon sizes 25 pt regular / 18 pt compact"
+   },
+   {
+    "url": "https://skelenote.gitbook.io/docs/design-system/mobile",
+    "what": "Third-party wiki: tab bar 49 pt excluding safe area"
+   }
+  ],
+  "confidence": {
+   "barHeightDp": "measured",
+   "iconDp": "documented",
+   "indicatorWidthDp": "estimated",
+   "indicatorHeightDp": "estimated",
+   "unselectedAlpha": "estimated",
+   "pressScale": "estimated",
+   "bounceScale": "estimated",
+   "spring": "estimated",
+   "bounceSpring": "estimated",
+   "pressSpring": "estimated"
+  }
+ },
+ {
+  "code": "ANIM-19",
+  "folder": "19-sheet-detents",
+  "name": "Sheet \u00b7 Detents",
+  "kt": "DetentSheet.kt",
+  "entry": "DetentSheet",
+  "video": "research: Apple HIG sheets; WWDC21 session 10063; third-party sheet library defaults",
+  "summary": "A bottom sheet that rests at two heights: medium (half the screen) and large (almost full). Dragging the grabber or content moves it with the finger; on release it snaps to the nearest detent, biased by fling velocity. When it reaches large, the page behind scales back and dims. Builds on ANIM-01/02/04 (open and dismiss); this spec covers only the in-sheet height change.",
+  "trigger": "Drag the sheet up or down, or tap the grabber. Fling to jump a detent.",
+  "anatomy": [
+   "Sheet: top corners rounded, light surface, anchored at the bottom.",
+   "Grabber: 36 x 5 dp pill, centered, 5 dp from the sheet top.",
+   "Medium detent: sheet top at 50% of screen height.",
+   "Large detent: sheet top a small gap below the top (about 54 dp).",
+   "Presenting page: unchanged at medium, scales to 0.92 and gets rounded corners and a scrim at large."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Finger down and drag",
+    "detent y",
+    "finger y",
+    "1:1 tracking, no spring"
+   ],
+   [
+    "release",
+    "Project final position",
+    "",
+    "",
+    "position + velocity * 150 ms"
+   ],
+   [
+    "0-350",
+    "Sheet height progress",
+    "current",
+    "0 (medium) or 1 (large)",
+    "spring d=1.0 k=400, initial velocity = fling"
+   ],
+   [
+    "0-350",
+    "Page scale",
+    "1.0",
+    "0.92",
+    "follows sheet progress, only above medium"
+   ],
+   [
+    "0-350",
+    "Page corner and scrim",
+    "0 / 0",
+    "12 dp / 0.2",
+    "same progress"
+   ]
+  ],
+  "values": {
+   "mediumFraction": 0.5,
+   "largeTopGapDp": 54,
+   "grabberWidthDp": 36,
+   "grabberHeightDp": 5,
+   "grabberTopDp": 5,
+   "sheetCornerDp": 38,
+   "backgroundScale": 0.92,
+   "backgroundCornerDp": 12,
+   "scrimAlpha": 0.2,
+   "flingVelocityDpPerSec": 800,
+   "projectionMs": 150,
+   "spring": {
+    "dampingRatio": 1.0,
+    "stiffness": 400
+   }
+  },
+  "gaps": [
+   "Dismiss below medium is ANIM-01/02/04 territory and is not modeled here.",
+   "Large top gap, corner radius, springs and projection time are estimated.",
+   "Page scale 0.92 should be kept equal to the ANIM-01 backgroundScale if that differs."
+  ],
+  "placements": [
+   "Maps-style place card: peek at medium, expand to read details.",
+   "Filter or share panel that can grow to full content.",
+   "Playlist or order details over a content page.",
+   "Comment thread sheet over a feed."
+  ],
+  "prompt": "Build ANIM-19 (Sheet \u00b7 Detents) for the order details panel, opening at medium and expandable to large.",
+  "snippet": "DetentSheet(\n    page = { Feed() },\n    sheet = { OrderDetails() },\n    initialDetent = Detent.Medium,\n)",
+  "sources": [
+   {
+    "url": "https://developer.apple.com/wwdc21/10063",
+    "what": "Medium detent is about half height; large is full"
+   },
+   {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/sheets.md",
+    "what": "Resizable sheets should show a grabber"
+   },
+   {
+    "url": "https://sheet.lodev09.com/reference/types",
+    "what": "Third-party defaults: grabber 36 x 5, top margin 5"
+   }
+  ],
+  "confidence": {
+   "mediumFraction": "documented",
+   "largeTopGapDp": "estimated",
+   "grabberWidthDp": "measured",
+   "grabberHeightDp": "measured",
+   "grabberTopDp": "measured",
+   "sheetCornerDp": "estimated",
+   "backgroundScale": "estimated",
+   "backgroundCornerDp": "estimated",
+   "scrimAlpha": "estimated",
+   "flingVelocityDpPerSec": "estimated",
+   "projectionMs": "estimated",
+   "spring": "estimated"
+  }
+ },
+ {
+  "code": "ANIM-20",
+  "folder": "20-picker-wheel",
+  "name": "Picker \u00b7 Wheel",
+  "kt": "WheelPicker.kt",
+  "entry": "WheelPicker",
+  "video": "research: Apple HIG pickers; no published row metrics, values measured by convention/estimated",
+  "summary": "A vertical wheel of text rows. Rows near the center are sharp and full size; rows farther away rotate away on a cylinder, shrink, and fade. A flat highlight band marks the selected row. Release snaps to the nearest row with a spring, carrying fling velocity.",
+  "trigger": "Drag or fling vertically on the wheel, or tap a visible row.",
+  "anatomy": [
+   "Wheel: 5 visible rows (about 170 dp tall), clipped.",
+   "Row: 34 dp tall text line.",
+   "Selection band: rounded flat rectangle behind the center row, 34 dp tall.",
+   "Rows off center: rotated around the horizontal axis (24 deg per row), scaled, faded."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Finger down",
+    "row index n",
+    "n",
+    "stops any running animation"
+   ],
+   [
+    "drag",
+    "Position",
+    "n",
+    "n - dy/34",
+    "1:1 tracking"
+   ],
+   [
+    "release",
+    "Project target",
+    "",
+    "",
+    "round(position - v * 250 ms / 34)"
+   ],
+   [
+    "0-400",
+    "Position to row",
+    "current",
+    "target integer",
+    "spring d=1.0 k=300, initial velocity = fling"
+   ],
+   [
+    "every frame",
+    "Row i at offset d",
+    "",
+    "",
+    "rotateX = d*24 deg, scale = cos, alpha = 1 - 0.28*|d|"
+   ]
+  ],
+  "values": {
+   "rowHeightDp": 34,
+   "visibleRows": 5,
+   "rowAngleDeg": 24,
+   "alphaFalloffPerRow": 0.28,
+   "cameraDistanceDp": 560,
+   "selectionCornerDp": 8,
+   "flingProjectionMs": 250,
+   "tapToRow": true,
+   "spring": {
+    "dampingRatio": 1.0,
+    "stiffness": 300
+   }
+  },
+  "gaps": [
+   "No published row height; 32-34 dp is common practice, 34 chosen.",
+   "Rotation per row, fade, camera distance, and springs are estimated.",
+   "Haptic tick on each row crossing exists on iOS; Android should use a light tick (not specified here)."
+  ],
+  "placements": [
+   "Time or duration picker in a reminder sheet.",
+   "Date picker in a scheduling form.",
+   "Single-choice list such as unit or country code.",
+   "Sort or filter option inside a ANIM-19 detent sheet."
+  ],
+  "prompt": "Build ANIM-20 (Picker \u00b7 Wheel) for choosing the reminder hour in the schedule form.",
+  "snippet": "var idx by remember { mutableIntStateOf(8) }\nWheelPicker(items = (0..23).map { \"%02d\".format(it) }, selectedIndex = idx, onSelected = { idx = it })",
+  "sources": [
+   {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/pickers",
+    "what": "HIG pickers: behavior description only, no metrics"
+   },
+   {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/sheets.md",
+    "what": "context for pickers in sheets"
+   }
+  ],
+  "confidence": {
+   "rowHeightDp": "estimated",
+   "visibleRows": "estimated",
+   "rowAngleDeg": "estimated",
+   "alphaFalloffPerRow": "estimated",
+   "cameraDistanceDp": "estimated",
+   "selectionCornerDp": "estimated",
+   "flingProjectionMs": "estimated",
+   "spring": "estimated"
+  }
  }
 ]

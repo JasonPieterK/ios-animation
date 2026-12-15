@@ -14,5 +14,6 @@
       "stiffness": 420
     },
     "flingVelocityDpPerSec": 1200
-  }
+  },
+  "confidence": {}
 }

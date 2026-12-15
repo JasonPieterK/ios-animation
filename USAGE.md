@@ -12,6 +12,18 @@ Tell your agent the **code**. Example: *"Build ANIM-03 on the chat top bar."* Ag
 | `ANIM-06` | Sidebar · Reveal | `06-sidebar-reveal` | Main navigation: Projects, Code, Artifacts, Recents. |
 | `ANIM-07` | Search Bar · Expand | `07-search-bar-expand` | Sessions or chat list: search plus 'New session' pill at the bottom. |
 | `ANIM-08` | Sidebar · Scaled Card | `08-sidebar-scaled-card` | Workspace or channel switcher (Everything, channels, folders, New channel). |
+| `ANIM-09` | Toggle Switch · Thumb Slide | `09-toggle-switch` | Settings rows: notifications, sync, dark mode. |
+| `ANIM-10` | Segmented Control · Sliding Pill | `10-segmented-control` | Filter row above a list: All / Unread / Starred. |
+| `ANIM-11` | Pull To Refresh · Rubber Band | `11-pull-to-refresh` | Chat or session list: refresh recents. |
+| `ANIM-12` | Large Title · Collapse | `12-large-title-collapse` | Inbox or mail list screen. |
+| `ANIM-13` | Row · Swipe Actions | `13-swipe-actions` | Mail-style inbox: archive and delete. |
+| `ANIM-14` | Scroll · Rubber Band | `14-rubber-band-overscroll` | Any long feed or list. |
+| `ANIM-15` | Alert · Dialog | `15-alert-dialog` | Confirm delete of a chat or project. |
+| `ANIM-16` | Action · Sheet | `16-action-sheet` | Message long-press options (Copy, Share, Delete). |
+| `ANIM-17` | Banner · Notification | `17-banner-notification` | New message while in another screen. |
+| `ANIM-18` | Tab Bar · Selection | `18-tab-bar-selection` | Main app shell: Home, Search, Library, Profile. |
+| `ANIM-19` | Sheet · Detents | `19-sheet-detents` | Maps-style place card: peek at medium, expand to read details. |
+| `ANIM-20` | Picker · Wheel | `20-picker-wheel` | Time or duration picker in a reminder sheet. |
 
 ## ANIM-01 · Floating Sheet · Scaled Page
 
@@ -181,6 +193,222 @@ SidebarCardHost(
 ) {
     ChatScreen(onMenuClick = { scope.launch { state.open() } })
 }
+```
+
+## ANIM-09 · Toggle Switch · Thumb Slide
+
+**Where to put it**
+- Settings rows: notifications, sync, dark mode.
+- Form option inside a bottom sheet.
+- Permission toggles in onboarding.
+- Per-item enable switch in a list.
+
+**Prompt to copy**
+> Build ANIM-09 (Toggle Switch · Thumb Slide) as the notifications toggle in the settings list, with thumb stretch on press.
+
+**Wiring**
+```kotlin
+var on by remember { mutableStateOf(false) }
+ToggleSwitch(checked = on, onCheckedChange = { on = it })
+```
+
+## ANIM-10 · Segmented Control · Sliding Pill
+
+**Where to put it**
+- Filter row above a list: All / Unread / Starred.
+- Day / Week / Month switcher in a calendar header.
+- Chat settings: Model A / Model B / Model C.
+- Map/list view mode switch.
+
+**Prompt to copy**
+> Build ANIM-10 (Segmented Control · Sliding Pill) as the All/Unread/Starred filter above the inbox list.
+
+**Wiring**
+```kotlin
+var sel by remember { mutableIntStateOf(0) }
+SegmentedControl(listOf("All", "Unread", "Starred"), sel, onSelect = { sel = it })
+```
+
+## ANIM-11 · Pull To Refresh · Rubber Band
+
+**Where to put it**
+- Chat or session list: refresh recents.
+- Feed or inbox list.
+- Orders / history screen.
+- Any LazyColumn that mirrors server state.
+
+**Prompt to copy**
+> Build ANIM-11 (Pull To Refresh · Rubber Band) on the sessions list, calling reload() when released past the threshold.
+
+**Wiring**
+```kotlin
+var refreshing by remember { mutableStateOf(false) }
+PullToRefreshBox(refreshing, onRefresh = { scope.launch { refreshing = true; reload(); refreshing = false } }) {
+    LazyColumn { items(rows) { RowItem(it) } }
+}
+```
+
+## ANIM-12 · Large Title · Collapse
+
+**Where to put it**
+- Inbox or mail list screen.
+- Settings root screen.
+- Files or documents library.
+- Search results with a long list.
+
+**Prompt to copy**
+> Build ANIM-12 (Large Title · Collapse) on the Settings screen so the big title shrinks into the top bar as the list scrolls.
+
+**Wiring**
+```kotlin
+LargeTitleScaffold(title = "Settings") { listState ->
+    LazyColumn(state = listState) { items(40) { Text("Row $it") } }
+}
+```
+
+## ANIM-13 · Row · Swipe Actions
+
+**Where to put it**
+- Mail-style inbox: archive and delete.
+- Task list: complete and flag.
+- Chat list: mute and delete.
+- Notes list: pin and delete.
+
+**Prompt to copy**
+> Build ANIM-13 (Row · Swipe Actions) on the chat list with Mute and Delete, full swipe deletes.
+
+**Wiring**
+```kotlin
+SwipeActionRow(
+    actions = listOf(SwipeAction("Mute", Color.Gray) { }, SwipeAction("Delete", Color.Red) { onDelete() }),
+) { Text("Row") }
+```
+
+## ANIM-14 · Scroll · Rubber Band
+
+**Where to put it**
+- Any long feed or list.
+- Settings screen.
+- Chat message history.
+- Photo grid.
+
+**Prompt to copy**
+> Build ANIM-14 (Scroll · Rubber Band) so the feed stretches past top and bottom and springs back.
+
+**Wiring**
+```kotlin
+RubberBandScroll {
+    Column { repeat(30) { Text("Row $it") } }
+}
+```
+
+## ANIM-15 · Alert · Dialog
+
+**Where to put it**
+- Confirm delete of a chat or project.
+- Sign out confirmation.
+- Discard unsaved draft.
+- Permission rationale before a system prompt.
+
+**Prompt to copy**
+> Build ANIM-15 (Alert · Dialog) as the delete-chat confirmation, shown from the chat menu Delete item.
+
+**Wiring**
+```kotlin
+var show by remember { mutableStateOf(false) }
+AlertDialogHost(visible = show, title = "Delete chat?", message = "This cannot be undone.", buttons = listOf(AlertButton("Cancel") { show = false }, AlertButton("Delete", destructive = true) { show = false; vm.delete() }), onDismissRequest = { show = false })
+```
+
+## ANIM-16 · Action · Sheet
+
+**Where to put it**
+- Message long-press options (Copy, Share, Delete).
+- Attach menu (Camera, Photos, File).
+- Profile photo change.
+- Share/export choices from a document.
+
+**Prompt to copy**
+> Build ANIM-16 (Action · Sheet) for the attach button in the chat composer with Photos, Camera, File and a Cancel group.
+
+**Wiring**
+```kotlin
+var show by remember { mutableStateOf(false) }
+ActionSheetHost(visible = show, actions = listOf(SheetAction("Photos") { pick() }, SheetAction("Delete", destructive = true) { del() }), onDismissRequest = { show = false })
+```
+
+## ANIM-17 · Banner · Notification
+
+**Where to put it**
+- New message while in another screen.
+- Background upload finished.
+- Offline/online status change.
+- Timer or reminder fired.
+
+**Prompt to copy**
+> Build ANIM-17 (Banner · Notification) to show an in-app message-received banner over any screen.
+
+**Wiring**
+```kotlin
+val state = rememberBannerState()
+BannerHost(state) { AppNav() }
+LaunchedEffect(event) { state.show(BannerData("Alex", "Lunch at 1?")) }
+```
+
+## ANIM-18 · Tab Bar · Selection
+
+**Where to put it**
+- Main app shell: Home, Search, Library, Profile.
+- Chat app: Chats, Projects, Code, Settings.
+- Shop app: Browse, Cart, Orders, Account.
+
+**Prompt to copy**
+> Build ANIM-18 (Tab Bar · Selection) as the bottom navigation of the app with four tabs.
+
+**Wiring**
+```kotlin
+var sel by remember { mutableIntStateOf(0) }
+SelectionTabBar(
+    labels = listOf("Home", "Search", "Library", "Profile"),
+    selected = sel,
+    onSelect = { sel = it },
+)
+```
+
+## ANIM-19 · Sheet · Detents
+
+**Where to put it**
+- Maps-style place card: peek at medium, expand to read details.
+- Filter or share panel that can grow to full content.
+- Playlist or order details over a content page.
+- Comment thread sheet over a feed.
+
+**Prompt to copy**
+> Build ANIM-19 (Sheet · Detents) for the order details panel, opening at medium and expandable to large.
+
+**Wiring**
+```kotlin
+DetentSheet(
+    page = { Feed() },
+    sheet = { OrderDetails() },
+    initialDetent = Detent.Medium,
+)
+```
+
+## ANIM-20 · Picker · Wheel
+
+**Where to put it**
+- Time or duration picker in a reminder sheet.
+- Date picker in a scheduling form.
+- Single-choice list such as unit or country code.
+- Sort or filter option inside a ANIM-19 detent sheet.
+
+**Prompt to copy**
+> Build ANIM-20 (Picker · Wheel) for choosing the reminder hour in the schedule form.
+
+**Wiring**
+```kotlin
+var idx by remember { mutableIntStateOf(8) }
+WheelPicker(items = (0..23).map { "%02d".format(it) }, selectedIndex = idx, onSelected = { idx = it })
 ```
 
 ## Combining

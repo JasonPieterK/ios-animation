@@ -1,0 +1,30 @@
+{
+  "code": "ANIM-15",
+  "id": "15-alert-dialog",
+  "name": "Alert \u00b7 Dialog",
+  "source_video": "research: Apple HIG alerts (behavior); community-measured sizes; no video",
+  "android_entry": "android-compose/AlertDialog.kt::AlertDialogHost",
+  "values": {
+    "widthDp": 270,
+    "cornerDp": 14,
+    "scaleFrom": 1.1,
+    "dimAlpha": 0.4,
+    "buttonHeightDp": 44,
+    "pressedFillAlpha": 0.1,
+    "paddingDp": 20,
+    "spring": {
+      "dampingRatio": 0.9,
+      "stiffness": 500
+    }
+  },
+  "confidence": {
+    "widthDp": "measured",
+    "cornerDp": "measured",
+    "scaleFrom": "estimated",
+    "dimAlpha": "estimated",
+    "buttonHeightDp": "measured",
+    "pressedFillAlpha": "estimated",
+    "paddingDp": "estimated",
+    "spring": "estimated"
+  }
+}
