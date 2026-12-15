@@ -1,0 +1,28 @@
+{
+  "id": "01-bottom-sheet-floating-scaled",
+  "title": "Floating bottom sheet, page scales back",
+  "source_video": "ScreenRecording 21-01-52 (4.0 s, 60 fps)",
+  "android_entry": "android-compose/FloatingSheet.kt::SheetStyle.Scaled",
+  "values": {
+    "sideInsetDp": 8,
+    "bottomInsetDp": 8,
+    "sheetCornerDp": 36,
+    "heightFraction": 0.88,
+    "backgroundScale": 0.92,
+    "backgroundCornerDp": 36,
+    "scrimAlpha": 0.35,
+    "spring": {
+      "dampingRatio": 0.86,
+      "stiffness": 380
+    },
+    "handle": {
+      "wDp": 36,
+      "hDp": 5
+    },
+    "dismiss": {
+      "fractionThreshold": 0.4,
+      "velocityDpPerSec": 700
+    },
+    "behindColor": "#000000"
+  }
+}
