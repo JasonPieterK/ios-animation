@@ -1,0 +1,655 @@
+[
+ {
+  "code": "ANIM-01",
+  "folder": "01-floating-sheet-scaled",
+  "name": "Floating Sheet \u00b7 Scaled Page",
+  "kt": "FloatingSheet.kt",
+  "entry": "SheetStyle.Scaled",
+  "video": "ScreenRecording 21-01-52 (4.0 s)",
+  "summary": "A card with margin on all sides rises from the bottom. The page behind shrinks, rounds its corners and dims.",
+  "trigger": "Tap a row or button (e.g. Settings).",
+  "anatomy": [
+   "Page (behind): full screen, scales and rounds.",
+   "Scrim: black overlay on the page.",
+   "Sheet: card inset on left, right and bottom; 4 rounded corners; grab handle; header with X and title.",
+   "Backdrop: black shows around the scaled page."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap",
+    "\u2014",
+    "\u2014",
+    ""
+   ],
+   [
+    "0-450",
+    "Sheet translateY",
+    "100%",
+    "0",
+    "spring d=0.86 k=380"
+   ],
+   [
+    "0-450",
+    "Page scale",
+    "1.00",
+    "0.92",
+    "same spring"
+   ],
+   [
+    "0-450",
+    "Page corner radius",
+    "0 dp",
+    "36 dp",
+    "same spring"
+   ],
+   [
+    "0-450",
+    "Scrim alpha",
+    "0",
+    "0.35",
+    "same spring"
+   ],
+   [
+    "close 0-350",
+    "reverse",
+    "",
+    "",
+    "drag-down, tap dim area, X or back"
+   ]
+  ],
+  "values": {
+   "sideInsetDp": 8,
+   "bottomInsetDp": 8,
+   "sheetCornerDp": 36,
+   "heightFraction": 0.88,
+   "backgroundScale": 0.92,
+   "backgroundCornerDp": 36,
+   "scrimAlpha": 0.35,
+   "spring": {
+    "dampingRatio": 0.86,
+    "stiffness": 380
+   },
+   "dismiss": {
+    "fractionThreshold": 0.4,
+    "velocityDpPerSec": 700
+   },
+   "behindColor": "#000000"
+  },
+  "gaps": [
+   "Real sheet grows slightly taller while rising; not copied.",
+   "Single height only."
+  ],
+  "placements": [
+   "Settings: tap 'Settings' in the profile menu or tab bar.",
+   "Account switcher: tap the avatar in the top bar.",
+   "Share or export options after tapping a Share button.",
+   "Any secondary screen that should keep the main page visible behind it."
+  ],
+  "prompt": "Build ANIM-01 (Floating Sheet \u00b7 Scaled Page) for the Settings screen. Open it when the user taps the Settings row in the profile menu.",
+  "snippet": "val state = rememberFloatingSheetState(SheetStyle.Scaled)\nval scope = rememberCoroutineScope()\nFloatingSheetHost(state, sheet = {\n    SheetHeader(\"Settings\", onClose = { scope.launch { state.hide() } })\n    SheetCard { Text(\"Accounts\") }\n}) {\n    ProfileScreen(onSettingsClick = { scope.launch { state.show() } })\n}"
+ },
+ {
+  "code": "ANIM-02",
+  "folder": "02-floating-sheet-inset",
+  "name": "Floating Sheet \u00b7 Inset",
+  "kt": "FloatingSheet.kt",
+  "entry": "SheetStyle.Inset",
+  "video": "ScreenRecording 21-06-13 (5.6 s)",
+  "summary": "A shorter floating card rises from the bottom over a page that only dims. The page does not move or scale. No keyboard is involved.",
+  "trigger": "Tap a button or row (e.g. Usage).",
+  "anatomy": [
+   "Page: static, only dimmed.",
+   "Scrim: black overlay.",
+   "Sheet: card inset 8 dp on the sides and 4 dp at the bottom, 36 dp corners, about half the screen tall, handle, header (X left, title center, actions right)."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap",
+    "\u2014",
+    "\u2014",
+    ""
+   ],
+   [
+    "0-400",
+    "Sheet translateY",
+    "100%",
+    "0",
+    "spring d=0.88 k=420"
+   ],
+   [
+    "0-400",
+    "Scrim alpha",
+    "0",
+    "0.25",
+    "same spring"
+   ],
+   [
+    "close 0-350",
+    "reverse",
+    "",
+    "",
+    "drag-down, tap dim area, X or back"
+   ]
+  ],
+  "values": {
+   "sideInsetDp": 8,
+   "bottomInsetDp": 4,
+   "sheetCornerDp": 36,
+   "heightFraction": 0.5,
+   "backgroundScale": 1.0,
+   "backgroundCornerDp": 0,
+   "scrimAlpha": 0.25,
+   "spring": {
+    "dampingRatio": 0.88,
+    "stiffness": 420
+   },
+   "dismiss": {
+    "fractionThreshold": 0.4,
+    "velocityDpPerSec": 700
+   }
+  },
+  "gaps": [
+   "Single height only."
+  ],
+  "placements": [
+   "Usage or quota details from a header button.",
+   "Quick filters or sort options on a list screen.",
+   "Short info panels (status, details) that need half the screen.",
+   "Anywhere a small floating panel is enough and the page must stay still."
+  ],
+  "prompt": "Build ANIM-02 (Floating Sheet \u00b7 Inset) as the Usage panel. Open it from the 'Usage' button in the top bar.",
+  "snippet": "val state = rememberFloatingSheetState(SheetStyle.Inset)\nFloatingSheetHost(state, sheet = {\n    SheetHeader(\"Usage\", onClose = { scope.launch { state.hide() } })\n    SheetCard { Text(\"41% used\") }\n}) {\n    HomeScreen(onUsageClick = { scope.launch { state.show() } })\n}"
+ },
+ {
+  "code": "ANIM-03",
+  "folder": "03-context-menu-morph",
+  "name": "Context Menu \u00b7 Morph",
+  "kt": "MorphMenu.kt",
+  "entry": "MorphMenu",
+  "video": "ScreenRecording 21-08-36 (3.3 s)",
+  "summary": "Tapping a round '...' button grows a menu out of that button's corner. Content starts big and blurry, then settles sharp. Dismiss shrinks it back into the button.",
+  "trigger": "Tap the top-right '...' button.",
+  "anatomy": [
+   "Anchor: round button, top right.",
+   "Menu: 240 dp wide, 20 dp corners, translucent white, shadow, anchored at its top-right corner.",
+   "Rows: 45 dp high, icon left (20 dp) and label 16 sp; thin divider before the last two rows.",
+   "No page dim."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap the button",
+    "\u2014",
+    "\u2014",
+    ""
+   ],
+   [
+    "0-250",
+    "Menu scale (origin top-right)",
+    "0.25",
+    "1.0",
+    "spring d=0.78 k=520"
+   ],
+   [
+    "0-250",
+    "Menu alpha",
+    "0",
+    "1",
+    "reaches 1 at 40% of progress"
+   ],
+   [
+    "0-250",
+    "Content scale",
+    "1.5",
+    "1.0",
+    "same spring"
+   ],
+   [
+    "0-250",
+    "Content blur",
+    "14 dp",
+    "0",
+    "API 31+ only"
+   ],
+   [
+    "close 0-180",
+    "reverse",
+    "",
+    "",
+    "tween 180 ms ease-in; tap outside or pick a row"
+   ]
+  ],
+  "values": {
+   "widthDp": 240,
+   "cornerDp": 20,
+   "rowHeightDp": 45,
+   "iconDp": 20,
+   "labelSp": 16,
+   "startScale": 0.25,
+   "contentStartScale": 1.5,
+   "blurStartDp": 14,
+   "openSpring": {
+    "dampingRatio": 0.78,
+    "stiffness": 520
+   },
+   "closeTweenMs": 180,
+   "surfaceColor": "#F2FFFFFF"
+  },
+  "gaps": [
+   "Android has no backdrop blur; the surface is 95% white instead.",
+   "Content blur is ignored below API 31."
+  ],
+  "placements": [
+   "Chat or session screen: the '...' button in the top bar (Pin, Rename, Share, Archive).",
+   "List row overflow: the '...' on a card.",
+   "Any toolbar button that opens 4 to 8 quick actions."
+  ],
+  "prompt": "Build ANIM-03 (Context Menu \u00b7 Morph) on the '...' button in the chat screen top bar with items Pin, Rename, Share, Archive, Send feedback.",
+  "snippet": "var open by remember { mutableStateOf(false) }\nBox(Modifier.fillMaxSize()) {\n    ChatScreen(onMoreClick = { open = true })\n    MorphMenu(open, { open = false }, Modifier.align(Alignment.TopEnd).padding(top = 56.dp, end = 16.dp)) {\n        MenuItem(\"Pin\", Icons.Default.Add) { open = false }\n        MenuItem(\"Rename\", Icons.Default.Edit) { open = false }\n        MenuDivider()\n        MenuItem(\"Archive\", Icons.Default.Delete) { open = false }\n    }\n}"
+ },
+ {
+  "code": "ANIM-04",
+  "folder": "04-docked-sheet-full-height",
+  "name": "Docked Sheet \u00b7 Full Height",
+  "kt": "FloatingSheet.kt",
+  "entry": "SheetStyle.Docked",
+  "video": "ScreenRecording 21-08-47 (6.3 s)",
+  "summary": "A tall sheet that touches the left, right and bottom edges rises almost to the top. The page only dims.",
+  "trigger": "Tap a round button in the header.",
+  "anatomy": [
+   "Page: static, dimmed.",
+   "Sheet: full width, about 92% tall, top corners 40 dp, bottom square, small handle, header with X and centered title."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap",
+    "\u2014",
+    "\u2014",
+    ""
+   ],
+   [
+    "0-330",
+    "Sheet translateY",
+    "100%",
+    "0",
+    "spring d=0.90 k=450"
+   ],
+   [
+    "0-330",
+    "Scrim alpha",
+    "0",
+    "0.25",
+    "same spring"
+   ],
+   [
+    "close 0-300",
+    "reverse",
+    "",
+    "",
+    "drag-down, tap dim area, X or back"
+   ]
+  ],
+  "values": {
+   "sideInsetDp": 0,
+   "bottomInsetDp": 0,
+   "topCornerDp": 40,
+   "heightFraction": 0.92,
+   "scrimAlpha": 0.25,
+   "spring": {
+    "dampingRatio": 0.9,
+    "stiffness": 450
+   },
+   "backgroundScale": 1.0,
+   "dismiss": {
+    "fractionThreshold": 0.4,
+    "velocityDpPerSec": 700
+   }
+  },
+  "gaps": [
+   "Timing read from a 30 fps strip of a 6 s clip; verify on device."
+  ],
+  "placements": [
+   "Activity or history list opened from a header button.",
+   "Long forms or pickers that need nearly the full screen.",
+   "Content that should feel like a second screen but keeps the page visible at the top."
+  ],
+  "prompt": "Build ANIM-04 (Docked Sheet \u00b7 Full Height) for the Activity screen. Open it from the clock button in the header.",
+  "snippet": "val state = rememberFloatingSheetState(SheetStyle.Docked)\nFloatingSheetHost(state, sheet = {\n    SheetHeader(\"Activity\", onClose = { scope.launch { state.hide() } })\n    SheetCard { Text(\"Environment\") }\n}) {\n    HomeScreen(onActivityClick = { scope.launch { state.show() } })\n}"
+ },
+ {
+  "code": "ANIM-05",
+  "folder": "05-push-navigation-slide",
+  "name": "Push Navigation \u00b7 Slide",
+  "kt": "PushNavigation.kt",
+  "entry": "PushNavigation",
+  "video": "ScreenRecording 21-09-06 (2.35 s)",
+  "summary": "A new screen slides in from the right edge. The old screen moves left about 30% and dims. The incoming screen has rounded left corners while moving.",
+  "trigger": "Tap a navigation button or a row.",
+  "anatomy": [
+   "Root page: moves left, dims.",
+   "Detail page: full screen, rounded left corners (40 dp) while moving, shadow on its left edge.",
+   "Back: left-edge swipe or the back button reverses it."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap",
+    "\u2014",
+    "\u2014",
+    ""
+   ],
+   [
+    "0-350",
+    "Detail translateX",
+    "100% width",
+    "0",
+    "spring d=1.0 k=380"
+   ],
+   [
+    "0-350",
+    "Root translateX",
+    "0",
+    "-30% width",
+    "same spring"
+   ],
+   [
+    "0-350",
+    "Root dim",
+    "0",
+    "0.12",
+    "same spring"
+   ],
+   [
+    "back",
+    "reverse",
+    "",
+    "",
+    "edge drag follows the finger 1:1"
+   ]
+  ],
+  "values": {
+   "rootParallax": 0.3,
+   "rootDim": 0.12,
+   "detailCornerDp": 40,
+   "spring": {
+    "dampingRatio": 1.0,
+    "stiffness": 380
+   },
+   "edgeSwipeStripDp": 20,
+   "popVelocityDpPerSec": 1500
+  },
+  "gaps": [
+   "Header title cross-fade between screens is not copied."
+  ],
+  "placements": [
+   "List to detail (a session, a task, a message).",
+   "Home to Scheduled tasks or another full screen.",
+   "Any drill-down inside the main navigation."
+  ],
+  "prompt": "Build ANIM-05 (Push Navigation \u00b7 Slide) for going from the Sessions list to the Session detail screen, with edge-swipe back.",
+  "snippet": "var pushed by remember { mutableStateOf(false) }\nPushNavigation(pushed, onBack = { pushed = false },\n    root = { SessionsList(onItemClick = { pushed = true }) },\n    detail = { SessionDetail(onBack = { pushed = false }) })"
+ },
+ {
+  "code": "ANIM-06",
+  "folder": "06-sidebar-reveal",
+  "name": "Sidebar \u00b7 Reveal",
+  "kt": "Sidebar.kt",
+  "entry": "SidebarHost",
+  "video": "ScreenRecording 21-09-20 (3.0 s)",
+  "summary": "The whole page slides right and reveals a sidebar behind it. A strip of the page stays visible on the right. The sidebar content drifts in from the left and un-dims.",
+  "trigger": "Tap the menu icon top-left, or swipe right.",
+  "anatomy": [
+   "Sidebar: sits behind the page, full screen.",
+   "Page: left corners rounded (40 dp) and shadow while open; about 18% of it stays visible on the right.",
+   "Close: tap the visible page strip, swipe left, pick an item, or back."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap menu icon",
+    "\u2014",
+    "\u2014",
+    ""
+   ],
+   [
+    "0-400",
+    "Page translateX",
+    "0",
+    "82% width",
+    "spring d=1.0 k=420"
+   ],
+   [
+    "0-400",
+    "Sidebar translateX",
+    "-25% width",
+    "0",
+    "same spring (parallax)"
+   ],
+   [
+    "0-400",
+    "Sidebar dim",
+    "0.20",
+    "0",
+    "same spring"
+   ],
+   [
+    "close 0-350",
+    "reverse",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "values": {
+   "pageOffsetFraction": 0.82,
+   "sidebarParallax": 0.25,
+   "sidebarDim": 0.2,
+   "pageCornerDp": 40,
+   "spring": {
+    "dampingRatio": 1.0,
+    "stiffness": 420
+   },
+   "flingVelocityDpPerSec": 1200
+  },
+  "gaps": [
+   "Page edge shadow strength is a guess."
+  ],
+  "placements": [
+   "Main navigation: Projects, Code, Artifacts, Recents.",
+   "Account or workspace switcher.",
+   "Any top-level menu that replaces a bottom tab bar."
+  ],
+  "prompt": "Build ANIM-06 (Sidebar \u00b7 Reveal) as the main navigation. Open it from the hamburger icon in the home top bar.",
+  "snippet": "val state = rememberSidebarState()\nSidebarHost(state, sidebar = { MainNavigation(onItemClick = { scope.launch { state.close() } }) }) {\n    HomeScreen(onMenuClick = { scope.launch { state.open() } })\n}"
+ },
+ {
+  "code": "ANIM-07",
+  "folder": "07-search-bar-expand",
+  "name": "Search Bar \u00b7 Expand",
+  "kt": "ExpandingSearchBar.kt",
+  "entry": "ExpandingSearchBar",
+  "video": "ScreenRecording 21-14-29 (3.8 s)",
+  "summary": "The bottom bar has a round search button and a pill action. Tapping search grows the button into a full-width field, adds an X button, pushes the pill out, and rides up on the keyboard. Close reverses.",
+  "trigger": "Tap the round search button.",
+  "anatomy": [
+   "Collapsed: 44 dp search circle (left) and an action pill (right).",
+   "Expanded: field takes the full width minus the X circle; X circle 44 dp on the right.",
+   "The bar sits on top of the keyboard."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap search",
+    "\u2014",
+    "\u2014",
+    ""
+   ],
+   [
+    "0-400",
+    "Field width",
+    "44 dp",
+    "full - 52 dp",
+    "spring d=0.90 k=420"
+   ],
+   [
+    "0-400",
+    "X button alpha and scale",
+    "0 / 0.6",
+    "1 / 1",
+    "same spring"
+   ],
+   [
+    "0-400",
+    "Pill alpha and translateX",
+    "1 / 0",
+    "0 / +24 dp",
+    "fades out in the first 30%"
+   ],
+   [
+    "0-400",
+    "Field text alpha",
+    "0",
+    "1",
+    "starts at 30%"
+   ],
+   [
+    "0-400",
+    "Keyboard",
+    "hidden",
+    "shown",
+    "system; bar follows via imePadding"
+   ],
+   [
+    "close",
+    "reverse",
+    "",
+    "",
+    "pill fades in after 30%"
+   ]
+  ],
+  "values": {
+   "circleDp": 44,
+   "gapDp": 8,
+   "spring": {
+    "dampingRatio": 0.9,
+    "stiffness": 420
+   },
+   "pillSlideDp": 24,
+   "fieldTextFadeStart": 0.3,
+   "pillFadeStart": 0.3,
+   "xStartScale": 0.6
+  },
+  "gaps": [
+   "Keyboard motion is Android's own; only the bar is animated."
+  ],
+  "placements": [
+   "Sessions or chat list: search plus 'New session' pill at the bottom.",
+   "Any list screen with a bottom action bar.",
+   "Filter fields that should sit just above the keyboard."
+  ],
+  "prompt": "Build ANIM-07 (Search Bar \u00b7 Expand) at the bottom of the Sessions list, with a 'New session' pill as the action.",
+  "snippet": "var expanded by remember { mutableStateOf(false) }\nvar query by remember { mutableStateOf(\"\") }\nColumn(Modifier.fillMaxSize()) {\n    SessionsList(query, Modifier.weight(1f))\n    ExpandingSearchBar(expanded, { expanded = it }, query, { query = it }) {\n        Button(onClick = { /* new session */ }) { Text(\"New session\") }\n    }\n}"
+ },
+ {
+  "code": "ANIM-08",
+  "folder": "08-sidebar-scaled-card",
+  "name": "Sidebar \u00b7 Scaled Card",
+  "kt": "SidebarCard.kt",
+  "entry": "SidebarCardHost",
+  "video": "1000051292 (5.6 s, iPad split view, dark theme)",
+  "summary": "The page turns into a rounded, slightly smaller card and slides right, revealing a sidebar behind it. The sidebar title stays; its list fades and drifts in from the left once the card is part-way across.",
+  "trigger": "Tap the menu icon top-left, or swipe right. Tap the visible card, swipe left, or press back to close.",
+  "anatomy": [
+   "Sidebar: solid black behind the page. Header (logo/title) always visible; list below fades and slides in.",
+   "Page card: scales to 91% (anchored left, centered vertically), 32 dp rounded corners on all four sides, 1 dp hairline border, no dim.",
+   "Resting position: card left edge at 83% of the width; the rest of the card runs off-screen to the right."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap menu icon",
+    "\u2014",
+    "\u2014",
+    ""
+   ],
+   [
+    "0-400",
+    "Card translateX",
+    "0",
+    "83% width",
+    "spring d=1.0 k=420"
+   ],
+   [
+    "0-400",
+    "Card scale (origin left-center)",
+    "1.00",
+    "0.91",
+    "same spring"
+   ],
+   [
+    "0-400",
+    "Card corner radius",
+    "0 dp",
+    "32 dp",
+    "same spring"
+   ],
+   [
+    "0-400",
+    "Card hairline border",
+    "off",
+    "1 dp white 12%",
+    "visible whenever progress > 0"
+   ],
+   [
+    "35%-100% progress",
+    "Sidebar list alpha",
+    "0",
+    "1",
+    "header stays at 1 the whole time"
+   ],
+   [
+    "0-400",
+    "Sidebar list translateX",
+    "-40 dp",
+    "0",
+    "same spring"
+   ],
+   [
+    "close 0-350",
+    "reverse",
+    "",
+    "",
+    "list fades out first while the card slides back"
+   ]
+  ],
+  "values": {
+   "pageOffsetFraction": 0.83,
+   "pageScale": 0.91,
+   "pageCornerDp": 32,
+   "borderDp": 1,
+   "borderColor": "#1FFFFFFF",
+   "spring": {
+    "dampingRatio": 1.0,
+    "stiffness": 420
+   },
+   "contentFadeStart": 0.35,
+   "contentSlideDp": 40,
+   "flingVelocityDpPerSec": 1200,
+   "sidebarColor": "#000000"
+  },
+  "gaps": [
+   "Recorded on a tablet split view; scale and offsets are measured from that window, so check them on a phone.",
+   "Corner radius and border opacity are estimated from a small strip."
+  ],
+  "placements": [
+   "Workspace or channel switcher (Everything, channels, folders, New channel).",
+   "Main navigation on dark-themed apps where a flat slide would look heavy.",
+   "Any sidebar where the page should feel like a card lifted off the background."
+  ],
+  "prompt": "Build ANIM-08 (Sidebar \u00b7 Scaled Card) as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.",
+  "snippet": "val state = rememberSidebarCardState()\nSidebarCardHost(\n    state,\n    sidebarHeader = { WorkspaceTitle() },\n    sidebarContent = { ChannelList(onChannelClick = { scope.launch { state.close() } }) },\n) {\n    ChatScreen(onMenuClick = { scope.launch { state.open() } })\n}"
+ }
+]

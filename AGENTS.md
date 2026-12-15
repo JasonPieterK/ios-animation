@@ -1,13 +1,19 @@
 # Agent instructions
 
-Goal: rebuild iOS-native animations in an Android app so they feel the same.
+Goal: rebuild iOS-native animations in an Android app (Jetpack Compose) so they feel the same.
 
-1. Open `animations/<id>/SPEC.md`. It is the source of truth. `spec.json` has the same numbers.
-2. Copy `android-compose/*.kt` into the app, fix the `// REPLACE_ME` package line, adapt to the app's theme.
-3. Copy MOTION only. Never copy colors, fonts, icons or copy text from `frames/`.
-4. One progress value drives all parts. Springs, not fixed tweens, except where the spec says tween.
-5. Must be interruptible, gesture-driven where the spec says so, and respond to the back button.
-6. Animate with `graphicsLayer` (no recomposition or layout per frame).
-7. Do not change values silently. If you tune, update `spec.json` and `SPEC.md` in the same change.
-8. Check every item in the spec's acceptance checklist before reporting done.
-9. Adding a new animation: copy `templates/ANIMATION_TEMPLATE.md`, folder name `NN-kebab-case-description`.
+The user names an animation by **code**: `ANIM-01`, `ANIM-02`, … (full list in `README.md`). Example: "Build ANIM-03 on the chat top bar."
+
+1. Find the folder for the code in `README.md` → `animations/<folder>/SPEC.md`. It is the source of truth.
+2. Read `USAGE.md` for where that animation goes and an example wiring. If the user did not say where, ask once, or pick the first example placement.
+3. Open `previews/<folder>.html` in a browser (or `python3 -m http.server` and open `previews/index.html`). It is the VISUAL TARGET: tap the phone, drag, use slow-mo and the scrub slider. Match it.
+4. Copy `animations/<folder>/android-compose/*.kt` into the app, fix the `// REPLACE_ME` package line, adapt to the app's theme.
+5. Copy MOTION only. Never copy colors, fonts, icons or text from `frames/`.
+6. One progress value drives all parts. Springs, not fixed tweens, except where the spec says tween.
+7. Must be interruptible, draggable where the spec says so, and respond to the back button.
+8. Animate with `graphicsLayer` (no recomposition or layout per frame).
+9. Do not change values silently. To tune: edit `catalog.json`, run `python3 tools/build.py` (regenerates SPEC.md, spec.json, USAGE.md, README table, previews). Do not hand-edit generated files.
+10. Check every item in the SPEC's acceptance checklist before reporting done.
+11. New animation: add an entry to `catalog.json` (next free code), add `android-compose/` code and a scene in `tools/preview.src.js`, then run the build.
+
+Do not stack two sheets. Close one before opening another.
