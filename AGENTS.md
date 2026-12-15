@@ -12,4 +12,4 @@ Goal: rebuild iOS-native animations in an Android app so they feel the same.
 8. Do not change values silently. If you tune, update `spec.json` and `SPEC.md` in the same change.
 9. Check every item in the spec's acceptance checklist before reporting done.
 10. Adding a new animation: copy `templates/ANIMATION_TEMPLATE.md`, folder name `NN-kebab-case-description`.
-10. After tuning values, run `python3 tools/build_previews.py` so the previews match `spec.json`. If you need different motion, change it in the preview first (Copy spec.json button), then update the spec files.
+11. After tuning values, run `python3 tools/build_previews.py` so the previews match `spec.json`. If you need different motion, change it in the preview first (Copy spec.json button), then update the spec files.
