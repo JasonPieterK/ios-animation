@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><title>ANIM-05 · Push Navigation · Slide</title>
+<meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
+<style>*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,-apple-system,sans-serif;background:#eceae6;color:#222;display:flex;gap:40px;padding:32px;justify-content:center;align-items:flex-start;min-height:100vh}
+#stage{flex:none}#side{width:340px}.chip{display:inline-block;background:#222;color:#fff;border-radius:7px;padding:2px 9px;font-weight:600;font-size:12px;letter-spacing:.04em}
+h1{font-size:22px;margin:8px 0 6px}p{margin:0 0 12px;color:#555}.hint{background:#fff;border-radius:12px;padding:10px 12px;margin:12px 0;box-shadow:0 0 0 1px #0001}
+.hint b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#888;margin-bottom:2px}
+button.p{font:600 14px system-ui;padding:9px 16px;border-radius:10px;border:0;background:#222;color:#fff;cursor:pointer;margin:0 6px 6px 0}button.p.g{background:#fff;color:#222;box-shadow:0 0 0 1px #0002}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}.row label{display:flex;align-items:center;gap:6px}#scrub{flex:1}#readout{font-variant-numeric:tabular-nums;color:#666;font-size:12px;width:90px;text-align:right}
+pre{white-space:pre-wrap;background:#fff;border-radius:12px;padding:10px 12px;margin:0 0 8px;font:12.5px/1.45 ui-monospace,Menlo,monospace;box-shadow:0 0 0 1px #0001}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}#params{max-height:300px;overflow:auto;margin-top:6px}#params label{display:flex;justify-content:space-between;gap:8px;margin:3px 0;font-size:13px}#params input{width:90px}
+.u{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}.u:active{filter:brightness(.93)}
+body.mini{padding:14px;background:transparent;display:block}body.mini #side{display:none}body.mini #stage{transform-origin:0 0}
+@media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
+</style>
+<div id=stage><div id=phone></div></div>
+<div id=side>
+<span class=chip>ANIM-05</span><h1>Push Navigation · Slide</h1><p>A new screen slides in from the right edge. The old screen moves left about 30% and dims. The incoming screen has rounded left corners while moving.</p>
+<div class=hint><b>Try it</b>Tap a navigation button or a row. You can also drag, or use the buttons below.</div>
+<button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
+<div class=row><label><input type=checkbox id=slow> slow-mo 0.2x</label></div>
+<div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build ANIM-05 (Push Navigation · Slide) for going from the Sessions list to the Session detail screen, with edge-swipe back.</pre><button class="p g" id=copyprompt>Copy prompt</button><div style="color:#888;font-size:12px">Spec: animations/05-push-navigation-slide/SPEC.md</div></div>
+<details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
+</div>
+<script>window.SPEC={"code": "ANIM-05", "id": "05-push-navigation-slide", "name": "Push Navigation \u00b7 Slide", "values": {"rootParallax": 0.3, "rootDim": 0.12, "detailCornerDp": 40, "spring": {"dampingRatio": 1.0, "stiffness": 380}, "edgeSwipeStripDp": 20, "popVelocityDpPerSec": 1500}}</script><script src=preview.js></script>

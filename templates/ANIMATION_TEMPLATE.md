@@ -1,29 +1,15 @@
-# <Animation name>
+# ANIM-NN · <Name>
 
-- **ID:** `NN-kebab-name`
-- **Source video:** <file, length, fps>
-- **Android reference:** `android-compose/<File>.kt`
+Add this as a new entry in `catalog.json` (fields below), then run `python3 tools/build.py`.
 
-## Summary
-One or two sentences: what it looks like.
+- code: `ANIM-NN`
+- folder: `NN-kebab-case-name`
+- name: short, distinct (e.g. "Sidebar · Reveal")
+- kt / entry: Kotlin file and main composable or preset
+- video: source file, length
+- summary, trigger, anatomy[], timeline[[time, what, from, to, note]], values{}, gaps[]
+- placements[]: 3-4 example places in an app
+- prompt: one example sentence the user can give an agent
+- snippet: minimal Compose wiring
 
-## Trigger
-
-## Anatomy
-- Part: what it is
-
-## Timeline (ms from trigger)
-| Time | What moves | From | To | Easing / note |
-|---|---|---|---|---|
-
-## Values
-```json
-{}
-```
-
-## Rules for the implementing agent
-
-## Acceptance checklist
-- [ ]
-
-## Known gaps
+Also add a scene named after the folder in `tools/preview.src.js`.

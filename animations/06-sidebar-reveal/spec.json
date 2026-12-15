@@ -1,0 +1,18 @@
+{
+  "code": "ANIM-06",
+  "id": "06-sidebar-reveal",
+  "name": "Sidebar \u00b7 Reveal",
+  "source_video": "ScreenRecording 21-09-20 (3.0 s)",
+  "android_entry": "android-compose/Sidebar.kt::SidebarHost",
+  "values": {
+    "pageOffsetFraction": 0.82,
+    "sidebarParallax": 0.25,
+    "sidebarDim": 0.2,
+    "pageCornerDp": 40,
+    "spring": {
+      "dampingRatio": 1.0,
+      "stiffness": 420
+    },
+    "flingVelocityDpPerSec": 1200
+  }
+}

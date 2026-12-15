@@ -1,0 +1,25 @@
+{
+  "code": "ANIM-01",
+  "id": "01-floating-sheet-scaled",
+  "name": "Floating Sheet \u00b7 Scaled Page",
+  "source_video": "ScreenRecording 21-01-52 (4.0 s)",
+  "android_entry": "android-compose/FloatingSheet.kt::SheetStyle.Scaled",
+  "values": {
+    "sideInsetDp": 8,
+    "bottomInsetDp": 8,
+    "sheetCornerDp": 36,
+    "heightFraction": 0.88,
+    "backgroundScale": 0.92,
+    "backgroundCornerDp": 36,
+    "scrimAlpha": 0.35,
+    "spring": {
+      "dampingRatio": 0.86,
+      "stiffness": 380
+    },
+    "dismiss": {
+      "fractionThreshold": 0.4,
+      "velocityDpPerSec": 700
+    },
+    "behindColor": "#000000"
+  }
+}

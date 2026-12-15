@@ -1,7 +1,8 @@
 {
+  "code": "ANIM-03",
   "id": "03-context-menu-morph",
-  "title": "Context menu morphs out of its button",
-  "source_video": "ScreenRecording 21-08-36 (3.3 s, 60 fps)",
+  "name": "Context Menu \u00b7 Morph",
+  "source_video": "ScreenRecording 21-08-36 (3.3 s)",
   "android_entry": "android-compose/MorphMenu.kt::MorphMenu",
   "values": {
     "widthDp": 240,
@@ -9,7 +10,6 @@
     "rowHeightDp": 45,
     "iconDp": 20,
     "labelSp": 16,
-    "originTopRight": true,
     "startScale": 0.25,
     "contentStartScale": 1.5,
     "blurStartDp": 14,
