@@ -4,6 +4,7 @@
 - **Source video:** ScreenRecording 21-09-20 (3.0 s, 60 fps) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/SideDrawer.kt` → `SideDrawerHost`
 - **Machine-readable values:** `spec.json`
+- **Live preview (visual target):** `../../previews/06-side-drawer-reveal.html` (open in a browser; slow-mo, scrub, tunable values)
 
 ## Summary
 The whole page slides right and reveals a drawer behind it. The page keeps a visible strip on the right. The drawer content drifts in from the left and un-dims.
@@ -50,6 +51,7 @@ Tap the menu icon top-left (or swipe right).
 - Back gesture / back button must close it.
 
 ## Acceptance checklist
+- [ ] Side by side with the live preview (slow-mo + scrub) the Android build matches at 0, 25, 50, 75, 100% progress.
 - [ ] Timeline above matches within ~50 ms on a mid-range device.
 - [ ] No frame where parts are out of sync.
 - [ ] Closing mid-open works.

@@ -12,6 +12,9 @@ Specs and Android (Jetpack Compose) reference code that copy the **motion** of n
 | 6 | [`06-side-drawer-reveal`](animations/06-side-drawer-reveal/SPEC.md) | Side drawer: page slides away |
 | 7 | [`07-search-bar-expand-keyboard`](animations/07-search-bar-expand-keyboard/SPEC.md) | Search bar expands above the keyboard |
 
+## Live previews
+Open `previews/index.html` in a browser. Each animation has an interactive preview (open/close, slow-mo, scrub, editable values). Agents use it as the visual target for the Android build. Regenerate after editing a spec: `python3 tools/build_previews.py`.
+
 ## Folder layout
 ```
 animations/<id>/
@@ -19,6 +22,8 @@ animations/<id>/
   spec.json        same numbers, machine readable
   android-compose/ copy-paste Kotlin reference
   frames/          video contact sheets (motion reference only)
+previews/                   interactive web previews (generated from spec.json)
+tools/build_previews.py     regenerates previews
 tokens/motion-tokens.json   shared springs, radii
 templates/ANIMATION_TEMPLATE.md   copy for each new animation
 AGENTS.md          rules for coding agents

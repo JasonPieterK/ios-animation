@@ -4,6 +4,7 @@
 - **Source video:** ScreenRecording 21-08-36 (3.3 s, 60 fps) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/MorphMenu.kt` → `MorphMenu`
 - **Machine-readable values:** `spec.json`
+- **Live preview (visual target):** `../../previews/03-context-menu-morph.html` (open in a browser; slow-mo, scrub, tunable values)
 
 ## Summary
 Tapping a round '...' button grows a menu from that button's corner. Content starts big and blurry, then settles sharp. Dismiss shrinks it back into the button.
@@ -59,6 +60,7 @@ Tap the top-right '...' button.
 - Back gesture / back button must close it.
 
 ## Acceptance checklist
+- [ ] Side by side with the live preview (slow-mo + scrub) the Android build matches at 0, 25, 50, 75, 100% progress.
 - [ ] Timeline above matches within ~50 ms on a mid-range device.
 - [ ] No frame where parts are out of sync.
 - [ ] Closing mid-open works.

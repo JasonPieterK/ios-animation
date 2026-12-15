@@ -4,6 +4,7 @@
 - **Source video:** ScreenRecording 21-08-47 (6.3 s, 60 fps) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/FloatingSheet.kt` → `SheetStyle.Docked`
 - **Machine-readable values:** `spec.json`
+- **Live preview (visual target):** `../../previews/04-bottom-sheet-docked-full-height.html` (open in a browser; slow-mo, scrub, tunable values)
 
 ## Summary
 A tall sheet that touches left, right and bottom edges rises almost to the top. Page only dims (no scale).
@@ -49,6 +50,7 @@ Tap a round button in the header.
 - Back gesture / back button must close it.
 
 ## Acceptance checklist
+- [ ] Side by side with the live preview (slow-mo + scrub) the Android build matches at 0, 25, 50, 75, 100% progress.
 - [ ] Timeline above matches within ~50 ms on a mid-range device.
 - [ ] No frame where parts are out of sync.
 - [ ] Closing mid-open works.

@@ -4,6 +4,7 @@
 - **Source video:** ScreenRecording 21-09-06 (2.35 s, 60 fps) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/PushNavigation.kt` → `PushNavigation`
 - **Machine-readable values:** `spec.json`
+- **Live preview (visual target):** `../../previews/05-navigation-push-slide.html` (open in a browser; slow-mo, scrub, tunable values)
 
 ## Summary
 New screen slides in from the right edge. Old screen moves left about 30% and dims. Incoming screen has rounded left corners while moving.
@@ -50,6 +51,7 @@ Tap a nav button (e.g. clock icon).
 - Back gesture / back button must close it.
 
 ## Acceptance checklist
+- [ ] Side by side with the live preview (slow-mo + scrub) the Android build matches at 0, 25, 50, 75, 100% progress.
 - [ ] Timeline above matches within ~50 ms on a mid-range device.
 - [ ] No frame where parts are out of sync.
 - [ ] Closing mid-open works.

@@ -4,6 +4,7 @@
 - **Source video:** ScreenRecording 21-01-52 (4.0 s, 60 fps) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/FloatingSheet.kt` → `SheetStyle.Scaled`
 - **Machine-readable values:** `spec.json`
+- **Live preview (visual target):** `../../previews/01-bottom-sheet-floating-scaled.html` (open in a browser; slow-mo, scrub, tunable values)
 
 ## Summary
 A card with margin on all sides rises from the bottom. The page behind shrinks, rounds its corners and dims.
@@ -64,6 +65,7 @@ Tap a row/button (e.g. Settings).
 - Back gesture / back button must close it.
 
 ## Acceptance checklist
+- [ ] Side by side with the live preview (slow-mo + scrub) the Android build matches at 0, 25, 50, 75, 100% progress.
 - [ ] Timeline above matches within ~50 ms on a mid-range device.
 - [ ] No frame where parts are out of sync.
 - [ ] Closing mid-open works.

@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>Search bar expands above the keyboard</title><style>body{margin:0;font:14px system-ui;background:#eceae6;color:#222;display:flex;gap:32px;padding:32px;flex-wrap:wrap;align-items:flex-start}
+#side{width:320px}h1{font-size:18px;margin:0 0 4px}p{margin:4px 0 12px;color:#555}button{font:600 14px system-ui;padding:10px 18px;border-radius:10px;border:0;background:#222;color:#fff;cursor:pointer;margin-right:8px}
+#params{margin-top:12px;max-height:420px;overflow:auto}#params label{display:flex;justify-content:space-between;gap:8px;margin:3px 0}#params input{width:90px}
+#scrub{width:100%;margin:12px 0}</style>
+<div id=phone></div>
+<div id=side><h1>Search bar expands above the keyboard</h1><p>07-search-bar-expand-keyboard. Motion only. Values from spec.json; edit below to tune, then copy.</p>
+<button id=toggle>Open</button><label><input type=checkbox id=slow> slow-mo (0.2x)</label>
+<input type=range id=scrub min=0 max=1 step=0.001 value=0><div id=readout></div>
+<button id=copy style="margin-top:10px">Copy spec.json</button><div id=params></div></div>
+<script>window.SPEC={"id": "07-search-bar-expand-keyboard", "title": "Search bar expands above the keyboard", "source_video": "ScreenRecording 21-14-29 (3.8 s, 60 fps)", "android_entry": "android-compose/ExpandingSearchBar.kt::ExpandingSearchBar", "values": {"circleDp": 44, "gapDp": 8, "spring": {"dampingRatio": 0.9, "stiffness": 420}, "pillSlideDp": 24, "fieldTextFadeStart": 0.3, "pillFadeStart": 0.3, "xStartScale": 0.6}}</script><script src=preview.js></script>

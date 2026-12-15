@@ -4,6 +4,7 @@
 - **Source video:** ScreenRecording 21-06-13 (5.6 s, 60 fps) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/FloatingSheet.kt` → `SheetStyle.Inset`
 - **Machine-readable values:** `spec.json`
+- **Live preview (visual target):** `../../previews/02-bottom-sheet-floating-inset.html` (open in a browser; slow-mo, scrub, tunable values)
 
 ## Summary
 Shorter floating card rises from the bottom over a still page that only dims. If the keyboard is open it slides away as the sheet comes up and returns when the sheet closes.
@@ -59,6 +60,7 @@ Tap a button while the keyboard is open.
 - Back gesture / back button must close it.
 
 ## Acceptance checklist
+- [ ] Side by side with the live preview (slow-mo + scrub) the Android build matches at 0, 25, 50, 75, 100% progress.
 - [ ] Timeline above matches within ~50 ms on a mid-range device.
 - [ ] No frame where parts are out of sync.
 - [ ] Closing mid-open works.

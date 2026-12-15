@@ -4,6 +4,7 @@
 - **Source video:** ScreenRecording 21-14-29 (3.8 s, 60 fps) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/ExpandingSearchBar.kt` → `ExpandingSearchBar`
 - **Machine-readable values:** `spec.json`
+- **Live preview (visual target):** `../../previews/07-search-bar-expand-keyboard.html` (open in a browser; slow-mo, scrub, tunable values)
 
 ## Summary
 Bottom bar has a round search button and a pill action. Tapping search grows the button into a full-width field, adds an X button, pushes the pill out, and rides up on the keyboard. Close reverses.
@@ -53,6 +54,7 @@ Tap the round search button.
 - Back gesture / back button must close it.
 
 ## Acceptance checklist
+- [ ] Side by side with the live preview (slow-mo + scrub) the Android build matches at 0, 25, 50, 75, 100% progress.
 - [ ] Timeline above matches within ~50 ms on a mid-range device.
 - [ ] No frame where parts are out of sync.
 - [ ] Closing mid-open works.
