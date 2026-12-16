@@ -1,0 +1,34 @@
+{
+  "code": "ANIM-13",
+  "id": "13-swipe-actions",
+  "name": "Row \u00b7 Swipe Actions",
+  "source_video": "research: Apple UIKit docs UISwipeActionsConfiguration (performsFirstActionWithFullSwipe); community measurements (no video)",
+  "android_entry": "android-compose/SwipeActions.kt::SwipeActionRow",
+  "values": {
+    "actionWidthDp": 76,
+    "actionCount": 2,
+    "openOffsetDp": 152,
+    "snapFraction": 0.5,
+    "fullSwipeFraction": 0.6,
+    "flingVelocityDpPerSec": 800,
+    "directionLockDp": 8,
+    "fullSwipeCollapseMs": 250,
+    "rowHeightDp": 64,
+    "spring": {
+      "dampingRatio": 0.9,
+      "stiffness": 500
+    }
+  },
+  "confidence": {
+    "actionWidthDp": "estimated",
+    "actionCount": "estimated",
+    "openOffsetDp": "estimated",
+    "snapFraction": "estimated",
+    "fullSwipeFraction": "estimated",
+    "flingVelocityDpPerSec": "estimated",
+    "directionLockDp": "estimated",
+    "fullSwipeCollapseMs": "estimated",
+    "rowHeightDp": "estimated",
+    "spring": "estimated"
+  }
+}
