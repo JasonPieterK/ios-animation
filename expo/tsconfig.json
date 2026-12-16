@@ -1,5 +1,5 @@
 {
   "extends": "expo/tsconfig.base",
-  "compilerOptions": { "strict": true, "noEmit": true, "skipLibCheck": true },
-  "include": ["src", "example", "**/*.d.ts"]
+  "compilerOptions": { "strict": true, "noEmit": true, "skipLibCheck": true, "allowImportingTsExtensions": true },
+  "include": ["src", "tests", "example", "**/*.d.ts"]
 }

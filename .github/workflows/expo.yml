@@ -19,3 +19,5 @@ jobs:
         working-directory: expo
       - run: npx tsc --noEmit
         working-directory: expo
+      - run: npm test
+        working-directory: expo

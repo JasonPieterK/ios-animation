@@ -30,16 +30,16 @@ example/   Expo Router app, one screen per animation
 ## Run the example
 ```
 cd expo && npm install && npx expo start
-npm run typecheck
+npm run typecheck && npm test
 ```
 
 ## Use in an app (e.g. Pingr)
 Consumers cannot `npm install` a sub-folder of a git repo. Copy the source instead:
 
 ```
-# sync script: run from the app root, REPLACE_ME_PATH = path to this repo
-rm -rf lib/ios && mkdir -p lib/ios && cp -R REPLACE_ME_PATH/expo/src/. lib/ios/
+# sync script: run from the app root; <path-to-ios-animation> = where you cloned this repo
+rm -rf lib/ios && mkdir -p lib/ios && cp -R <path-to-ios-animation>/expo/src/. lib/ios/
 ```
 
 Then `import { ToggleSwitch } from "@/lib/ios"` (or a relative path). Re-run after the repo changes; never edit `lib/ios/` by hand.
-The app needs these peer deps: `react-native-reanimated` 4, `react-native-worklets`, `react-native-gesture-handler`. Wrap the app in `GestureHandlerRootView`.
+The app needs these peer deps: `react-native-reanimated` 4, `react-native-worklets`, `react-native-gesture-handler`, `expo-blur`. Wrap the app in `GestureHandlerRootView`.
