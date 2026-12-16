@@ -1,6 +1,6 @@
 import { ReactNode, useEffect, useState } from "react";
 import { BackHandler, LayoutChangeEvent, Pressable, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
-import Animated, { interpolate, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { interpolate, useAnimatedKeyboard, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { calmTiming, useReducedMotion } from "../../reducedMotion";
 import { springFromRatio } from "../../springFromRatio";
 import { values } from "./values";
@@ -19,6 +19,8 @@ export type SearchBarExpandProps = {
   fieldStyle?: StyleProp<ViewStyle>;
   closeStyle?: StyleProp<ViewStyle>;
   style?: StyleProp<ViewStyle>;
+  /** Lift the bar above the keyboard while expanded (UI-thread, useAnimatedKeyboard). */
+  avoidKeyboard?: boolean;
 };
 
 const spring = springFromRatio(values.spring.dampingRatio, values.spring.stiffness);
@@ -27,8 +29,8 @@ const clamp01 = (v: number) => {
   return Math.min(1, Math.max(0, v));
 };
 
-// shortcut: keyboard avoidance is left to the host (KeyboardAvoidingView); only backgroundColor of fieldStyle is painted (no border/shadow on the animated pill).
-export function SearchBarExpand({ expanded, onExpandedChange, searchIcon, field, closeIcon, action, fieldStyle, closeStyle, style }: SearchBarExpandProps) {
+// shortcut: shadow/elevation is painted on the middle band only (caps are clipped halves), so it fades at the round ends.
+export function SearchBarExpand({ expanded, onExpandedChange, searchIcon, field, closeIcon, action, fieldStyle, closeStyle, style, avoidKeyboard }: SearchBarExpandProps) {
   const reduced = useReducedMotion();
   const p = useSharedValue(expanded ? 1 : 0); // the single progress value
   const [maxW, setMaxW] = useState(0); // final field width, measured once per layout
@@ -48,7 +50,12 @@ export function SearchBarExpand({ expanded, onExpandedChange, searchIcon, field,
   };
 
   const c = values.circleDp;
-  const bg = StyleSheet.flatten(fieldStyle)?.backgroundColor;
+  const f = StyleSheet.flatten(fieldStyle) ?? {};
+  const kb = useAnimatedKeyboard();
+  const lift = useAnimatedStyle(() => ({ transform: [{ translateY: avoidKeyboard ? -kb.height.value * p.value : 0 }] }));
+  const { backgroundColor: bg, borderColor, borderWidth: bw = 0, shadowColor, shadowOffset, shadowOpacity, shadowRadius, elevation } = f;
+  const paint = { backgroundColor: bg, borderColor, borderWidth: bw };
+  const shadow = { shadowColor, shadowOffset, shadowOpacity, shadowRadius, elevation };
   // pill = fixed left cap + fixed-radius right cap (translateX) + rectangle between (scaleX): corners never distort
   const rightCap = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(p.value, [0, 1], [0, Math.max(0, maxW - c)]) }] }));
   const middle = useAnimatedStyle(() => ({ transform: [{ scaleX: Math.max(0.0001, interpolate(p.value, [0, 1], [0, 1])) }] }));
@@ -64,12 +71,17 @@ export function SearchBarExpand({ expanded, onExpandedChange, searchIcon, field,
   }));
 
   return (
-    <View onLayout={onLayout} style={[{ flexDirection: "row", alignItems: "center", height: values.circleDp }, style]}>
+    <Animated.View onLayout={onLayout} style={[{ flexDirection: "row", alignItems: "center", height: values.circleDp }, style, lift]}>
       <View style={{ width: c, height: c }}>
         <View style={{ position: "absolute", left: 0, top: 0, width: maxW, height: c }}>
-          <View style={{ position: "absolute", width: c, height: c, borderRadius: c / 2, backgroundColor: bg }} />
-          <Animated.View style={[{ position: "absolute", left: c / 2, width: Math.max(0, maxW - c), height: c, backgroundColor: bg, transformOrigin: "left center" }, middle]} />
-          <Animated.View style={[{ position: "absolute", width: c, height: c, borderRadius: c / 2, backgroundColor: bg }, rightCap]} />
+          {/* caps are clipped outer halves so their borders never cross the band; the band has top/bottom borders only (scaleX keeps them crisp) */}
+          <View style={{ position: "absolute", width: c / 2, height: c, overflow: "hidden" }}>
+            <View style={[{ width: c, height: c, borderRadius: c / 2 }, paint]} />
+          </View>
+          <Animated.View style={[{ position: "absolute", left: c / 2, width: Math.max(0, maxW - c), height: c, backgroundColor: bg, borderColor, borderTopWidth: bw, borderBottomWidth: bw, transformOrigin: "left center" }, shadow, middle]} />
+          <Animated.View style={[{ position: "absolute", left: c / 2, width: c / 2, height: c, overflow: "hidden" }, rightCap]}>
+            <View style={[{ position: "absolute", left: -c / 2, width: c, height: c, borderRadius: c / 2 }, paint]} />
+          </Animated.View>
           <Pressable disabled={expanded} onPress={() => onExpandedChange(true)} style={{ width: expanded ? maxW : c, height: c, justifyContent: "center" }}>
             <Animated.View style={[{ position: "absolute", left: 0, width: c, height: c, alignItems: "center", justifyContent: "center" }, iconAnim]}>
               {searchIcon}
@@ -91,6 +103,6 @@ export function SearchBarExpand({ expanded, onExpandedChange, searchIcon, field,
       <Animated.View pointerEvents={expanded ? "none" : "auto"} style={[{ position: "absolute", right: 0 }, pillAnim]}>
         {action}
       </Animated.View>
-    </View>
+    </Animated.View>
   );
 }

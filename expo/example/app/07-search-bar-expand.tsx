@@ -13,7 +13,8 @@ export default function Demo() {
         closeIcon={<Text>X</Text>}
         field={<TextInput placeholder="Filter" />}
         action={<Text style={{ backgroundColor: "#ccc", paddingHorizontal: 16, paddingVertical: 10, borderRadius: 22 }}>New</Text>}
-        fieldStyle={{ backgroundColor: "#fff" }}
+        avoidKeyboard
+        fieldStyle={{ backgroundColor: "#fff", borderColor: "#999", borderWidth: 1, shadowColor: "#000", shadowOpacity: 0.2, shadowRadius: 4, elevation: 3 }}
         closeStyle={{ backgroundColor: "#fff" }}
       />
     </View>

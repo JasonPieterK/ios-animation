@@ -2,7 +2,7 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import { BackHandler, Pressable, StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
+import Animated, { FadeOut, LinearTransition, runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
 import { calmTiming, useReducedMotion } from "../../reducedMotion";
 import { springFromRatio } from "../../springFromRatio";
 import { values } from "./values";
@@ -18,6 +18,13 @@ export type SwipeActionRowProps = {
   onOpen?: () => void;
   /** Change this value to close the row (e.g. when another row opened). */
   closeSignal?: unknown;
+  /**
+   * Full swipe calls actions[0].onTrigger and the row stays put (no animated layout property).
+   * The parent should then REMOVE the row from its data (conditional render / filter by key):
+   * the row plays a UI-thread exiting fade, and siblings glide up via layout transition
+   * (rows carry layout={LinearTransition}; keep rows as direct children keyed by id, or use
+   * Animated.FlatList itemLayoutAnimation).
+   */
 };
 
 const spring = springFromRatio(values.spring.dampingRatio, values.spring.stiffness);
@@ -48,7 +55,6 @@ export function SwipeActionRow({ actions, children, rowColor = "transparent", on
   const offset = useSharedValue(0); // px, 0 closed, negative open: the single progress value
   const start = useSharedValue(0);
   const width = useSharedValue(1);
-  const collapse = useSharedValue(0); // 0 row visible, 1 collapsed
   const latest = useRef({ actions, onOpen });
   latest.current = { actions, onOpen }; // latest-ref: gesture worklets never see stale callbacks
   const fire = useCallback(() => latest.current.actions[0]?.onTrigger(), []);
@@ -76,8 +82,6 @@ export function SwipeActionRow({ actions, children, rowColor = "transparent", on
     offset.value = go(-width.value, 0, (fin) => {
       if (!fin) return;
       runOnJS(fire)();
-      // row height is the measured constant (values.rowHeightDp); only a spacer height + opacity animate, once, on the UI thread
-      collapse.value = withTiming(1, { duration: values.fullSwipeCollapseMs });
     });
   };
 
@@ -100,10 +104,9 @@ export function SwipeActionRow({ actions, children, rowColor = "transparent", on
   }, [reduced, n, fire, opened]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const rowStyle = useAnimatedStyle(() => ({ transform: [{ translateX: offset.value }] }));
-  const wrap = useAnimatedStyle(() => ({ height: values.rowHeightDp * (1 - collapse.value), opacity: 1 - collapse.value }));
 
   return (
-    <Animated.View style={[styles.wrap, wrap]} onLayout={(e) => { width.value = e.nativeEvent.layout.width; }}>
+    <Animated.View style={styles.wrap} exiting={FadeOut.duration(values.fullSwipeCollapseMs)} layout={LinearTransition} onLayout={(e) => { width.value = e.nativeEvent.layout.width; }}>
       {actions.map((a, i) => (
         <Action key={a.key} i={i} n={n} item={a} offset={offset} onPress={() => { latest.current.actions[i]?.onTrigger(); close(); }} />
       ))}
@@ -117,7 +120,7 @@ export function SwipeActionRow({ actions, children, rowColor = "transparent", on
 }
 
 const styles = StyleSheet.create({
-  wrap: { overflow: "hidden" },
+  wrap: { overflow: "hidden", height: values.rowHeightDp },
   fill: { flex: 1, justifyContent: "center", alignItems: "center" },
   rowBox: { position: "absolute", top: 0, left: 0, right: 0, height: values.rowHeightDp },
   action: { position: "absolute", top: 0, bottom: 0, width: aw },
