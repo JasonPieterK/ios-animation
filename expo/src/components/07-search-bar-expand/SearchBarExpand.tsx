@@ -29,7 +29,6 @@ const clamp01 = (v: number) => {
   return Math.min(1, Math.max(0, v));
 };
 
-// shortcut: shadow/elevation is painted on the middle band only (caps are clipped halves), so it fades at the round ends.
 export function SearchBarExpand({ expanded, onExpandedChange, searchIcon, field, closeIcon, action, fieldStyle, closeStyle, style, avoidKeyboard }: SearchBarExpandProps) {
   const reduced = useReducedMotion();
   const p = useSharedValue(expanded ? 1 : 0); // the single progress value
@@ -74,11 +73,15 @@ export function SearchBarExpand({ expanded, onExpandedChange, searchIcon, field,
     <Animated.View onLayout={onLayout} style={[{ flexDirection: "row", alignItems: "center", height: values.circleDp }, style, lift]}>
       <View style={{ width: c, height: c }}>
         <View style={{ position: "absolute", left: 0, top: 0, width: maxW, height: c }}>
+          {/* full-shape shadow: two whole circles + the band behind the pieces, so the round ends cast shadow too */}
+          <View style={[{ position: "absolute", width: c, height: c, borderRadius: c / 2, backgroundColor: bg }, shadow]} />
+          <Animated.View style={[{ position: "absolute", width: c, height: c, borderRadius: c / 2, backgroundColor: bg }, shadow, rightCap]} />
+          <Animated.View style={[{ position: "absolute", left: c / 2, width: Math.max(0, maxW - c), height: c, backgroundColor: bg, transformOrigin: "left center" }, shadow, middle]} />
           {/* caps are clipped outer halves so their borders never cross the band; the band has top/bottom borders only (scaleX keeps them crisp) */}
           <View style={{ position: "absolute", width: c / 2, height: c, overflow: "hidden" }}>
             <View style={[{ width: c, height: c, borderRadius: c / 2 }, paint]} />
           </View>
-          <Animated.View style={[{ position: "absolute", left: c / 2, width: Math.max(0, maxW - c), height: c, backgroundColor: bg, borderColor, borderTopWidth: bw, borderBottomWidth: bw, transformOrigin: "left center" }, shadow, middle]} />
+          <Animated.View style={[{ position: "absolute", left: c / 2, width: Math.max(0, maxW - c), height: c, backgroundColor: bg, borderColor, borderTopWidth: bw, borderBottomWidth: bw, transformOrigin: "left center" }, middle]} />
           <Animated.View style={[{ position: "absolute", left: c / 2, width: c / 2, height: c, overflow: "hidden" }, rightCap]}>
             <View style={[{ position: "absolute", left: -c / 2, width: c, height: c, borderRadius: c / 2 }, paint]} />
           </Animated.View>
