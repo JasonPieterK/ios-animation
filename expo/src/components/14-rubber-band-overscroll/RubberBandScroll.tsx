@@ -7,6 +7,7 @@ import Animated, {
   type AnimatedRef,
   useAnimatedRef,
   useAnimatedScrollHandler,
+  scrollTo,
   useAnimatedStyle,
   useSharedValue,
   withDecay,
@@ -50,7 +51,7 @@ function rubberBand(x: number, d: number) {
 }
 
 // Native scrolling; our pan only activates at an edge and moves the whole scrollable (viewport) by the rubber-band curve.
-// shortcut: platform overscroll is disabled (bounces=false); a pan that crosses back inside ends and the user lifts to continue scrolling natively.
+// Platform overscroll is disabled (bounces=false). When the pan crosses back inside the edge it keeps going: the remaining drag delta drives scrollTo, no lift needed.
 export function RubberBandScroll({ fast = false, indicatorColor = "rgba(128,128,128,0.6)", renderScrollable, style, children }: RubberBandScrollProps) {
   const reduced = useReducedMotion();
   const ref = useAnimatedRef<any>();
@@ -109,12 +110,19 @@ export function RubberBandScroll({ fast = false, indicatorColor = "rgba(128,128,
       const dy = e.translationY - lastY.value;
       lastY.value = e.translationY;
       const cur = pull.value;
-      const inward = (cur > 0 && dy < 0) || (cur < 0 && dy > 0);
-      const resist = cur !== 0 && !inward ? 1 / (1 + (Math.abs(cur) * values.rubberCoefficient) / viewH.value) ** 2 : 1;
-      const next = cur + dy * resist;
       const max = Math.max(0, contentH.value - viewH.value);
-      // past the edge pull from the matching side only; a sign flip means we are back inside
-      pull.value = (cur > 0 || (cur === 0 && y.value <= 0)) ? Math.max(0, next) : (cur < 0 || y.value >= max) ? Math.min(0, next) : 0;
+      const scrollBy = (ny: number) => { // ny = desired offset; overshoot becomes pull
+        if (ny < 0) { scrollTo(ref, 0, 0, false); y.value = 0; pull.value = -ny; }
+        else if (ny > max) { scrollTo(ref, 0, max, false); y.value = max; pull.value = -(ny - max); }
+        else { scrollTo(ref, 0, ny, false); y.value = ny; pull.value = 0; }
+      };
+      if (cur === 0) { scrollBy(y.value - dy); return; }
+      const inward = (cur > 0 && dy < 0) || (cur < 0 && dy > 0);
+      const resist = !inward ? 1 / (1 + (Math.abs(cur) * values.rubberCoefficient) / viewH.value) ** 2 : 1;
+      const next = cur + dy * resist;
+      if (cur > 0 && next < 0) scrollBy(-next); // crossed back inside: hand the remainder to scrolling
+      else if (cur < 0 && next > 0) scrollBy(max - next);
+      else pull.value = next;
     })
     .onFinalize((e) => { panning.value = false; settle(reduced ? 0 : e.velocityY); }), [reduced, spring]); // eslint-disable-line react-hooks/exhaustive-deps
 

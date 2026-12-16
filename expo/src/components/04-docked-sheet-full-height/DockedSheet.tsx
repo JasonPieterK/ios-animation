@@ -41,11 +41,12 @@ export function DockedSheet({
   const run = (to: number, velocity = 0) => {
     "worklet";
     p.value = reduced
-      ? withTiming(to, calmTiming)
+      ? withTiming(to, calmTiming, (done) => {
+          if (done && to === 0) runOnJS(setMounted)(false);
+        })
       : withSpring(to, { ...spring, velocity }, (done) => {
           if (done && to === 0) runOnJS(setMounted)(false);
         });
-    if (reduced && to === 0) runOnJS(setMounted)(false); // shortcut: unmounts at once under reduced motion
   };
 
   useEffect(() => {

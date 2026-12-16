@@ -4,6 +4,8 @@ import { BackHandler, StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
   interpolate,
+  useDerivedValue,
+  type SharedValue,
   useAnimatedStyle,
   useSharedValue,
   withSpring,
@@ -17,7 +19,8 @@ export type Detent = "medium" | "large";
 
 export type SheetDetentsProps = {
   page: React.ReactNode;
-  children?: React.ReactNode;
+  /** Node, or render prop receiving the bottom inset (px clipped below the screen edge: travel at medium, 0 at large) so scrollables can pad themselves. */
+  children?: React.ReactNode | ((contentBottomInset: SharedValue<number>) => React.ReactNode);
   initialDetent?: Detent;
   /** Called on back button while at medium (dismiss itself is ANIM-01/02/04). */
   onRequestClose?: () => void;
@@ -87,6 +90,7 @@ export function SheetDetents({
     borderRadius: reduced ? 0 : p.value * values.backgroundCornerDp,
   }));
   const scrimStyle = useAnimatedStyle(() => ({ opacity: p.value * values.scrimAlpha }));
+  const inset = useDerivedValue(() => (1 - p.value) * travel.value);
   const sheetStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: (1 - p.value) * travel.value }],
     opacity: reduced ? interpolate(p.value, [0, 1], [0.97, 1]) : 1,
@@ -113,7 +117,7 @@ export function SheetDetents({
               </View>
             </GestureDetector>
             {/* content is laid out at the large height, so large shows no blank space; at medium its bottom is clipped by the screen edge (translate only, no per-frame layout) */}
-            <View style={{ flex: 1 }}>{children}</View>
+            <View style={{ flex: 1 }}>{typeof children === "function" ? children(inset) : children}</View>
           </Animated.View>
         </GestureDetector>
       )}
