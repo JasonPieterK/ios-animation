@@ -112,8 +112,8 @@ export function SheetDetents({
                 <View style={[styles.grabber, { backgroundColor: grabberColor }]} />
               </View>
             </GestureDetector>
-            {/* shortcut: content is not re-padded at medium, its bottom sits below the screen edge; wrap it in a ScrollView or keep it short */}
-            <View style={{ flex: 1 }}>{children}</View>
+            {/* shortcut: bottom pad is fixed at the medium gap (no per-frame layout), so large leaves blank space below; animate only if that shows */}
+            <View style={{ flex: 1, paddingBottom: Math.max(0, largeH - total * values.mediumFraction) }}>{children}</View>
           </Animated.View>
         </GestureDetector>
       )}

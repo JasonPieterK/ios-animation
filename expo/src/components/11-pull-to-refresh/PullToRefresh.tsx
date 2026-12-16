@@ -2,7 +2,7 @@
 import { ReactNode, useEffect, useRef } from "react";
 import { StyleProp, View, ViewStyle } from "react-native";
 import { Gesture, GestureDetector, ScrollView } from "react-native-gesture-handler";
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, useAnimatedRef, useScrollOffset, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { calmTiming, useReducedMotion } from "../../reducedMotion";
 import { springFromRatio } from "../../springFromRatio";
@@ -18,12 +18,13 @@ export type PullToRefreshProps = {
 
 const spring = springFromRatio(values.spring.dampingRatio, values.spring.stiffness);
 
-// shortcut: spinner is a 3/4 border ring (arc grows via rotation+alpha, not a true sweep), and scrollY is written from the JS thread; upgrade to SVG arc / scroll worklet if needed.
+// shortcut: spinner is a 3/4 border ring (arc grows via rotation+alpha, not a true sweep), upgrade to SVG arc if needed.
 export function PullToRefresh({ refreshing, onRefresh, spinnerColor = "#000", style, children }: PullToRefreshProps) {
   const reduced = useReducedMotion();
   const pull = useSharedValue(0); // the single progress value (dp offset)
   const spin = useSharedValue(0);
-  const scrollY = useSharedValue(0);
+  const scrollRef = useAnimatedRef<any>();
+  const scrollY = useScrollOffset(scrollRef); // UI-thread scroll offset
   const startedAt = useRef(0);
   const settle = (to: number, velocity = 0, delay = 0) => {
     "worklet";
@@ -45,6 +46,7 @@ export function PullToRefresh({ refreshing, onRefresh, spinnerColor = "#000", st
 
   const pan = Gesture.Pan()
     .activeOffsetY(8)
+    .simultaneousWithExternalGesture(scrollRef) // pan runs alongside the native scroll, so mid-list drags still scroll
     .onBegin(() => cancelAnimation(pull))
     .onChange((e) => {
       if (scrollY.value > 0 && pull.value <= 0) return;
@@ -79,7 +81,7 @@ export function PullToRefresh({ refreshing, onRefresh, spinnerColor = "#000", st
       />
       <GestureDetector gesture={pan}>
         <Animated.View style={[{ flex: 1 }, content]}>
-          <ScrollView bounces={false} overScrollMode="never" scrollEventThrottle={16} onScroll={(e) => (scrollY.value = e.nativeEvent.contentOffset.y)}>
+          <ScrollView ref={scrollRef} bounces={false} overScrollMode="never">
             {children}
           </ScrollView>
         </Animated.View>

@@ -1,9 +1,8 @@
 // ESTIMATED values (ANIM-10): researched, not measured. Tune on device.
-// shortcut: label weight/colour cross-fade is left to renderSegment (pass `selected`), not animated here.
 import React from "react";
-import { Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { SharedValue, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { calmTiming, useReducedMotion } from "../../reducedMotion";
 import { springFromRatio } from "../../springFromRatio";
@@ -15,15 +14,31 @@ export type SegmentedControlProps = {
   onChange: (index: number) => void;
   trackColor?: string;
   pillColor?: string;
+  /** Label colours (props, never baked in). String segments cross-fade by distance to the pill. */
+  labelColor?: string;
+  selectedLabelColor?: string;
+  /** Override for non-string or custom labels. */
   renderSegment?: (label: React.ReactNode, selected: boolean) => React.ReactNode;
 };
+
+// Weight can't interpolate smoothly, so stack a regular and a semibold label and cross-fade by pill distance.
+function Label({ text, index, pos, color, selectedColor }: { text: string; index: number; pos: SharedValue<number>; color: string; selectedColor: string }) {
+  const sel = useAnimatedStyle(() => ({ opacity: Math.max(0, 1 - Math.abs(pos.value - index)) }));
+  const base = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.abs(pos.value - index)) }));
+  const t = { fontSize: v.labelSp };
+  return (
+    <View>
+      <Animated.Text style={[t, { color }, base]}>{text}</Animated.Text>
+      <Animated.Text style={[t, StyleSheet.absoluteFill, { color: selectedColor, fontWeight: "600" }, sel]}>{text}</Animated.Text>
+    </View>
+  );
+}
 
 const move = springFromRatio(v.spring.dampingRatio, v.spring.stiffness);
 const pressCfg = springFromRatio(v.pressSpring.dampingRatio, v.pressSpring.stiffness);
 
 export function SegmentedControl({
-  segments, selectedIndex, onChange, trackColor = "#ddd", pillColor = "#fff",
-  renderSegment = (l) => (typeof l === "string" ? <Text>{l}</Text> : l),
+  segments, selectedIndex, onChange, trackColor = "#ddd", pillColor = "#fff", labelColor = "#000", selectedLabelColor = "#000", renderSegment,
 }: SegmentedControlProps) {
   const reduced = useReducedMotion();
   const n = segments.length;
@@ -89,7 +104,8 @@ export function SegmentedControl({
         <View style={{ flex: 1, flexDirection: "row" }}>
           {segments.map((s, i) => (
             <View key={i} style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-              {renderSegment(s, i === selectedIndex)}
+              {renderSegment ? renderSegment(s, i === selectedIndex)
+                : typeof s === "string" ? <Label text={s} index={i} pos={pos} color={labelColor} selectedColor={selectedLabelColor} /> : s}
             </View>
           ))}
         </View>
