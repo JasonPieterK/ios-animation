@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8><title>ANIM-10 · Segmented Control · Sliding Pill</title>
+<meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
+<style>*{box-sizing:border-box}body{margin:0;padding-top:76px!important;font:14px/1.4 system-ui,-apple-system,sans-serif;background:#eceae6;color:#222;display:flex;gap:40px;padding:32px;justify-content:center;align-items:flex-start;min-height:100vh}
+#stage{flex:none}#side{width:340px}.chip{display:inline-block;background:#222;color:#fff;border-radius:7px;padding:2px 9px;font-weight:600;font-size:12px;letter-spacing:.04em}
+h1{font-size:22px;margin:8px 0 6px}p{margin:0 0 12px;color:#555}.hint{background:#fff;border-radius:12px;padding:10px 12px;margin:12px 0;box-shadow:0 0 0 1px #0001}
+.hint b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#888;margin-bottom:2px}
+button.p{font:600 14px system-ui;padding:9px 16px;border-radius:10px;border:0;background:#222;color:#fff;cursor:pointer;margin:0 6px 6px 0}button.p.g{background:#fff;color:#222;box-shadow:0 0 0 1px #0002}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}.row label{display:flex;align-items:center;gap:6px}#scrub{flex:1}#readout{font-variant-numeric:tabular-nums;color:#666;font-size:12px;width:90px;text-align:right}
+pre{white-space:pre-wrap;background:#fff;border-radius:12px;padding:10px 12px;margin:0 0 8px;font:12.5px/1.45 ui-monospace,Menlo,monospace;box-shadow:0 0 0 1px #0001}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}#params{max-height:300px;overflow:auto;margin-top:6px}#params label{display:flex;justify-content:space-between;gap:8px;margin:3px 0;font-size:13px}#params input{width:90px}
+.u{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}.u:active{filter:brightness(.93)}
+body.mini{padding:14px;background:transparent;display:block}body.mini #side{display:none}body.mini #stage{transform-origin:0 0}
+@media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
+
+#nav{position:fixed;top:0;left:0;right:0;height:52px;background:#fffc;backdrop-filter:blur(10px);box-shadow:0 1px 0 #0002;display:flex;align-items:center;gap:8px;padding:0 20px;z-index:100}
+#nav a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#222;font-weight:600;padding:7px 12px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px #0002}
+#nav a:hover{background:#f3f1ed}#nav .off{opacity:.35;pointer-events:none}#nav .mid{flex:1;text-align:center;color:#666;font-size:13px}#nav .all{background:#222;color:#fff;box-shadow:none}
+body.mini #nav{display:none}body.mini{padding-top:14px!important}
+</style>
+<nav id=nav><a class=all href=index.html>☰ All animations</a><a class=prev href="09-toggle-switch.html">‹ ANIM-09</a><span class=mid>ANIM-10 · 10 of 20 · ← → keys</span><a class=next href="11-pull-to-refresh.html">ANIM-11 ›</a></nav>
+<div id=stage><div id=phone></div></div>
+<div id=side>
+<span class=chip>ANIM-10</span><h1>Segmented Control · Sliding Pill</h1><p>A grey rounded bar holds 2-5 equal text segments. A white pill marks the selected one. Tapping another segment slides the pill there with a springy glide; the pressed segment&#x27;s pill shrinks slightly while the finger is down.</p>
+<div class=hint><b>Try it</b>Tap a segment, or press the pill and drag across segments. You can also drag, or use the buttons below.</div>
+<button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
+<div class=row><label><input type=checkbox id=slow> slow-mo 0.2x</label></div>
+<div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build ANIM-10 (Segmented Control · Sliding Pill) as the All/Unread/Starred filter above the inbox list.</pre><button class="p g" id=copyprompt>Copy prompt</button><div style="color:#888;font-size:12px">Spec: animations/10-segmented-control/SPEC.md</div></div>
+<details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
+</div>
+<script>window.SPEC={"code": "ANIM-10", "id": "10-segmented-control", "name": "Segmented Control \u00b7 Sliding Pill", "values": {"heightDp": 32, "trackCornerDp": 9, "pillInsetDp": 2, "pillCornerDp": 7, "pillPressedScale": 0.95, "labelSp": 13, "pillShadowDp": 2, "trackColor": "#EDEDED", "pillColor": "#FFFFFF", "dragSnapOnRelease": true, "spring": {"dampingRatio": 0.85, "stiffness": 450}, "pressSpring": {"dampingRatio": 0.8, "stiffness": 900}}}</script><script src=../preview.js></script>
+<script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

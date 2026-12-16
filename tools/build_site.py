@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the static library site into _site/ (GitHub Pages). Reads committed files only.
-Run: python3 tools/build_site.py      Output: _site/ (not committed; deployed by .github/workflows/pages.yml)"""
+"""Build the static library site into docs/ (GitHub Pages, branch deploy). Reads committed files only.
+Run: python3 tools/build_site.py      Output: docs/ (committed; Pages source = main /docs). Re-run after catalog changes."""
 import json, html, pathlib, re, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "_site"
+OUT = ROOT / "docs"
 REPO = "https://github.com/JasonPieterK/ios-animation"
 SITE = "https://jasonpieterk.github.io/ios-animation"
 CAT = {  # category per code
