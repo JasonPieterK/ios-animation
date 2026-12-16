@@ -2,7 +2,7 @@
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { SharedValue, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { SharedValue, useDerivedValue, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { calmTiming, useReducedMotion } from "../../reducedMotion";
 import { springFromRatio } from "../../springFromRatio";
@@ -17,8 +17,8 @@ export type SegmentedControlProps = {
   /** Label colours (props, never baked in). String segments cross-fade by distance to the pill. */
   labelColor?: string;
   selectedLabelColor?: string;
-  /** Override for non-string or custom labels. */
-  renderSegment?: (label: React.ReactNode, selected: boolean) => React.ReactNode;
+  /** Override for non-string or custom labels. `selection` is a 0..1 shared value (1 = pill centred on this segment): use it in useAnimatedStyle to cross-fade custom nodes. */
+  renderSegment?: (label: React.ReactNode, selected: boolean, selection: SharedValue<number>) => React.ReactNode;
 };
 
 // Weight can't interpolate smoothly, so stack a regular and a semibold label and cross-fade by pill distance.
@@ -32,6 +32,11 @@ function Label({ text, index, pos, color, selectedColor }: { text: string; index
       <Animated.Text style={[t, StyleSheet.absoluteFill, { color: selectedColor, fontWeight: "600" }, sel]}>{text}</Animated.Text>
     </View>
   );
+}
+
+function Custom({ render, label, index, pos, selected }: { render: NonNullable<SegmentedControlProps["renderSegment"]>; label: React.ReactNode; index: number; pos: SharedValue<number>; selected: boolean }) {
+  const selection = useDerivedValue(() => Math.max(0, 1 - Math.abs(pos.value - index)));
+  return <>{render(label, selected, selection)}</>;
 }
 
 const move = springFromRatio(v.spring.dampingRatio, v.spring.stiffness);
@@ -104,7 +109,7 @@ export function SegmentedControl({
         <View style={{ flex: 1, flexDirection: "row" }}>
           {segments.map((s, i) => (
             <View key={i} style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-              {renderSegment ? renderSegment(s, i === selectedIndex)
+              {renderSegment ? <Custom render={renderSegment} label={s} index={i} pos={pos} selected={i === selectedIndex} />
                 : typeof s === "string" ? <Label text={s} index={i} pos={pos} color={labelColor} selectedColor={selectedLabelColor} /> : s}
             </View>
           ))}

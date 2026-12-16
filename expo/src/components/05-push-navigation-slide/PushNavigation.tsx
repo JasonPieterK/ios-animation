@@ -14,13 +14,18 @@ export type PushNavigationProps = {
   detail: React.ReactNode;
   /** Detail page background (needed so the rounded corners show). */
   detailColor?: string;
+  /** Optional header titles, cross-faded and nudged by the same progress. */
+  rootTitle?: React.ReactNode;
+  detailTitle?: React.ReactNode;
+  /** Top inset of the title row. */
+  titleTop?: number;
   dimColor?: string;
   shadowColor?: string;
 };
 
 const spring = springFromRatio(values.spring.dampingRatio, values.spring.stiffness);
 
-export function PushNavigation({ pushed, onBack, root, detail, detailColor = "#fff", dimColor = "#000", shadowColor = "#000" }: PushNavigationProps) {
+export function PushNavigation({ pushed, onBack, root, detail, detailColor = "#fff", rootTitle, detailTitle, titleTop = 0, dimColor = "#000", shadowColor = "#000" }: PushNavigationProps) {
   const reduced = useReducedMotion();
   const progress = useSharedValue(pushed ? 1 : 0); // 0 = root, 1 = detail
   const width = useSharedValue(1);
@@ -60,6 +65,16 @@ export function PushNavigation({ pushed, onBack, root, detail, detailColor = "#f
     shadowOpacity: interpolate(progress.value, [0, 0.05, 1], [0, 0.25, 0.25]),
   }));
 
+  const nudge = values.rootParallax * 0.5;
+  const rootTitleStyle = useAnimatedStyle(() => ({
+    opacity: reduced ? 1 - progress.value : Math.max(0, 1 - progress.value * 2),
+    transform: [{ translateX: reduced ? 0 : -nudge * width.value * progress.value }],
+  }));
+  const detailTitleStyle = useAnimatedStyle(() => ({
+    opacity: reduced ? progress.value : Math.max(0, progress.value * 2 - 1),
+    transform: [{ translateX: reduced ? 0 : nudge * width.value * (1 - progress.value) }],
+  }));
+
   return (
     <View style={styles.fill} onLayout={(e: LayoutChangeEvent) => { width.value = e.nativeEvent.layout.width; }}>
       <Animated.View style={[styles.fill, rootStyle]}>{root}</Animated.View>
@@ -75,6 +90,12 @@ export function PushNavigation({ pushed, onBack, root, detail, detailColor = "#f
           </GestureDetector>
         )}
       </Animated.View>
+      {(rootTitle || detailTitle) && (
+        <View pointerEvents="none" style={[styles.titles, { top: titleTop }]}>
+          <Animated.View style={[styles.fill, styles.center, rootTitleStyle]}>{rootTitle}</Animated.View>
+          <Animated.View style={[styles.fill, styles.center, detailTitleStyle]}>{detailTitle}</Animated.View>
+        </View>
+      )}
     </View>
   );
 }
@@ -89,5 +110,7 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     elevation: 12,
   },
+  titles: { position: "absolute", left: 0, right: 0, height: 44 },
+  center: { alignItems: "center", justifyContent: "center" },
   strip: { position: "absolute", left: 0, top: 0, bottom: 0, width: values.edgeSwipeStripDp },
 });

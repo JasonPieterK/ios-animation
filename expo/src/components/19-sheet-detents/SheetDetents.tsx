@@ -112,8 +112,8 @@ export function SheetDetents({
                 <View style={[styles.grabber, { backgroundColor: grabberColor }]} />
               </View>
             </GestureDetector>
-            {/* shortcut: bottom pad is fixed at the medium gap (no per-frame layout), so large leaves blank space below; animate only if that shows */}
-            <View style={{ flex: 1, paddingBottom: Math.max(0, largeH - total * values.mediumFraction) }}>{children}</View>
+            {/* content is laid out at the large height, so large shows no blank space; at medium its bottom is clipped by the screen edge (translate only, no per-frame layout) */}
+            <View style={{ flex: 1 }}>{children}</View>
           </Animated.View>
         </GestureDetector>
       )}
