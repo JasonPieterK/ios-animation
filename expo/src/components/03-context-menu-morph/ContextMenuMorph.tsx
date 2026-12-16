@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { BackHandler, type LayoutChangeEvent, Pressable, StyleSheet, View } from "react-native";
+import { BlurView } from "expo-blur";
 import Animated, {
   Easing,
   interpolate,
+  useAnimatedProps,
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
@@ -21,8 +23,11 @@ export type ContextMenuMorphProps = {
   /** Distance from the top-right of the parent to the anchor corner. */
   top?: number;
   right?: number;
+  /** Disable the content blur (colour-only fallback). */
+  blur?: boolean;
 };
 
+const AnimatedBlur = Animated.createAnimatedComponent(BlurView);
 const spring = springFromRatio(values.openSpring.dampingRatio, values.openSpring.stiffness);
 
 /** Render inside a full-screen parent. Grows from its top-right corner. */
@@ -33,6 +38,7 @@ export function ContextMenuMorph({
   surfaceColor = "transparent",
   top = 56,
   right = 16,
+  blur = true,
 }: ContextMenuMorphProps) {
   const reduced = useReducedMotion();
   const [mounted, setMounted] = useState(visible);
@@ -70,9 +76,12 @@ export function ContextMenuMorph({
   });
   const contentStyle = useAnimatedStyle(() => {
     const c = reduced ? 1 : interpolate(p.value, [0, 1], [values.contentStartScale, 1]);
-    // shortcut: no blur (RN has no cheap animated blur); add expo-blur if wanted
     return { transform: [{ translateX: (values.widthDp * (1 - c)) / 2 }, { translateY: -(menuH.value * (1 - c)) / 2 }, { scale: c }] };
   });
+
+  // blurStartDp is a radius; BlurView intensity is 1-100, so scale ~4x. Fades to 0 as the menu opens.
+  const blurProps = useAnimatedProps(() => ({ intensity: Math.max(1, Math.min(100, values.blurStartDp * 4) * (1 - p.value)) }));
+  const blurStyle = useAnimatedStyle(() => ({ opacity: 1 - Math.min(1, p.value / 0.8) }));
 
   const onLayout = useCallback((e: LayoutChangeEvent) => { menuH.value = e.nativeEvent.layout.height; }, [menuH]);
   if (!mounted) return null;
@@ -95,6 +104,11 @@ export function ContextMenuMorph({
         ]}
       >
         <Animated.View style={contentStyle}>{children}</Animated.View>
+        {blur && !reduced && (
+          <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, blurStyle]}>
+            <AnimatedBlur animatedProps={blurProps} tint="default" experimentalBlurMethod="dimezisBlurView" style={StyleSheet.absoluteFill} />
+          </Animated.View>
+        )}
       </Animated.View>
     </View>
   );

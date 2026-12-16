@@ -1,6 +1,7 @@
 // ESTIMATED values (ANIM-12): researched, not measured. Tune on device.
 import React from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { BlurView } from "expo-blur";
 import Animated, {
   scrollTo,
   useAnimatedReaction,
@@ -20,9 +21,12 @@ export interface LargeTitleCollapseProps {
   largeTitle: React.ReactNode;
   /** Small centered title inside the bar. */
   inlineTitle: React.ReactNode;
-  /** Bar background once content slides under it (shortcut: plain translucent colour, no real blur). */
+  /** Translucent bar colour, shown over (or instead of) the blur once content slides under the bar. */
   barColor?: string;
   hairlineColor?: string;
+  /** BlurView intensity 1-100 behind the bar; 0 = colour only (use when blur is unavailable). */
+  blurIntensity?: number;
+  blurTint?: "light" | "dark" | "default" | "extraLight" | "systemMaterial";
   /** Slot for back/action buttons, rendered inside the bar. */
   barContent?: React.ReactNode;
   children?: React.ReactNode;
@@ -37,7 +41,7 @@ const clamp01 = (x: number) => {
 };
 
 export function LargeTitleCollapse({
-  largeTitle, inlineTitle, barColor = "transparent", hairlineColor = "transparent", barContent, children, style,
+  largeTitle, inlineTitle, barColor = "transparent", hairlineColor = "transparent", blurIntensity = 60, blurTint = "default", barContent, children, style,
 }: LargeTitleCollapseProps) {
   const reduced = useReducedMotion();
   const ref = useAnimatedRef<Animated.ScrollView>();
@@ -101,7 +105,13 @@ export function LargeTitleCollapse({
         {largeTitle}
       </Animated.View>
       <View style={[styles.bar, { height: BAR }]} pointerEvents="box-none">
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: barColor }, barStyle]} />
+        {/* blur layer fades in with scroll progress (opacity on the UI thread); colour sits on top as fallback tint */}
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, barStyle]}>
+          {blurIntensity > 0 && !reduced && (
+            <BlurView intensity={blurIntensity} tint={blurTint} experimentalBlurMethod="dimezisBlurView" style={StyleSheet.absoluteFill} />
+          )}
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: barColor }]} />
+        </Animated.View>
         <Animated.View
           pointerEvents="none"
           style={[styles.hairline, { height: values.hairlineDp, backgroundColor: hairlineColor }, barStyle]}

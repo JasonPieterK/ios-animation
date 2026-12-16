@@ -1,12 +1,16 @@
 // ESTIMATED values (ANIM-14): researched, not measured. Tune on device.
 import React, { useMemo } from "react";
-import { StyleSheet, type StyleProp, type ViewStyle } from "react-native";
+import { type LayoutChangeEvent, StyleSheet, type StyleProp, type ViewStyle, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
   cancelAnimation,
+  type AnimatedRef,
+  useAnimatedRef,
+  useAnimatedScrollHandler,
   useAnimatedStyle,
   useSharedValue,
   withDecay,
+  withDelay,
   withSpring,
   withTiming,
 } from "react-native-reanimated";
@@ -14,12 +18,30 @@ import { calmTiming, useReducedMotion } from "../../reducedMotion";
 import { springFromRatio } from "../../springFromRatio";
 import { values } from "./values";
 
+/** Props to spread on any Animated scrollable (Animated.ScrollView / Animated.FlatList / ...). */
+export interface ScrollableProps {
+  ref: AnimatedRef<any>;
+  onScroll: any;
+  onLayout: (e: LayoutChangeEvent) => void;
+  onContentSizeChange: (w: number, h: number) => void;
+  scrollEventThrottle: number;
+  bounces: boolean;
+  overScrollMode: "never";
+  showsVerticalScrollIndicator: boolean;
+}
+
 export interface RubberBandScrollProps {
   /** Use the faster deceleration rate. */
   fast?: boolean;
+  /** Scroll indicator colour. */
+  indicatorColor?: string;
+  /** Render your own scrollable (e.g. Animated.FlatList) with the given props; default is Animated.ScrollView of `children`. */
+  renderScrollable?: (p: ScrollableProps) => React.ReactNode;
   style?: StyleProp<ViewStyle>;
   children?: React.ReactNode;
 }
+
+const MIN_THUMB = 24;
 
 /** Raw distance x past the edge -> displayed offset (d = view length). */
 function rubberBand(x: number, d: number) {
@@ -27,69 +49,116 @@ function rubberBand(x: number, d: number) {
   return x <= 0 || d <= 0 ? 0 : (1 - 1 / ((x * values.rubberCoefficient) / d + 1)) * d;
 }
 
-// shortcut: manual pan scroll (no native scroll view, no scrollbars); swap for a native list if you need virtualisation.
-export function RubberBandScroll({ fast = false, style, children }: RubberBandScrollProps) {
+// Native scrolling; our pan only activates at an edge and moves the whole scrollable (viewport) by the rubber-band curve.
+// shortcut: platform overscroll is disabled (bounces=false); a pan that crosses back inside ends and the user lifts to continue scrolling natively.
+export function RubberBandScroll({ fast = false, indicatorColor = "rgba(128,128,128,0.6)", renderScrollable, style, children }: RubberBandScrollProps) {
   const reduced = useReducedMotion();
-  const raw = useSharedValue(0); // unclamped scroll position (px); <0 or >max means past an edge
+  const ref = useAnimatedRef<any>();
+  const y = useSharedValue(0); // native scroll offset
+  const pull = useSharedValue(0); // raw px past edge: >0 top, <0 bottom
   const viewH = useSharedValue(1);
-  const lastY = useSharedValue(0);
   const contentH = useSharedValue(1);
+  const lastY = useSharedValue(0);
+  const startY = useSharedValue(0);
+  const panning = useSharedValue(false);
+  const bar = useSharedValue(0);
+  const prevY = useSharedValue(0);
+  const prevT = useSharedValue(0);
   const rate = fast ? values.decelerationFast : values.decelerationNormal;
   const spring = useMemo(() => springFromRatio(values.spring.dampingRatio, values.spring.stiffness), []);
 
+  const settle = (vel: number) => {
+    "worklet";
+    pull.value = reduced ? withTiming(0, calmTiming) : withSpring(0, { ...spring, velocity: vel });
+  };
+
+  const onScroll = useAnimatedScrollHandler({
+    onScroll: (e) => {
+      const cy = e.contentOffset.y;
+      const t = Date.now();
+      const max = Math.max(0, contentH.value - viewH.value);
+      const dt = t - prevT.value;
+      const v = dt > 0 && dt < 100 ? ((cy - prevY.value) / dt) * 1000 : 0; // px/s, + = scrolling down
+      const hitTop = cy <= 0 && prevY.value > 0 && v < 0;
+      const hitBottom = cy >= max && prevY.value < max && v > 0;
+      prevY.value = cy; prevT.value = t; y.value = cy;
+      bar.value = 1;
+      bar.value = withDelay(700, withTiming(0, { duration: 300 }));
+      // momentum reached an edge: leftover velocity pushes through the curve, then springs back
+      if (!reduced && !panning.value && (hitTop || hitBottom) && Math.abs(v) > values.stopVelocityDpPerSec) {
+        const sign = hitTop ? 1 : -1; // pull sign
+        pull.value = 0;
+        pull.value = withDecay({ velocity: sign * Math.abs(v) * 0.5, deceleration: rate }, () => { settle(0); });
+      }
+    },
+    onBeginDrag: () => { if (!panning.value) cancelAnimation(pull); },
+  });
+
   const pan = useMemo(() => Gesture.Pan()
-    .onBegin(() => { cancelAnimation(raw); lastY.value = 0; })
+    .manualActivation(true)
+    .onTouchesDown((e) => { startY.value = e.allTouches[0]?.absoluteY ?? 0; })
+    .onTouchesMove((e, mgr) => {
+      const dy = (e.allTouches[0]?.absoluteY ?? 0) - startY.value;
+      const max = Math.max(0, contentH.value - viewH.value);
+      const out = (y.value <= 0 && dy > 0) || (y.value >= max && dy < 0) || pull.value !== 0;
+      if (Math.abs(dy) > 4) out ? mgr.activate() : mgr.fail();
+    })
+    .onBegin(() => { cancelAnimation(pull); lastY.value = 0; })
+    .onStart((e) => { panning.value = true; lastY.value = e.translationY; })
     .onUpdate((e) => {
       const dy = e.translationY - lastY.value;
       lastY.value = e.translationY;
+      const cur = pull.value;
+      const inward = (cur > 0 && dy < 0) || (cur < 0 && dy > 0);
+      const resist = cur !== 0 && !inward ? 1 / (1 + (Math.abs(cur) * values.rubberCoefficient) / viewH.value) ** 2 : 1;
+      const next = cur + dy * resist;
       const max = Math.max(0, contentH.value - viewH.value);
-      const cur = raw.value;
-      const over = cur < 0 ? -cur : cur > max ? cur - max : 0;
-      const inward = (cur < 0 && dy < 0) || (cur > max && dy > 0);
-      // slope of the rubber curve at this point
-      const resist = over > 0 && !inward ? 1 / (1 + (over * values.rubberCoefficient) / viewH.value) ** 2 : 1;
-      raw.value = cur - dy * resist;
+      // past the edge pull from the matching side only; a sign flip means we are back inside
+      pull.value = (cur > 0 || (cur === 0 && y.value <= 0)) ? Math.max(0, next) : (cur < 0 || y.value >= max) ? Math.min(0, next) : 0;
     })
-    .onEnd((e) => {
-      const max = Math.max(0, contentH.value - viewH.value);
-      const v = -e.velocityY;
-      const back = (from: number, vel: number) => {
-        "worklet";
-        raw.value = reduced
-          ? withTiming(Math.min(max, Math.max(0, from)), calmTiming)
-          : withSpring(Math.min(max, Math.max(0, from)), { ...spring, velocity: vel });
-      };
-      if (raw.value < 0 || raw.value > max) return back(raw.value, v);
-      const t0 = Date.now();
-      raw.value = withDecay({ velocity: v, deceleration: rate, clamp: [0, max] }, (finished) => {
-        // At an edge the leftover velocity (v * rate^ms) pushes through the curve, then springs back.
-        const left = v * Math.pow(rate, Date.now() - t0);
-        if (finished && Math.abs(left) > values.stopVelocityDpPerSec && (raw.value <= 0 || raw.value >= max)) {
-          raw.value = withSpring(raw.value, { ...spring, velocity: reduced ? 0 : left });
-        }
-      });
-    }), [rate, reduced, spring]); // eslint-disable-line react-hooks/exhaustive-deps
+    .onFinalize((e) => { panning.value = false; settle(reduced ? 0 : e.velocityY); }), [reduced, spring]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const contentStyle = useAnimatedStyle(() => {
-    const max = Math.max(0, contentH.value - viewH.value);
-    const r = raw.value;
+  const wrapStyle = useAnimatedStyle(() => {
     const cap = viewH.value * values.maxOverscrollFractionOfView;
-    const y = r < 0 ? Math.min(cap, rubberBand(-r, viewH.value)) : r > max ? -Math.min(cap, rubberBand(r - max, viewH.value)) : -r;
-    return { transform: [{ translateY: y }] };
+    const o = Math.min(cap, rubberBand(Math.abs(pull.value), viewH.value));
+    return { transform: [{ translateY: pull.value >= 0 ? o : -o }] };
   });
+
+  // Indicator thumb: UI-thread transform; shrinks against the edge while overscrolled.
+  const thumbStyle = useAnimatedStyle(() => {
+    const h = viewH.value;
+    const max = Math.max(1, contentH.value - h);
+    const o = Math.min(h * values.maxOverscrollFractionOfView, rubberBand(Math.abs(pull.value), h));
+    const thumbH = Math.max(MIN_THUMB, (h * h) / Math.max(h, contentH.value));
+    const squash = reduced ? 0 : Math.min(thumbH * 0.5, o);
+    const hh = thumbH - squash;
+    const t = Math.min(1, Math.max(0, y.value / max)) * (h - thumbH) + (pull.value < 0 ? squash : 0);
+    return {
+      height: hh,
+      opacity: contentH.value > h ? Math.max(bar.value, o > 0 ? 1 : 0) : 0,
+      transform: [{ translateY: t }],
+    };
+  });
+
+  const scrollProps: ScrollableProps = {
+    ref, onScroll, scrollEventThrottle: 16, bounces: false, overScrollMode: "never", showsVerticalScrollIndicator: false,
+    onLayout: (e) => { viewH.value = e.nativeEvent.layout.height; },
+    onContentSizeChange: (_w, h) => { contentH.value = h; },
+  };
 
   return (
     <GestureDetector gesture={pan}>
-      <Animated.View style={[styles.fill, style]} onLayout={(e) => { viewH.value = e.nativeEvent.layout.height; }}>
-        <Animated.View
-          style={contentStyle}
-          onLayout={(e) => { contentH.value = e.nativeEvent.layout.height; }}
-        >
-          {children}
+      <View style={[styles.fill, style]} collapsable={false}>
+        <Animated.View style={[styles.fill, wrapStyle]}>
+          {renderScrollable ? renderScrollable(scrollProps) : <Animated.ScrollView {...scrollProps}>{children}</Animated.ScrollView>}
         </Animated.View>
-      </Animated.View>
+        <Animated.View pointerEvents="none" style={[styles.thumb, { backgroundColor: indicatorColor }, thumbStyle]} />
+      </View>
     </GestureDetector>
   );
 }
 
-const styles = StyleSheet.create({ fill: { flex: 1, overflow: "hidden" } });
+const styles = StyleSheet.create({
+  fill: { flex: 1, overflow: "hidden" },
+  thumb: { position: "absolute", right: 2, top: 0, width: 3, borderRadius: 1.5 },
+});
