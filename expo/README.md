@@ -42,4 +42,4 @@ rm -rf lib/ios && mkdir -p lib/ios && cp -R <path-to-ios-animation>/expo/src/. l
 ```
 
 Then `import { ToggleSwitch } from "@/lib/ios"` (or a relative path). Re-run after the repo changes; never edit `lib/ios/` by hand.
-The app needs these peer deps: `react-native-reanimated` 4, `react-native-worklets`, `react-native-gesture-handler`, `expo-blur`. Wrap the app in `GestureHandlerRootView`.
+The app needs these peer deps: `react-native-reanimated` 4, `react-native-worklets`, `react-native-gesture-handler`, `expo-blur`, `react-native-svg`. Wrap the app in `GestureHandlerRootView`.
