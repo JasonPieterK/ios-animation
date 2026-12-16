@@ -1,5 +1,8 @@
 # iOS Animation
 
+**Live library: https://jasonpieterk.github.io/ios-animation/** (copy code · copy for AI agents · Android + Expo)
+
+
 Specs and Android (Jetpack Compose) reference code that copy the **motion** of native iOS UI. One folder per animation, one code per animation.
 
 | Code | Animation | Folder | Preview |
