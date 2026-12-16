@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "ios-animation-example",
+    "slug": "ios-animation-example",
+    "scheme": "iosanimation",
+    "plugins": [["expo-router", { "root": "example/app" }]],
+    "experiments": { "typedRoutes": false }
+  }
+}
