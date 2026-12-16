@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
-import { SwipeActionRow } from "../../src/components/13-swipe-actions/SwipeActions";
+import { SwipeActionList, SwipeActionRow } from "../../src/components/13-swipe-actions/SwipeActions";
 
 const label = (t: string) => <Text style={{ color: "#fff" }}>{t}</Text>;
 
@@ -9,6 +9,7 @@ export default function Screen() {
   const [signal, setSignal] = useState<{ except: number }>({ except: -1 });
   return (
     <View style={{ flex: 1, paddingTop: 24, backgroundColor: "#fff" }}>
+      <SwipeActionList>
       {ids.map((i) => (
         <SwipeActionRow
           key={i}
@@ -23,6 +24,7 @@ export default function Screen() {
           <Text>Row {i + 1}: swipe left</Text>
         </SwipeActionRow>
       ))}
+      </SwipeActionList>
     </View>
   );
 }

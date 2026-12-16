@@ -6,6 +6,7 @@ import Animated, {
   cancelAnimation,
   type AnimatedRef,
   useAnimatedRef,
+  useAnimatedProps,
   useAnimatedScrollHandler,
   scrollTo,
   useAnimatedStyle,
@@ -22,6 +23,8 @@ import { values } from "./values";
 /** Props to spread on any Animated scrollable (Animated.ScrollView / Animated.FlatList / ...). */
 export interface ScrollableProps {
   ref: AnimatedRef<any>;
+  /** Drives scrollEnabled: native scroll is off while the pan owns movement. */
+  animatedProps: any;
   onScroll: any;
   onLayout: (e: LayoutChangeEvent) => void;
   onContentSizeChange: (w: number, h: number) => void;
@@ -50,7 +53,8 @@ function rubberBand(x: number, d: number) {
   return x <= 0 || d <= 0 ? 0 : (1 - 1 / ((x * values.rubberCoefficient) / d + 1)) * d;
 }
 
-// Native scrolling; our pan only activates at an edge and moves the whole scrollable (viewport) by the rubber-band curve.
+// One owner at a time: native scroll until the pan activates at an edge; while it owns movement scrollEnabled=false (animatedProps), handed back on finalize.
+// Our pan only activates at an edge and moves the whole scrollable (viewport) by the rubber-band curve.
 // Platform overscroll is disabled (bounces=false). When the pan crosses back inside the edge it keeps going: the remaining drag delta drives scrollTo, no lift needed.
 export function RubberBandScroll({ fast = false, indicatorColor = "rgba(128,128,128,0.6)", renderScrollable, style, children }: RubberBandScrollProps) {
   const reduced = useReducedMotion();
@@ -63,6 +67,7 @@ export function RubberBandScroll({ fast = false, indicatorColor = "rgba(128,128,
   const startY = useSharedValue(0);
   const panning = useSharedValue(false);
   const bar = useSharedValue(0);
+  const animatedProps = useAnimatedProps(() => ({ scrollEnabled: !panning.value }));
   const prevY = useSharedValue(0);
   const prevT = useSharedValue(0);
   const rate = fast ? values.decelerationFast : values.decelerationNormal;
@@ -149,7 +154,7 @@ export function RubberBandScroll({ fast = false, indicatorColor = "rgba(128,128,
   });
 
   const scrollProps: ScrollableProps = {
-    ref, onScroll, scrollEventThrottle: 16, bounces: false, overScrollMode: "never", showsVerticalScrollIndicator: false,
+    ref, animatedProps, onScroll, scrollEventThrottle: 16, bounces: false, overScrollMode: "never", showsVerticalScrollIndicator: false,
     onLayout: (e) => { viewH.value = e.nativeEvent.layout.height; },
     onContentSizeChange: (_w, h) => { contentH.value = h; },
   };

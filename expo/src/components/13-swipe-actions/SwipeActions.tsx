@@ -22,8 +22,7 @@ export type SwipeActionRowProps = {
    * Full swipe calls actions[0].onTrigger and the row stays put (no animated layout property).
    * The parent should then REMOVE the row from its data (conditional render / filter by key):
    * the row plays a UI-thread exiting fade, and siblings glide up via layout transition
-   * (rows carry layout={LinearTransition}; keep rows as direct children keyed by id, or use
-   * Animated.FlatList itemLayoutAnimation).
+   * (render rows inside <SwipeActionList>, which wraps each child with exit + layout animations).
    */
 };
 
@@ -47,6 +46,16 @@ const Action = memo(function Action({ i, n, item, offset, onPress }: { i: number
     </Animated.View>
   );
 });
+
+/** Wraps one row with the exiting fade + sibling reflow (used by SwipeActionList). */
+export function SwipeActionItem({ children }: { children: React.ReactNode }) {
+  return <Animated.View exiting={FadeOut.duration(values.fullSwipeCollapseMs)} layout={LinearTransition}>{children}</Animated.View>;
+}
+
+/** Render SwipeActionRows (each with a stable `key`) inside this: removed rows fade out, siblings glide up. Works with any child, no keyed-direct-child requirement on your side. */
+export function SwipeActionList({ children }: { children: React.ReactNode }) {
+  return <View>{React.Children.map(children, (c, i) => (c == null || typeof c === "boolean" ? null : <SwipeActionItem key={React.isValidElement(c) && c.key != null ? c.key : i}>{c}</SwipeActionItem>))}</View>;
+}
 
 export function SwipeActionRow({ actions, children, rowColor = "transparent", onOpen, closeSignal }: SwipeActionRowProps) {
   const reduced = useReducedMotion();
@@ -106,7 +115,7 @@ export function SwipeActionRow({ actions, children, rowColor = "transparent", on
   const rowStyle = useAnimatedStyle(() => ({ transform: [{ translateX: offset.value }] }));
 
   return (
-    <Animated.View style={styles.wrap} exiting={FadeOut.duration(values.fullSwipeCollapseMs)} layout={LinearTransition} onLayout={(e) => { width.value = e.nativeEvent.layout.width; }}>
+    <Animated.View style={styles.wrap} onLayout={(e) => { width.value = e.nativeEvent.layout.width; }}>
       {actions.map((a, i) => (
         <Action key={a.key} i={i} n={n} item={a} offset={offset} onPress={() => { latest.current.actions[i]?.onTrigger(); close(); }} />
       ))}
