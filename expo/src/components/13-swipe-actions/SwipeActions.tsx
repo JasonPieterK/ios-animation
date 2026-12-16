@@ -1,5 +1,5 @@
 // ESTIMATED values (ANIM-13): researched, not measured. Tune on device.
-import React, { memo, useEffect, useMemo } from "react";
+import React, { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import { BackHandler, Pressable, StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
@@ -35,7 +35,7 @@ const Action = memo(function Action({ i, n, item, offset, onPress }: { i: number
     return { transform: [{ scaleX: aw / (aw + extra) }] }; // keep content undistorted
   });
   return (
-    <Animated.View style={[styles.action, { right: (n - 1 - i) * aw, backgroundColor: item.color, transformOrigin: "right center" }, box]}>
+    <Animated.View style={[styles.action, { height: values.rowHeightDp, right: (n - 1 - i) * aw, backgroundColor: item.color, transformOrigin: "right center" }, box]}>
       <Pressable style={styles.fill} onPress={onPress}><Animated.View style={label}>{item.children}</Animated.View></Pressable>
     </Animated.View>
   );
@@ -48,7 +48,11 @@ export function SwipeActionRow({ actions, children, rowColor = "transparent", on
   const offset = useSharedValue(0); // px, 0 closed, negative open: the single progress value
   const start = useSharedValue(0);
   const width = useSharedValue(1);
-  const height = useSharedValue<number>(values.rowHeightDp);
+  const collapse = useSharedValue(0); // 0 row visible, 1 collapsed
+  const latest = useRef({ actions, onOpen });
+  latest.current = { actions, onOpen }; // latest-ref: gesture worklets never see stale callbacks
+  const fire = useCallback(() => latest.current.actions[0]?.onTrigger(), []);
+  const opened = useCallback(() => latest.current.onOpen?.(), []);
   const isOpen = useSharedValue(false);
 
   const go = (to: number, velocity = 0, done?: (fin?: boolean) => void) => {
@@ -71,9 +75,9 @@ export function SwipeActionRow({ actions, children, rowColor = "transparent", on
     "worklet";
     offset.value = go(-width.value, 0, (fin) => {
       if (!fin) return;
-      runOnJS(actions[0].onTrigger)();
-      // shortcut: collapse animates layout height once per full swipe, not per drag frame
-      height.value = withTiming(0, { duration: values.fullSwipeCollapseMs });
+      runOnJS(fire)();
+      // row height is the measured constant (values.rowHeightDp); only a spacer height + opacity animate, once, on the UI thread
+      collapse.value = withTiming(1, { duration: values.fullSwipeCollapseMs });
     });
   };
 
@@ -88,23 +92,23 @@ export function SwipeActionRow({ actions, children, rowColor = "transparent", on
       if (x >= width.value * values.fullSwipeFraction) return fullSwipe();
       const opens = e.velocityX < -values.flingVelocityDpPerSec || (e.velocityX <= values.flingVelocityDpPerSec && x > open * values.snapFraction);
       offset.value = go(opens ? -open : 0, e.velocityX);
-      if (opens && !isOpen.value) { isOpen.value = true; if (onOpen) runOnJS(onOpen)(); }
+      if (opens && !isOpen.value) { isOpen.value = true; runOnJS(opened)(); }
       if (!opens) isOpen.value = false;
     });
   const tap = Gesture.Tap().onEnd(() => { if (offset.value < -1) { offset.value = go(0); isOpen.value = false; } });
   return Gesture.Exclusive(pan, tap);
-  }, [reduced, n, onOpen, actions[0]?.onTrigger]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [reduced, n, fire, opened]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const rowStyle = useAnimatedStyle(() => ({ transform: [{ translateX: offset.value }] }));
-  const wrap = useAnimatedStyle(() => ({ height: height.value }));
+  const wrap = useAnimatedStyle(() => ({ height: values.rowHeightDp * (1 - collapse.value), opacity: 1 - collapse.value }));
 
   return (
     <Animated.View style={[styles.wrap, wrap]} onLayout={(e) => { width.value = e.nativeEvent.layout.width; }}>
       {actions.map((a, i) => (
-        <Action key={a.key} i={i} n={n} item={a} offset={offset} onPress={() => { a.onTrigger(); close(); }} />
+        <Action key={a.key} i={i} n={n} item={a} offset={offset} onPress={() => { latest.current.actions[i]?.onTrigger(); close(); }} />
       ))}
       <GestureDetector gesture={gesture}>
-        <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: rowColor }, rowStyle]}>
+        <Animated.View style={[styles.rowBox, { backgroundColor: rowColor }, rowStyle]}>
           <View style={styles.fill}>{children}</View>
         </Animated.View>
       </GestureDetector>
@@ -115,5 +119,6 @@ export function SwipeActionRow({ actions, children, rowColor = "transparent", on
 const styles = StyleSheet.create({
   wrap: { overflow: "hidden" },
   fill: { flex: 1, justifyContent: "center", alignItems: "center" },
+  rowBox: { position: "absolute", top: 0, left: 0, right: 0, height: values.rowHeightDp },
   action: { position: "absolute", top: 0, bottom: 0, width: aw },
 });
