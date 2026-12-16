@@ -43,7 +43,7 @@ export function ToggleSwitch({
 
   React.useEffect(() => { goto(value ? 1 : 0); }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const pan = Gesture.Pan()
+  const pan = React.useMemo(() => Gesture.Pan()
     .minDistance(0)
     .onBegin(() => { start.value = p.value; moved.value = false; setPress(1); })
     .onUpdate((e) => {
@@ -56,7 +56,7 @@ export function ToggleSwitch({
       const next = moved.value ? (p.value > v.commitFraction ? 1 : 0) : start.value > 0.5 ? 0 : 1;
       goto(next);
       if ((next === 1) !== value) scheduleOnRN(onValueChange, next === 1);
-    });
+    }), [reduced, value, onValueChange]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const trackStyle = useAnimatedStyle(() => ({
     backgroundColor: interpolateColor(p.value, [0, 1], [trackOffColor, trackOnColor]),

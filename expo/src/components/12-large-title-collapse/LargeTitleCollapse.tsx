@@ -30,6 +30,7 @@ export interface LargeTitleCollapseProps {
 }
 
 const { navBarDp: BAR, largeAreaDp: LARGE, collapseDistanceDp: COLLAPSE } = values;
+const spring = springFromRatio(values.spring.dampingRatio, values.spring.stiffness);
 const clamp01 = (x: number) => {
   "worklet";
   return Math.min(1, Math.max(0, x));
@@ -55,7 +56,7 @@ export function LargeTitleCollapse({
     snapY.value = cur;
     snapY.value = reduced
       ? withTiming(target, calmTiming)
-      : withSpring(target, { ...springFromRatio(values.spring.dampingRatio, values.spring.stiffness), velocity: vy });
+      : withSpring(target, { ...spring, velocity: vy });
   };
 
   const onScroll = useAnimatedScrollHandler({

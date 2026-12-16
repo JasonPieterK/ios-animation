@@ -1,5 +1,5 @@
 // ESTIMATED values (ANIM-20): researched, not measured. Tune on device.
-import React, { useEffect } from "react";
+import React, { memo, useEffect, useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
@@ -23,7 +23,7 @@ const H = values.rowHeightDp;
 const RAD = Math.PI / 180;
 
 // shortcut: all rows stay mounted, fine for a few hundred items; window them for more.
-function Row({ i, pos, label, textColor, fontSize }: { i: number; pos: SharedValue<number>; label: string; textColor: string; fontSize: number }) {
+const Row = memo(function Row({ i, pos, label, textColor, fontSize }: { i: number; pos: SharedValue<number>; label: string; textColor: string; fontSize: number }) {
   const style = useAnimatedStyle(() => {
     const d = i - pos.value;
     const angle = Math.max(-90, Math.min(90, d * values.rowAngleDeg));
@@ -44,7 +44,7 @@ function Row({ i, pos, label, textColor, fontSize }: { i: number; pos: SharedVal
       <Animated.Text style={{ color: textColor, fontSize }}>{label}</Animated.Text>
     </Animated.View>
   );
-}
+});
 
 export function PickerWheel({ items, selectedIndex, onSelected, textColor = "#000", fontSize = 20, bandColor = "rgba(0,0,0,0.08)" }: PickerWheelProps) {
   const reduced = useReducedMotion();
@@ -63,6 +63,7 @@ export function PickerWheel({ items, selectedIndex, onSelected, textColor = "#00
     if (Math.round(pos.value) !== selectedIndex) pos.value = reduced ? withTiming(selectedIndex, calmTiming) : withSpring(selectedIndex, spring);
   }, [selectedIndex]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const gesture = useMemo(() => {
   const pan = Gesture.Pan()
     .onBegin(() => { start.value = pos.value; pos.value = pos.value; }) // stops a running animation
     .onUpdate((e) => { pos.value = Math.max(0, Math.min(last, start.value - e.translationY / H)); })
@@ -74,9 +75,11 @@ export function PickerWheel({ items, selectedIndex, onSelected, textColor = "#00
   const tap = Gesture.Tap().onEnd((e) => {
     if (values.tapToRow) settle(Math.round(pos.value + (e.y - (values.visibleRows * H) / 2) / H));
   });
+  return Gesture.Exclusive(pan, tap);
+  }, [last, reduced, onSelected]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <GestureDetector gesture={Gesture.Exclusive(pan, tap)}>
+    <GestureDetector gesture={gesture}>
       <View style={styles.wheel}>
         <View style={[styles.band, { backgroundColor: bandColor }]} pointerEvents="none" />
         {items.map((label, i) => (

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { BackHandler, Pressable, StyleSheet, View, type LayoutChangeEvent } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
@@ -59,7 +59,7 @@ export function DockedSheet({
     return () => s.remove();
   }, [visible, onRequestClose]);
 
-  const pan = Gesture.Pan()
+  const pan = useMemo(() => Gesture.Pan()
     .onStart(() => {
       start.value = p.value; // cancels running animation, continues from here
       p.value = p.value; // assigning cancels the running spring
@@ -74,7 +74,7 @@ export function DockedSheet({
         runOnJS(onRequestClose)();
         run(0, -v / Math.max(height.value, 1));
       } else run(1, -v / Math.max(height.value, 1));
-    });
+    }), [onRequestClose, reduced]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const sheetStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: reduced ? 0 : (1 - p.value) * height.value }],
@@ -82,10 +82,10 @@ export function DockedSheet({
   }));
   const scrimStyle = useAnimatedStyle(() => ({ opacity: p.value * values.scrimAlpha }));
 
-  if (!mounted) return null;
-  const onLayout = (e: LayoutChangeEvent) => {
+  const onLayout = useCallback((e: LayoutChangeEvent) => {
     height.value = e.nativeEvent.layout.height;
-  };
+  }, [height]);
+  if (!mounted) return null;
 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none">

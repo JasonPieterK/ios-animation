@@ -1,5 +1,5 @@
 // ESTIMATED values (ANIM-17): researched, not measured. Tune on device.
-import { ReactNode, useEffect, useRef } from "react";
+import { ReactNode, useEffect, useMemo, useRef } from "react";
 import { BackHandler, StyleProp, ViewStyle } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { cancelAnimation, interpolate, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
@@ -48,6 +48,7 @@ export function BannerNotification({ visible, onDismiss, onPress, topInset = 0, 
   }, [visible, reduced, hidden, topInset]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const rest = topInset + values.topMarginDp;
+  const gesture = useMemo(() => {
   const pan = Gesture.Pan()
     .onBegin(() => {
       cancelAnimation(y);
@@ -69,6 +70,8 @@ export function BannerNotification({ visible, onDismiss, onPress, topInset = 0, 
   const tap = Gesture.Tap().onEnd((_e, ok) => {
     if (ok && onPress) scheduleOnRN(onPress);
   });
+  return Gesture.Race(pan, tap);
+  }, [reduced, hidden, rest, onDismiss, onPress]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const animated = useAnimatedStyle(() => {
     const p = interpolate(y.value, [hidden, rest], [0, 1]);
@@ -76,7 +79,7 @@ export function BannerNotification({ visible, onDismiss, onPress, topInset = 0, 
   });
 
   return (
-    <GestureDetector gesture={Gesture.Race(pan, tap)}>
+    <GestureDetector gesture={gesture}>
       <Animated.View
         pointerEvents={visible ? "auto" : "none"}
         style={[

@@ -1,5 +1,5 @@
 // ESTIMATED values (ANIM-16): researched, not measured. Tune on device.
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { BackHandler, Pressable, StyleSheet, View, type ViewStyle } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { interpolate, runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
@@ -40,7 +40,7 @@ export function ActionSheet({ visible, onRequestClose, children, cancel, groupCo
   useEffect(() => {
     if (visible) setMounted(true);
     p.value = go(visible ? 1 : 0); // cancels any running animation, keeps current value
-  }, [visible]);
+  }, [visible]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!visible) return;
@@ -48,13 +48,13 @@ export function ActionSheet({ visible, onRequestClose, children, cancel, groupCo
     return () => sub.remove();
   }, [visible, onRequestClose]);
 
-  const pan = Gesture.Pan()
+  const pan = useMemo(() => Gesture.Pan()
     .onBegin(() => { start.value = p.value; })
     .onUpdate((e) => { p.value = Math.min(1, Math.max(0, start.value - e.translationY / h.value)); })
     .onEnd((e) => {
       if (e.velocityY > values.dismissFlingDpPerSec || p.value < 0.5) runOnJS(onRequestClose)();
       else p.value = go(1, -e.velocityY / h.value);
-    });
+    }), [onRequestClose, reduced]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const dim = useAnimatedStyle(() => ({ opacity: values.dimAlpha * p.value }));
   const sheet = useAnimatedStyle(() => ({

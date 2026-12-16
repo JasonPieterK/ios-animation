@@ -1,5 +1,5 @@
 // ESTIMATED values (ANIM-14): researched, not measured. Tune on device.
-import React from "react";
+import React, { useMemo } from "react";
 import { StyleSheet, type StyleProp, type ViewStyle } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
@@ -35,9 +35,9 @@ export function RubberBandScroll({ fast = false, style, children }: RubberBandSc
   const lastY = useSharedValue(0);
   const contentH = useSharedValue(1);
   const rate = fast ? values.decelerationFast : values.decelerationNormal;
-  const spring = springFromRatio(values.spring.dampingRatio, values.spring.stiffness);
+  const spring = useMemo(() => springFromRatio(values.spring.dampingRatio, values.spring.stiffness), []);
 
-  const pan = Gesture.Pan()
+  const pan = useMemo(() => Gesture.Pan()
     .onBegin(() => { cancelAnimation(raw); lastY.value = 0; })
     .onUpdate((e) => {
       const dy = e.translationY - lastY.value;
@@ -68,7 +68,7 @@ export function RubberBandScroll({ fast = false, style, children }: RubberBandSc
           raw.value = withSpring(raw.value, { ...spring, velocity: reduced ? 0 : left });
         }
       });
-    });
+    }), [rate, reduced, spring]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const contentStyle = useAnimatedStyle(() => {
     const max = Math.max(0, contentH.value - viewH.value);

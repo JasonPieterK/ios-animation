@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect, useMemo } from "react";
 import { BackHandler, Pressable, StyleSheet, View, type LayoutChangeEvent } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
@@ -42,7 +42,7 @@ export function SidebarReveal({ open, onOpenChange, sidebar, children, pageColor
   }, [open, onOpenChange]);
 
   // Drag anywhere on the page: open with swipe right, close with swipe left.
-  const pan = Gesture.Pan()
+  const pan = useMemo(() => Gesture.Pan()
     .activeOffsetX([-10, 10])
     .failOffsetY([-20, 20])
     .onBegin(() => { start.value = progress.value; progress.value = progress.value; })
@@ -55,7 +55,7 @@ export function SidebarReveal({ open, onOpenChange, sidebar, children, pageColor
       const target = fling ? (e.velocityX > 0 ? 1 : 0) : progress.value > 0.5 ? 1 : 0;
       animateTo(target, e.velocityX / (width.value * values.pageOffsetFraction));
       scheduleOnRN(onOpenChange, target === 1);
-    });
+    }), [onOpenChange, reduced]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pageStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: progress.value * values.pageOffsetFraction * width.value }],
@@ -66,14 +66,17 @@ export function SidebarReveal({ open, onOpenChange, sidebar, children, pageColor
   }));
   const dimStyle = useAnimatedStyle(() => ({ opacity: values.sidebarDim * (1 - progress.value) }));
 
+  const onLayout = useCallback((e: LayoutChangeEvent) => { width.value = e.nativeEvent.layout.width; }, [width]);
+  const close = useCallback(() => onOpenChange(false), [onOpenChange]);
+
   return (
-    <View style={styles.fill} onLayout={(e: LayoutChangeEvent) => { width.value = e.nativeEvent.layout.width; }}>
+    <View style={styles.fill} onLayout={onLayout}>
       <Animated.View style={[styles.fill, sidebarStyle]}>{sidebar}</Animated.View>
       <Animated.View pointerEvents="none" style={[styles.fill, { backgroundColor: dimColor }, dimStyle]} />
       <GestureDetector gesture={pan}>
         <Animated.View style={[styles.fill, styles.page, { backgroundColor: pageColor, shadowColor }, pageStyle]}>
           {children}
-          {open && <Pressable style={styles.fill} onPress={() => onOpenChange(false)} />}
+          {open && <Pressable style={styles.fill} onPress={close} />}
         </Animated.View>
       </GestureDetector>
     </View>

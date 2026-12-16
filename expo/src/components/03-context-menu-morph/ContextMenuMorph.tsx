@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { BackHandler, Pressable, StyleSheet, View } from "react-native";
+import React, { useCallback, useEffect, useState } from "react";
+import { BackHandler, type LayoutChangeEvent, Pressable, StyleSheet, View } from "react-native";
 import Animated, {
   Easing,
   interpolate,
@@ -74,12 +74,13 @@ export function ContextMenuMorph({
     return { transform: [{ translateX: (values.widthDp * (1 - c)) / 2 }, { translateY: -(menuH.value * (1 - c)) / 2 }, { scale: c }] };
   });
 
+  const onLayout = useCallback((e: LayoutChangeEvent) => { menuH.value = e.nativeEvent.layout.height; }, [menuH]);
   if (!mounted) return null;
   return (
     <View style={StyleSheet.absoluteFill}>
       <Pressable style={StyleSheet.absoluteFill} onPress={onRequestClose} />
       <Animated.View
-        onLayout={(e) => (menuH.value = e.nativeEvent.layout.height)}
+        onLayout={onLayout}
         style={[
           {
             position: "absolute",

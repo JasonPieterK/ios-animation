@@ -1,5 +1,5 @@
 // ESTIMATED values (ANIM-18): researched, not measured. Tune on device.
-import React, { useEffect } from "react";
+import React, { memo, useEffect, useMemo } from "react";
 import { StyleSheet, View, type LayoutChangeEvent } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
@@ -21,20 +21,20 @@ const move = springFromRatio(values.spring.dampingRatio, values.spring.stiffness
 const bounce = springFromRatio(values.bounceSpring.dampingRatio, values.bounceSpring.stiffness);
 const press = springFromRatio(values.pressSpring.dampingRatio, values.pressSpring.stiffness);
 
-function Tab({ i, pos, selected, onSelect, reduced, children }: { i: number; pos: SharedValue<number>; selected: boolean; onSelect: () => void; reduced: boolean; children: React.ReactNode }) {
+const Tab = memo(function Tab({ i, pos, selected, onSelect, reduced, children }: { i: number; pos: SharedValue<number>; selected: boolean; onSelect: (i: number) => void; reduced: boolean; children: React.ReactNode }) {
   const pressed = useSharedValue(1);
   const pop = useSharedValue(1);
   useEffect(() => {
     if (!selected || reduced) return;
     pop.value = values.bounceScale;
     pop.value = withSpring(1, bounce);
-  }, [selected]);
+  }, [selected]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const tap = Gesture.Tap()
+  const tap = useMemo(() => Gesture.Tap()
     .onBegin(() => { pressed.value = reduced ? 1 : withSpring(values.pressScale, press); })
     .onFinalize(() => { pressed.value = reduced ? 1 : withSpring(1, press); })
-    .onEnd((_e, ok) => { if (ok) onSelect(); })
-    .runOnJS(true);
+    .onEnd((_e, ok) => { if (ok) onSelect(i); })
+    .runOnJS(true), [reduced, onSelect]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // one progress (pos) drives every tab's emphasis
   const style = useAnimatedStyle(() => {
@@ -47,7 +47,7 @@ function Tab({ i, pos, selected, onSelect, reduced, children }: { i: number; pos
       <View style={styles.tab}><Animated.View style={style}>{children}</Animated.View></View>
     </GestureDetector>
   );
-}
+});
 
 export function TabBarSelection({ count, selected, onSelect, renderTab, indicatorColor = "rgba(0,0,0,0.08)", backgroundColor = "transparent" }: TabBarSelectionProps) {
   const reduced = useReducedMotion();
@@ -67,7 +67,7 @@ export function TabBarSelection({ count, selected, onSelect, renderTab, indicato
     <View style={[styles.bar, { backgroundColor }]} onLayout={onLayout}>
       <Animated.View style={[styles.pill, { backgroundColor: indicatorColor }, indicator]} />
       {Array.from({ length: count }, (_, i) => (
-        <Tab key={i} i={i} pos={pos} selected={i === selected} onSelect={() => onSelect(i)} reduced={reduced}>{renderTab(i)}</Tab>
+        <Tab key={i} i={i} pos={pos} selected={i === selected} onSelect={onSelect} reduced={reduced}>{renderTab(i)}</Tab>
       ))}
     </View>
   );

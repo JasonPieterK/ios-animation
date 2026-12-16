@@ -1,5 +1,5 @@
 // ESTIMATED values (ANIM-13): researched, not measured. Tune on device.
-import React, { useEffect } from "react";
+import React, { memo, useEffect, useMemo } from "react";
 import { BackHandler, Pressable, StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
@@ -23,7 +23,7 @@ export type SwipeActionRowProps = {
 const spring = springFromRatio(values.spring.dampingRatio, values.spring.stiffness);
 const aw = values.actionWidthDp;
 
-function Action({ i, n, item, offset, onPress }: { i: number; n: number; item: SwipeActionItem; offset: SharedValue<number>; onPress: () => void }) {
+const Action = memo(function Action({ i, n, item, offset, onPress }: { i: number; n: number; item: SwipeActionItem; offset: SharedValue<number>; onPress: () => void }) {
   const open = aw * n;
   const box = useAnimatedStyle(() => {
     const r = -offset.value;
@@ -39,7 +39,7 @@ function Action({ i, n, item, offset, onPress }: { i: number; n: number; item: S
       <Pressable style={styles.fill} onPress={onPress}><Animated.View style={label}>{item.children}</Animated.View></Pressable>
     </Animated.View>
   );
-}
+});
 
 export function SwipeActionRow({ actions, children, rowColor = "transparent", onOpen, closeSignal }: SwipeActionRowProps) {
   const reduced = useReducedMotion();
@@ -77,6 +77,7 @@ export function SwipeActionRow({ actions, children, rowColor = "transparent", on
     });
   };
 
+  const gesture = useMemo(() => {
   const pan = Gesture.Pan()
     .activeOffsetX([-values.directionLockDp, values.directionLockDp])
     .failOffsetY([-values.directionLockDp, values.directionLockDp])
@@ -91,6 +92,8 @@ export function SwipeActionRow({ actions, children, rowColor = "transparent", on
       if (!opens) isOpen.value = false;
     });
   const tap = Gesture.Tap().onEnd(() => { if (offset.value < -1) { offset.value = go(0); isOpen.value = false; } });
+  return Gesture.Exclusive(pan, tap);
+  }, [reduced, n, onOpen, actions[0]?.onTrigger]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const rowStyle = useAnimatedStyle(() => ({ transform: [{ translateX: offset.value }] }));
   const wrap = useAnimatedStyle(() => ({ height: height.value }));
@@ -100,7 +103,7 @@ export function SwipeActionRow({ actions, children, rowColor = "transparent", on
       {actions.map((a, i) => (
         <Action key={a.key} i={i} n={n} item={a} offset={offset} onPress={() => { a.onTrigger(); close(); }} />
       ))}
-      <GestureDetector gesture={Gesture.Exclusive(pan, tap)}>
+      <GestureDetector gesture={gesture}>
         <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: rowColor }, rowStyle]}>
           <View style={styles.fill}>{children}</View>
         </Animated.View>

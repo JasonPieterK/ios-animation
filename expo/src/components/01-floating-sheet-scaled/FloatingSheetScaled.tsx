@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { BackHandler, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
@@ -39,7 +39,7 @@ export function FloatingSheetEngine({
   const startP = useSharedValue(0);
   const sheetH = H * v.heightFraction;
   const travel = sheetH + v.bottomInsetDp;
-  const cfg = springFromRatio(v.spring.dampingRatio, v.spring.stiffness);
+  const cfg = useMemo(() => springFromRatio(v.spring.dampingRatio, v.spring.stiffness), [v]);
 
   useEffect(() => {
     if (visible) setMounted(true);
@@ -55,7 +55,7 @@ export function FloatingSheetEngine({
     return () => s.remove();
   }, [visible, onRequestClose]);
 
-  const pan = Gesture.Pan()
+  const pan = useMemo(() => Gesture.Pan()
     .activeOffsetY([-8, 8])
     .onBegin(() => { startP.value = p.value; p.value = p.value; }) // assigning cancels the running animation
     .onUpdate((e) => { p.value = Math.min(1, Math.max(0, startP.value - e.translationY / travel)); })
@@ -66,7 +66,7 @@ export function FloatingSheetEngine({
       releaseVel.value = -e.velocityY / travel;
       if (close) runOnJS(onRequestClose)();
       else p.value = withSpring(1, { ...cfg, velocity: releaseVel.value });
-    });
+    }), [travel, v, cfg, onRequestClose, p, startP, releaseVel]);
 
   const pageStyle = useAnimatedStyle(() => ({
     transform: [{ scale: reduced ? 1 : interpolate(p.value, [0, 1], [1, v.backgroundScale]) }],
@@ -104,6 +104,6 @@ export function FloatingSheetEngine({
 }
 
 /** ANIM-01: page behind shrinks and rounds while a floating card rises. */
-export function FloatingSheetScaled(props: FloatingSheetScaledProps) {
+export const FloatingSheetScaled = React.memo(function FloatingSheetScaled(props: FloatingSheetScaledProps) {
   return <FloatingSheetEngine v={values} {...props} />;
-}
+});

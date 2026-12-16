@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect, useMemo } from "react";
 import { BackHandler, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
@@ -31,7 +31,7 @@ export function SidebarScaledCard({
   const startP = useSharedValue(0);
   const releaseVel = useSharedValue(0);
   const travel = W * values.pageOffsetFraction;
-  const cfg = springFromRatio(values.spring.dampingRatio, values.spring.stiffness);
+  const cfg = useMemo(() => springFromRatio(values.spring.dampingRatio, values.spring.stiffness), []);
 
   useEffect(() => {
     const to = open ? 1 : 0;
@@ -45,7 +45,7 @@ export function SidebarScaledCard({
     return () => s.remove();
   }, [open, onOpenChange]);
 
-  const pan = Gesture.Pan()
+  const pan = useMemo(() => Gesture.Pan()
     .activeOffsetX([-10, 10])
     .failOffsetY([-20, 20])
     .onBegin(() => { startP.value = p.value; p.value = p.value; }) // cancels running animation
@@ -56,7 +56,8 @@ export function SidebarScaledCard({
       releaseVel.value = e.velocityX / travel;
       if (next !== open) runOnJS(onOpenChange)(next);
       else p.value = withSpring(next ? 1 : 0, { ...cfg, velocity: releaseVel.value });
-    });
+    }), [open, onOpenChange, travel, cfg]); // eslint-disable-line react-hooks/exhaustive-deps
+  const close = useCallback(() => onOpenChange(false), [onOpenChange]);
 
   const cardStyle = useAnimatedStyle(() => {
     const s = reduced ? 1 : interpolate(p.value, [0, 1], [1, values.pageScale]);
@@ -79,7 +80,7 @@ export function SidebarScaledCard({
       <GestureDetector gesture={pan}>
         <Animated.View style={[StyleSheet.absoluteFill, { overflow: "hidden", borderColor }, cardStyle]}>
           {children}
-          {open && <Pressable style={StyleSheet.absoluteFill} onPress={() => onOpenChange(false)} />}
+          {open && <Pressable style={StyleSheet.absoluteFill} onPress={close} />}
         </Animated.View>
       </GestureDetector>
     </View>
