@@ -1,0 +1,27 @@
+import { useState } from "react";
+import { Text, View } from "react-native";
+import { SwipeActionRow } from "../../src/components/13-swipe-actions/SwipeActions";
+
+const label = (t: string) => <Text style={{ color: "#fff" }}>{t}</Text>;
+
+export default function Screen() {
+  const [signal, setSignal] = useState<{ except: number }>({ except: -1 });
+  return (
+    <View style={{ flex: 1, paddingTop: 24, backgroundColor: "#fff" }}>
+      {[0, 1, 2, 3].map((i) => (
+        <SwipeActionRow
+          key={i}
+          rowColor="#fff"
+          onOpen={() => setSignal({ except: i })}
+          closeSignal={signal.except === i ? undefined : signal}
+          actions={[
+            { key: "del", color: "#d33", onTrigger: () => console.log("delete", i), children: label("Delete") },
+            { key: "mute", color: "#888", onTrigger: () => console.log("mute", i), children: label("Mute") },
+          ]}
+        >
+          <Text>Row {i + 1}: swipe left</Text>
+        </SwipeActionRow>
+      ))}
+    </View>
+  );
+}
