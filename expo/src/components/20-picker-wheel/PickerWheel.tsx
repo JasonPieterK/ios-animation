@@ -24,6 +24,7 @@ const RAD = Math.PI / 180;
 
 const BUFFER = 3; // extra rows mounted beyond the visible half-window
 const HALF = Math.ceil(values.visibleRows / 2) + BUFFER;
+const MAX_EXTRA = 12; // cap on velocity-widened rows each side, keeps the mounted count light
 
 const Row = memo(function Row({ i, pos, label, textColor, fontSize }: { i: number; pos: SharedValue<number>; label: string; textColor: string; fontSize: number }) {
   const style = useAnimatedStyle(() => {
@@ -53,10 +54,22 @@ export function PickerWheel({ items, selectedIndex, onSelected, textColor = "#00
   const pos = useSharedValue(selectedIndex); // fractional row index; the one progress value
   const start = useSharedValue(0);
   const last = items.length - 1;
-  const [center, setCenter] = useState(selectedIndex); // JS only learns the rounded row; positions stay on the UI thread
-  useAnimatedReaction(() => Math.round(pos.value), (c, prev) => { if (c !== prev) scheduleOnRN(setCenter, c); });
-  const lo = Math.max(0, center - HALF);
-  const hi = Math.min(last, center + HALF);
+  const vel = useSharedValue(0); // |rows/s| while dragging
+  const target = useSharedValue(selectedIndex); // projected fling end, render-ahead
+  const [win, setWin] = useState<[number, number]>([Math.max(0, selectedIndex - HALF), Math.min(last, selectedIndex + HALF)]);
+  // Window is computed on the UI thread from position, velocity and projected end; JS only mounts rows.
+  useAnimatedReaction(
+    () => {
+      const c = Math.round(pos.value);
+      const extra = Math.min(MAX_EXTRA, Math.ceil(Math.abs(vel.value) * 0.3));
+      const t = Math.max(c - HALF - extra, Math.min(c + HALF + extra, Math.round(target.value)));
+      const lo = Math.max(0, Math.min(c, t) - HALF - (t < c ? 0 : extra));
+      const hi = Math.min(last, Math.max(c, t) + HALF + (t > c ? 0 : extra));
+      return lo * 1000003 + hi;
+    },
+    (k, prev) => { if (k !== prev) scheduleOnRN(setWin, [Math.floor(k / 1000003), k % 1000003]); },
+  );
+  const [lo, hi] = win;
 
   const settle = (target: number, velocity = 0) => {
     "worklet";
@@ -72,14 +85,19 @@ export function PickerWheel({ items, selectedIndex, onSelected, textColor = "#00
   const gesture = useMemo(() => {
   const pan = Gesture.Pan()
     .onBegin(() => { start.value = pos.value; pos.value = pos.value; }) // stops a running animation
-    .onUpdate((e) => { pos.value = Math.max(0, Math.min(last, start.value - e.translationY / H)); })
+    .onUpdate((e) => { vel.value = e.velocityY / H; target.value = pos.value; pos.value = Math.max(0, Math.min(last, start.value - e.translationY / H)); })
     .onEnd((e) => {
       const v = -e.velocityY / H; // rows/s
-      settle(Math.round(pos.value + (v * values.flingProjectionMs) / 1000), v);
+      const t = Math.max(0, Math.min(last, Math.round(pos.value + (v * values.flingProjectionMs) / 1000)));
+      vel.value = 0; target.value = t; // mount rows toward the end before the spring gets there
+      settle(t, v);
     });
 
   const tap = Gesture.Tap().onEnd((e) => {
-    if (values.tapToRow) settle(Math.round(pos.value + (e.y - (values.visibleRows * H) / 2) / H));
+    if (!values.tapToRow) return;
+    const t = Math.round(pos.value + (e.y - (values.visibleRows * H) / 2) / H);
+    target.value = t;
+    settle(t);
   });
   return Gesture.Exclusive(pan, tap);
   }, [last, reduced, onSelected]); // eslint-disable-line react-hooks/exhaustive-deps
