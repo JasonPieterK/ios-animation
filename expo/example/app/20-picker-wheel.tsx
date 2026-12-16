@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import { PickerWheel } from "../../src/components/20-picker-wheel/PickerWheel";
 
-const hours = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
+// 5000 rows: only the visible window is mounted
+const hours = Array.from({ length: 5000 }, (_, i) => String(i).padStart(4, "0"));
 
 export default function Screen() {
   const [idx, setIdx] = useState(8);

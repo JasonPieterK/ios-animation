@@ -1,8 +1,8 @@
 // ESTIMATED values (ANIM-20): researched, not measured. Tune on device.
-import React, { memo, useEffect, useMemo } from "react";
+import React, { memo, useEffect, useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
+import Animated, { useAnimatedReaction, useAnimatedStyle, useSharedValue, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { calmTiming, useReducedMotion } from "../../reducedMotion";
 import { springFromRatio } from "../../springFromRatio";
@@ -22,7 +22,9 @@ const spring = springFromRatio(values.spring.dampingRatio, values.spring.stiffne
 const H = values.rowHeightDp;
 const RAD = Math.PI / 180;
 
-// shortcut: all rows stay mounted, fine for a few hundred items; window them for more.
+const BUFFER = 3; // extra rows mounted beyond the visible half-window
+const HALF = Math.ceil(values.visibleRows / 2) + BUFFER;
+
 const Row = memo(function Row({ i, pos, label, textColor, fontSize }: { i: number; pos: SharedValue<number>; label: string; textColor: string; fontSize: number }) {
   const style = useAnimatedStyle(() => {
     const d = i - pos.value;
@@ -51,6 +53,10 @@ export function PickerWheel({ items, selectedIndex, onSelected, textColor = "#00
   const pos = useSharedValue(selectedIndex); // fractional row index; the one progress value
   const start = useSharedValue(0);
   const last = items.length - 1;
+  const [center, setCenter] = useState(selectedIndex); // JS only learns the rounded row; positions stay on the UI thread
+  useAnimatedReaction(() => Math.round(pos.value), (c, prev) => { if (c !== prev) scheduleOnRN(setCenter, c); });
+  const lo = Math.max(0, center - HALF);
+  const hi = Math.min(last, center + HALF);
 
   const settle = (target: number, velocity = 0) => {
     "worklet";
@@ -82,8 +88,8 @@ export function PickerWheel({ items, selectedIndex, onSelected, textColor = "#00
     <GestureDetector gesture={gesture}>
       <View style={styles.wheel}>
         <View style={[styles.band, { backgroundColor: bandColor }]} pointerEvents="none" />
-        {items.map((label, i) => (
-          <Row key={i} i={i} pos={pos} label={label} textColor={textColor} fontSize={fontSize} />
+        {items.slice(lo, hi + 1).map((label, k) => (
+          <Row key={lo + k} i={lo + k} pos={pos} label={label} textColor={textColor} fontSize={fontSize} />
         ))}
       </View>
     </GestureDetector>

@@ -2,8 +2,9 @@
 import { ReactNode, useEffect, useRef } from "react";
 import { StyleProp, View, ViewStyle } from "react-native";
 import { Gesture, GestureDetector, ScrollView } from "react-native-gesture-handler";
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, useAnimatedRef, useScrollOffset, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, useAnimatedRef, useAnimatedProps, useScrollOffset, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
+import Svg, { Circle } from "react-native-svg";
 import { calmTiming, useReducedMotion } from "../../reducedMotion";
 import { springFromRatio } from "../../springFromRatio";
 import { values } from "./values";
@@ -18,11 +19,16 @@ export type PullToRefreshProps = {
 
 const spring = springFromRatio(values.spring.dampingRatio, values.spring.stiffness);
 
-// shortcut: spinner is a 3/4 border ring (arc grows via rotation+alpha, not a true sweep), upgrade to SVG arc if needed.
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+const R = (values.spinnerDp - values.spinnerStrokeDp) / 2;
+const C = 2 * Math.PI * R;
+const SPIN_ARC = 0.75; // fraction of the ring shown while spinning
+
 export function PullToRefresh({ refreshing, onRefresh, spinnerColor = "#000", style, children }: PullToRefreshProps) {
   const reduced = useReducedMotion();
   const pull = useSharedValue(0); // the single progress value (dp offset)
   const spin = useSharedValue(0);
+  const isRefreshing = useSharedValue(false);
   const scrollRef = useAnimatedRef<any>();
   const scrollY = useScrollOffset(scrollRef); // UI-thread scroll offset
   const startedAt = useRef(0);
@@ -33,6 +39,7 @@ export function PullToRefresh({ refreshing, onRefresh, spinnerColor = "#000", st
   };
 
   useEffect(() => {
+    isRefreshing.value = refreshing;
     if (refreshing) {
       startedAt.current = Date.now();
       settle(values.holdOffsetDp);
@@ -64,21 +71,33 @@ export function PullToRefresh({ refreshing, onRefresh, spinnerColor = "#000", st
   const spinner = useAnimatedStyle(() => {
     const t = Math.min(1, pull.value / values.thresholdDp);
     return {
-      opacity: refreshing ? 1 : t,
-      transform: [{ translateY: pull.value / 2 - values.spinnerDp / 2 }, { rotate: `${refreshing ? spin.value : t * 270}deg` }],
+      opacity: isRefreshing.value ? 1 : t,
+      transform: [{ translateY: pull.value / 2 - values.spinnerDp / 2 }, { rotate: `${isRefreshing.value ? spin.value : t * 270}deg` }],
     };
+  });
+  // arc length follows pull progress, then holds at SPIN_ARC while the ring rotates
+  const arc = useAnimatedProps(() => {
+    const t = Math.min(1, pull.value / values.thresholdDp);
+    return { strokeDashoffset: C * (1 - (isRefreshing.value ? SPIN_ARC : t * SPIN_ARC)) };
   });
 
   return (
     <View style={[{ flex: 1 }, style]}>
-      <Animated.View
-        pointerEvents="none"
-        style={[
-          { position: "absolute", alignSelf: "center", width: values.spinnerDp, height: values.spinnerDp, borderRadius: values.spinnerDp / 2 },
-          { borderWidth: values.spinnerStrokeDp, borderColor: spinnerColor, borderTopColor: "transparent" },
-          spinner,
-        ]}
-      />
+      <Animated.View pointerEvents="none" style={[{ position: "absolute", alignSelf: "center", width: values.spinnerDp, height: values.spinnerDp }, spinner]}>
+        <Svg width={values.spinnerDp} height={values.spinnerDp}>
+          <AnimatedCircle
+            cx={values.spinnerDp / 2}
+            cy={values.spinnerDp / 2}
+            r={R}
+            stroke={spinnerColor}
+            strokeWidth={values.spinnerStrokeDp}
+            strokeLinecap="round"
+            fill="none"
+            strokeDasharray={[C, C]}
+            animatedProps={arc}
+          />
+        </Svg>
+      </Animated.View>
       <GestureDetector gesture={pan}>
         <Animated.View style={[{ flex: 1 }, content]}>
           <ScrollView ref={scrollRef} bounces={false} overScrollMode="never">
