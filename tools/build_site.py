@@ -60,6 +60,10 @@ def main():
     if OUT.exists(): shutil.rmtree(OUT)
     for d in ("c", "embed", "raw"): (OUT / d).mkdir(parents=True)
     shutil.copy(ROOT / "tools/site/style.css", OUT / "style.css")
+    (OUT / "brand").mkdir(exist_ok=True)
+    for bf in (ROOT / "brand/logo").iterdir():
+        if bf.suffix in (".svg", ".png", ".ico", ".webmanifest") and bf.name != "motion-library-symbol.png":
+            shutil.copy(bf, OUT / "brand" / bf.name)
     shutil.copy(ROOT / "previews/preview.js", OUT / "preview.js")
     JSV = __import__("hashlib").md5((ROOT / "previews/preview.js").read_bytes()).hexdigest()[:8]
     page_tpl = rd("tools/site/page.html"); home_tpl = rd("tools/site/home.html")
