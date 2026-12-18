@@ -1,6 +1,6 @@
-# ANIM-01 · Floating Sheet · Scaled Page
+# SHT-01 · Floating Sheet · Scaled Page
 
-- **Code:** `ANIM-01`  **Folder:** `animations/01-floating-sheet-scaled/`
+- **Code:** `SHT-01`  **Folder:** `animations/01-floating-sheet-scaled/`
 - **Source video:** ScreenRecording 21-01-52 (4.0 s) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/FloatingSheet.kt` → `SheetStyle.Scaled`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -59,7 +59,7 @@ Tap a row or button (e.g. Settings).
 - Any secondary screen that should keep the main page visible behind it.
 
 ## Example prompt
-> Build ANIM-01 (Floating Sheet · Scaled Page) for the Settings screen. Open it when the user taps the Settings row in the profile menu.
+> Build SHT-01 (Floating Sheet · Scaled Page) for the Settings screen. Open it when the user taps the Settings row in the profile menu.
 
 ## Example wiring (Compose)
 ```kotlin

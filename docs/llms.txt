@@ -11,24 +11,24 @@ Repo: https://github.com/JasonPieterK/ios-animation
 4. Match the live preview at c/<folder>.html (slow-mo + scrub). Copy motion only.
 
 ## Components
-- ANIM-01 Floating Sheet · Scaled Page (Sheets): https://jasonpieterk.github.io/ios-animation/c/01-floating-sheet-scaled.html | https://jasonpieterk.github.io/ios-animation/raw/01-floating-sheet-scaled/SPEC.md
-- ANIM-02 Floating Sheet · Inset (Sheets): https://jasonpieterk.github.io/ios-animation/c/02-floating-sheet-inset.html | https://jasonpieterk.github.io/ios-animation/raw/02-floating-sheet-inset/SPEC.md
-- ANIM-03 Context Menu · Morph (Overlays): https://jasonpieterk.github.io/ios-animation/c/03-context-menu-morph.html | https://jasonpieterk.github.io/ios-animation/raw/03-context-menu-morph/SPEC.md
-- ANIM-04 Docked Sheet · Full Height (Sheets): https://jasonpieterk.github.io/ios-animation/c/04-docked-sheet-full-height.html | https://jasonpieterk.github.io/ios-animation/raw/04-docked-sheet-full-height/SPEC.md
-- ANIM-05 Push Navigation · Slide (Navigation): https://jasonpieterk.github.io/ios-animation/c/05-push-navigation-slide.html | https://jasonpieterk.github.io/ios-animation/raw/05-push-navigation-slide/SPEC.md
-- ANIM-06 Sidebar · Reveal (Navigation): https://jasonpieterk.github.io/ios-animation/c/06-sidebar-reveal.html | https://jasonpieterk.github.io/ios-animation/raw/06-sidebar-reveal/SPEC.md
-- ANIM-07 Search Bar · Expand (Controls): https://jasonpieterk.github.io/ios-animation/c/07-search-bar-expand.html | https://jasonpieterk.github.io/ios-animation/raw/07-search-bar-expand/SPEC.md
-- ANIM-08 Sidebar · Scaled Card (Navigation): https://jasonpieterk.github.io/ios-animation/c/08-sidebar-scaled-card.html | https://jasonpieterk.github.io/ios-animation/raw/08-sidebar-scaled-card/SPEC.md
-- ANIM-09 Toggle Switch · Thumb Slide (Controls, estimated values): https://jasonpieterk.github.io/ios-animation/c/09-toggle-switch.html | https://jasonpieterk.github.io/ios-animation/raw/09-toggle-switch/SPEC.md
-- ANIM-10 Segmented Control · Sliding Pill (Controls, estimated values): https://jasonpieterk.github.io/ios-animation/c/10-segmented-control.html | https://jasonpieterk.github.io/ios-animation/raw/10-segmented-control/SPEC.md
-- ANIM-11 Pull To Refresh · Rubber Band (Lists, estimated values): https://jasonpieterk.github.io/ios-animation/c/11-pull-to-refresh.html | https://jasonpieterk.github.io/ios-animation/raw/11-pull-to-refresh/SPEC.md
-- ANIM-12 Large Title · Collapse (Lists, estimated values): https://jasonpieterk.github.io/ios-animation/c/12-large-title-collapse.html | https://jasonpieterk.github.io/ios-animation/raw/12-large-title-collapse/SPEC.md
-- ANIM-13 Row · Swipe Actions (Lists, estimated values): https://jasonpieterk.github.io/ios-animation/c/13-swipe-actions.html | https://jasonpieterk.github.io/ios-animation/raw/13-swipe-actions/SPEC.md
-- ANIM-14 Scroll · Rubber Band (Lists, estimated values): https://jasonpieterk.github.io/ios-animation/c/14-rubber-band-overscroll.html | https://jasonpieterk.github.io/ios-animation/raw/14-rubber-band-overscroll/SPEC.md
-- ANIM-15 Alert · Dialog (Overlays, estimated values): https://jasonpieterk.github.io/ios-animation/c/15-alert-dialog.html | https://jasonpieterk.github.io/ios-animation/raw/15-alert-dialog/SPEC.md
-- ANIM-16 Action · Sheet (Overlays, estimated values): https://jasonpieterk.github.io/ios-animation/c/16-action-sheet.html | https://jasonpieterk.github.io/ios-animation/raw/16-action-sheet/SPEC.md
-- ANIM-17 Banner · Notification (Overlays, estimated values): https://jasonpieterk.github.io/ios-animation/c/17-banner-notification.html | https://jasonpieterk.github.io/ios-animation/raw/17-banner-notification/SPEC.md
-- ANIM-18 Tab Bar · Selection (Navigation, estimated values): https://jasonpieterk.github.io/ios-animation/c/18-tab-bar-selection.html | https://jasonpieterk.github.io/ios-animation/raw/18-tab-bar-selection/SPEC.md
-- ANIM-19 Sheet · Detents (Sheets, estimated values): https://jasonpieterk.github.io/ios-animation/c/19-sheet-detents.html | https://jasonpieterk.github.io/ios-animation/raw/19-sheet-detents/SPEC.md
-- ANIM-20 Picker · Wheel (Controls, estimated values): https://jasonpieterk.github.io/ios-animation/c/20-picker-wheel.html | https://jasonpieterk.github.io/ios-animation/raw/20-picker-wheel/SPEC.md
-- ANIM-21 Page Sheet · Scaled Back (Sheets): https://jasonpieterk.github.io/ios-animation/c/21-page-sheet-scaled-back.html | https://jasonpieterk.github.io/ios-animation/raw/21-page-sheet-scaled-back/SPEC.md
+- SHT-01 Floating Sheet · Scaled Page (Sheets): https://jasonpieterk.github.io/ios-animation/c/01-floating-sheet-scaled.html | https://jasonpieterk.github.io/ios-animation/raw/01-floating-sheet-scaled/SPEC.md
+- SHT-02 Floating Sheet · Inset (Sheets): https://jasonpieterk.github.io/ios-animation/c/02-floating-sheet-inset.html | https://jasonpieterk.github.io/ios-animation/raw/02-floating-sheet-inset/SPEC.md
+- SHT-03 Docked Sheet · Full Height (Sheets): https://jasonpieterk.github.io/ios-animation/c/04-docked-sheet-full-height.html | https://jasonpieterk.github.io/ios-animation/raw/04-docked-sheet-full-height/SPEC.md
+- SHT-04 Sheet · Detents (Sheets, estimated values): https://jasonpieterk.github.io/ios-animation/c/19-sheet-detents.html | https://jasonpieterk.github.io/ios-animation/raw/19-sheet-detents/SPEC.md
+- SHT-05 Page Sheet · Scaled Back (Sheets): https://jasonpieterk.github.io/ios-animation/c/21-page-sheet-scaled-back.html | https://jasonpieterk.github.io/ios-animation/raw/21-page-sheet-scaled-back/SPEC.md
+- NAV-01 Push Navigation · Slide (Navigation): https://jasonpieterk.github.io/ios-animation/c/05-push-navigation-slide.html | https://jasonpieterk.github.io/ios-animation/raw/05-push-navigation-slide/SPEC.md
+- NAV-02 Sidebar · Reveal (Navigation): https://jasonpieterk.github.io/ios-animation/c/06-sidebar-reveal.html | https://jasonpieterk.github.io/ios-animation/raw/06-sidebar-reveal/SPEC.md
+- NAV-03 Sidebar · Scaled Card (Navigation): https://jasonpieterk.github.io/ios-animation/c/08-sidebar-scaled-card.html | https://jasonpieterk.github.io/ios-animation/raw/08-sidebar-scaled-card/SPEC.md
+- NAV-04 Large Title · Collapse (Navigation, estimated values): https://jasonpieterk.github.io/ios-animation/c/12-large-title-collapse.html | https://jasonpieterk.github.io/ios-animation/raw/12-large-title-collapse/SPEC.md
+- NAV-05 Tab Bar · Selection (Navigation, estimated values): https://jasonpieterk.github.io/ios-animation/c/18-tab-bar-selection.html | https://jasonpieterk.github.io/ios-animation/raw/18-tab-bar-selection/SPEC.md
+- OVL-01 Context Menu · Morph (Overlays): https://jasonpieterk.github.io/ios-animation/c/03-context-menu-morph.html | https://jasonpieterk.github.io/ios-animation/raw/03-context-menu-morph/SPEC.md
+- OVL-02 Alert · Dialog (Overlays, estimated values): https://jasonpieterk.github.io/ios-animation/c/15-alert-dialog.html | https://jasonpieterk.github.io/ios-animation/raw/15-alert-dialog/SPEC.md
+- OVL-03 Action · Sheet (Overlays, estimated values): https://jasonpieterk.github.io/ios-animation/c/16-action-sheet.html | https://jasonpieterk.github.io/ios-animation/raw/16-action-sheet/SPEC.md
+- OVL-04 Banner · Notification (Overlays, estimated values): https://jasonpieterk.github.io/ios-animation/c/17-banner-notification.html | https://jasonpieterk.github.io/ios-animation/raw/17-banner-notification/SPEC.md
+- CTL-01 Toggle Switch · Thumb Slide (Controls, estimated values): https://jasonpieterk.github.io/ios-animation/c/09-toggle-switch.html | https://jasonpieterk.github.io/ios-animation/raw/09-toggle-switch/SPEC.md
+- CTL-02 Segmented Control · Sliding Pill (Controls, estimated values): https://jasonpieterk.github.io/ios-animation/c/10-segmented-control.html | https://jasonpieterk.github.io/ios-animation/raw/10-segmented-control/SPEC.md
+- CTL-03 Picker · Wheel (Controls, estimated values): https://jasonpieterk.github.io/ios-animation/c/20-picker-wheel.html | https://jasonpieterk.github.io/ios-animation/raw/20-picker-wheel/SPEC.md
+- LST-01 Pull To Refresh · Rubber Band (Lists, estimated values): https://jasonpieterk.github.io/ios-animation/c/11-pull-to-refresh.html | https://jasonpieterk.github.io/ios-animation/raw/11-pull-to-refresh/SPEC.md
+- LST-02 Row · Swipe Actions (Lists, estimated values): https://jasonpieterk.github.io/ios-animation/c/13-swipe-actions.html | https://jasonpieterk.github.io/ios-animation/raw/13-swipe-actions/SPEC.md
+- LST-03 Scroll · Rubber Band (Lists, estimated values): https://jasonpieterk.github.io/ios-animation/c/14-rubber-band-overscroll.html | https://jasonpieterk.github.io/ios-animation/raw/14-rubber-band-overscroll/SPEC.md
+- SRC-01 Search Bar · Expand (Search): https://jasonpieterk.github.io/ios-animation/c/07-search-bar-expand.html | https://jasonpieterk.github.io/ios-animation/raw/07-search-bar-expand/SPEC.md

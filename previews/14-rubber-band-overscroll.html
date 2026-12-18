@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>ANIM-14 · Scroll · Rubber Band</title>
+<!doctype html><meta charset=utf-8><title>LST-03 · Scroll · Rubber Band</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}body{margin:0;padding-top:76px!important;font:14px/1.4 system-ui,-apple-system,sans-serif;background:#eceae6;color:#222;display:flex;gap:40px;padding:32px;justify-content:center;align-items:flex-start;min-height:100vh}
 #stage{flex:none}#side{width:340px}.chip{display:inline-block;background:#222;color:#fff;border-radius:7px;padding:2px 9px;font-weight:600;font-size:12px;letter-spacing:.04em}
@@ -17,16 +17,16 @@ body.mini{padding:14px;background:transparent;display:block}body.mini #side{disp
 #nav a:hover{background:#f3f1ed}#nav .off{opacity:.35;pointer-events:none}#nav .mid{flex:1;text-align:center;color:#666;font-size:13px}#nav .all{background:#222;color:#fff;box-shadow:none}
 body.mini #nav{display:none}body.mini{padding-top:14px!important}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All animations</a><a class=prev href="13-swipe-actions.html">‹ ANIM-13</a><span class=mid>ANIM-14 · 14 of 21 · ← → keys</span><a class=next href="15-alert-dialog.html">ANIM-15 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All animations</a><a class=prev href="13-swipe-actions.html">‹ LST-02</a><span class=mid>LST-03 · 20 of 21 · ← → keys</span><a class=next href="07-search-bar-expand.html">SRC-01 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<span class=chip>ANIM-14</span><h1>Scroll · Rubber Band</h1><p>Dragging a scroll view past its top or bottom edge moves the content with growing resistance, never beyond the view size. On release it springs back to the edge. A fling that hits the edge overshoots a little, then returns.</p>
+<span class=chip>LST-03</span><h1>Scroll · Rubber Band</h1><p>Dragging a scroll view past its top or bottom edge moves the content with growing resistance, never beyond the view size. On release it springs back to the edge. A fling that hits the edge overshoots a little, then returns.</p>
 <div class=hint><b>Try it</b>Drag or fling a scroll view beyond its first or last item. You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> slow-mo 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build ANIM-14 (Scroll · Rubber Band) so the feed stretches past top and bottom and springs back.</pre><button class="p g" id=copyprompt>Copy prompt</button><div style="color:#888;font-size:12px">Spec: animations/14-rubber-band-overscroll/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build LST-03 (Scroll · Rubber Band) so the feed stretches past top and bottom and springs back.</pre><button class="p g" id=copyprompt>Copy prompt</button><div style="color:#888;font-size:12px">Spec: animations/14-rubber-band-overscroll/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "ANIM-14", "id": "14-rubber-band-overscroll", "name": "Scroll \u00b7 Rubber Band", "values": {"rubberCoefficient": 0.55, "decelerationNormal": 0.998, "decelerationFast": 0.99, "maxOverscrollFractionOfView": 1.0, "stopVelocityDpPerSec": 10, "spring": {"dampingRatio": 0.9, "stiffness": 250}}}</script><script src=preview.js></script>
+<script>window.SPEC={"code": "LST-03", "id": "14-rubber-band-overscroll", "name": "Scroll \u00b7 Rubber Band", "values": {"rubberCoefficient": 0.55, "decelerationNormal": 0.998, "decelerationFast": 0.99, "maxOverscrollFractionOfView": 1.0, "stopVelocityDpPerSec": 10, "spring": {"dampingRatio": 0.9, "stiffness": 250}}}</script><script src=preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

@@ -1,6 +1,6 @@
-# ANIM-21 · Page Sheet · Scaled Back
+# SHT-05 · Page Sheet · Scaled Back
 
-- **Code:** `ANIM-21`  **Folder:** `animations/21-page-sheet-scaled-back/`
+- **Code:** `SHT-05`  **Folder:** `animations/21-page-sheet-scaled-back/`
 - **Source video:** WhatsApp Video 2026-12-17 18.03.39 (2.6 s, 60 fps) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/FloatingSheet.kt` → `SheetStyle.Page`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -55,10 +55,10 @@ Tap a list row (e.g. Subscriptions).
 ## Where to use it (examples)
 - Detail or account screens opened from a list row (Subscriptions, Billing, Privacy).
 - Full-height forms and settings pages that should feel like a second screen above the page.
-- Use ANIM-01 instead when the sheet should float with margins.
+- Use SHT-01 instead when the sheet should float with margins.
 
 ## Example prompt
-> Build ANIM-21 (Page Sheet · Scaled Back) for the Subscriptions row on the Settings screen. Tap the row to open the sheet.
+> Build SHT-05 (Page Sheet · Scaled Back) for the Subscriptions row on the Settings screen. Tap the row to open the sheet.
 
 ## Example wiring (Compose)
 ```kotlin
@@ -85,7 +85,7 @@ FloatingSheetHost(state, sheet = {
 - [ ] 60 fps (use `graphicsLayer`, no layout per frame).
 
 ## Known gaps
-- Measured from one 2.6 s, 60 fps open only. Close and drag-dismiss were not recorded: they reuse ANIM-01 values.
+- Measured from one 2.6 s, 60 fps open only. Close and drag-dismiss were not recorded: they reuse SHT-01 values.
 - Spring fitted to sheet-top positions per frame; stiffness is ±25%. Scrim alpha is read from page brightness, so verify on device.
 - Gradient and content in the video are not part of the spec.
 - Values are estimated from video frames. Tune on a real device, then edit `catalog.json` and rebuild.

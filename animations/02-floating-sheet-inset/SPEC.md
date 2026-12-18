@@ -1,6 +1,6 @@
-# ANIM-02 · Floating Sheet · Inset
+# SHT-02 · Floating Sheet · Inset
 
-- **Code:** `ANIM-02`  **Folder:** `animations/02-floating-sheet-inset/`
+- **Code:** `SHT-02`  **Folder:** `animations/02-floating-sheet-inset/`
 - **Source video:** ScreenRecording 21-06-13 (5.6 s) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/FloatingSheet.kt` → `SheetStyle.Inset`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -55,7 +55,7 @@ Tap a button or row (e.g. Usage).
 - Anywhere a small floating panel is enough and the page must stay still.
 
 ## Example prompt
-> Build ANIM-02 (Floating Sheet · Inset) as the Usage panel. Open it from the 'Usage' button in the top bar.
+> Build SHT-02 (Floating Sheet · Inset) as the Usage panel. Open it from the 'Usage' button in the top bar.
 
 ## Example wiring (Compose)
 ```kotlin

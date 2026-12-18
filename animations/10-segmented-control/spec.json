@@ -1,5 +1,5 @@
 {
-  "code": "ANIM-10",
+  "code": "CTL-02",
   "id": "10-segmented-control",
   "name": "Segmented Control \u00b7 Sliding Pill",
   "source_video": "research: Apple HIG segmented controls, UISegmentedControl docs, community measurements; no video",

@@ -1,4 +1,4 @@
-// ESTIMATED values (ANIM-13): researched, not measured. Tune on device.
+// ESTIMATED values (LST-02): researched, not measured. Tune on device.
 import React, { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import { BackHandler, Pressable, StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";

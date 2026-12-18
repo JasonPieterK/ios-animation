@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>ANIM-20 · Picker · Wheel</title>
+<!doctype html><meta charset=utf-8><title>CTL-03 · Picker · Wheel</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}body{margin:0;padding-top:76px!important;font:14px/1.4 system-ui,-apple-system,sans-serif;background:#eceae6;color:#222;display:flex;gap:40px;padding:32px;justify-content:center;align-items:flex-start;min-height:100vh}
 #stage{flex:none}#side{width:340px}.chip{display:inline-block;background:#222;color:#fff;border-radius:7px;padding:2px 9px;font-weight:600;font-size:12px;letter-spacing:.04em}
@@ -17,16 +17,16 @@ body.mini{padding:14px;background:transparent;display:block}body.mini #side{disp
 #nav a:hover{background:#f3f1ed}#nav .off{opacity:.35;pointer-events:none}#nav .mid{flex:1;text-align:center;color:#666;font-size:13px}#nav .all{background:#222;color:#fff;box-shadow:none}
 body.mini #nav{display:none}body.mini{padding-top:14px!important}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All animations</a><a class=prev href="19-sheet-detents.html">‹ ANIM-19</a><span class=mid>ANIM-20 · 20 of 21 · ← → keys</span><a class=next href="21-page-sheet-scaled-back.html">ANIM-21 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All animations</a><a class=prev href="10-segmented-control.html">‹ CTL-02</a><span class=mid>CTL-03 · 17 of 21 · ← → keys</span><a class=next href="11-pull-to-refresh.html">LST-01 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<span class=chip>ANIM-20</span><h1>Picker · Wheel</h1><p>A vertical wheel of text rows. Rows near the center are sharp and full size; rows farther away rotate away on a cylinder, shrink, and fade. A flat highlight band marks the selected row. Release snaps to the nearest row with a spring, carrying fling velocity.</p>
+<span class=chip>CTL-03</span><h1>Picker · Wheel</h1><p>A vertical wheel of text rows. Rows near the center are sharp and full size; rows farther away rotate away on a cylinder, shrink, and fade. A flat highlight band marks the selected row. Release snaps to the nearest row with a spring, carrying fling velocity.</p>
 <div class=hint><b>Try it</b>Drag or fling vertically on the wheel, or tap a visible row. You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> slow-mo 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build ANIM-20 (Picker · Wheel) for choosing the reminder hour in the schedule form.</pre><button class="p g" id=copyprompt>Copy prompt</button><div style="color:#888;font-size:12px">Spec: animations/20-picker-wheel/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build CTL-03 (Picker · Wheel) for choosing the reminder hour in the schedule form.</pre><button class="p g" id=copyprompt>Copy prompt</button><div style="color:#888;font-size:12px">Spec: animations/20-picker-wheel/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "ANIM-20", "id": "20-picker-wheel", "name": "Picker \u00b7 Wheel", "values": {"rowHeightDp": 34, "visibleRows": 5, "rowAngleDeg": 24, "alphaFalloffPerRow": 0.28, "cameraDistanceDp": 560, "selectionCornerDp": 8, "flingProjectionMs": 250, "tapToRow": true, "spring": {"dampingRatio": 1.0, "stiffness": 300}}}</script><script src=preview.js></script>
+<script>window.SPEC={"code": "CTL-03", "id": "20-picker-wheel", "name": "Picker \u00b7 Wheel", "values": {"rowHeightDp": 34, "visibleRows": 5, "rowAngleDeg": 24, "alphaFalloffPerRow": 0.28, "cameraDistanceDp": 560, "selectionCornerDp": 8, "flingProjectionMs": 250, "tapToRow": true, "spring": {"dampingRatio": 1.0, "stiffness": 300}}}</script><script src=preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

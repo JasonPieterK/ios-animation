@@ -1,32 +1,32 @@
 # Where to use each animation
 
-Tell your agent the **code**. Example: *"Build ANIM-03 on the chat top bar."* Agents read `animations/<folder>/SPEC.md`.
+Tell your agent the **code**. Example: *"Build OVL-01 on the chat top bar."* Agents read `animations/<folder>/SPEC.md`.
 
 | Code | Name | Folder | Good for |
 |---|---|---|---|
-| `ANIM-01` | Floating Sheet · Scaled Page | `01-floating-sheet-scaled` | Settings: tap 'Settings' in the profile menu or tab bar. |
-| `ANIM-02` | Floating Sheet · Inset | `02-floating-sheet-inset` | Usage or quota details from a header button. |
-| `ANIM-03` | Context Menu · Morph | `03-context-menu-morph` | Chat or session screen: the '...' button in the top bar (Pin, Rename, Share, Archive). |
-| `ANIM-04` | Docked Sheet · Full Height | `04-docked-sheet-full-height` | Activity or history list opened from a header button. |
-| `ANIM-05` | Push Navigation · Slide | `05-push-navigation-slide` | List to detail (a session, a task, a message). |
-| `ANIM-06` | Sidebar · Reveal | `06-sidebar-reveal` | Main navigation: Projects, Code, Artifacts, Recents. |
-| `ANIM-07` | Search Bar · Expand | `07-search-bar-expand` | Sessions or chat list: search plus 'New session' pill at the bottom. |
-| `ANIM-08` | Sidebar · Scaled Card | `08-sidebar-scaled-card` | Workspace or channel switcher (Everything, channels, folders, New channel). |
-| `ANIM-09` | Toggle Switch · Thumb Slide | `09-toggle-switch` | Settings rows: notifications, sync, dark mode. |
-| `ANIM-10` | Segmented Control · Sliding Pill | `10-segmented-control` | Filter row above a list: All / Unread / Starred. |
-| `ANIM-11` | Pull To Refresh · Rubber Band | `11-pull-to-refresh` | Chat or session list: refresh recents. |
-| `ANIM-12` | Large Title · Collapse | `12-large-title-collapse` | Inbox or mail list screen. |
-| `ANIM-13` | Row · Swipe Actions | `13-swipe-actions` | Mail-style inbox: archive and delete. |
-| `ANIM-14` | Scroll · Rubber Band | `14-rubber-band-overscroll` | Any long feed or list. |
-| `ANIM-15` | Alert · Dialog | `15-alert-dialog` | Confirm delete of a chat or project. |
-| `ANIM-16` | Action · Sheet | `16-action-sheet` | Message long-press options (Copy, Share, Delete). |
-| `ANIM-17` | Banner · Notification | `17-banner-notification` | New message while in another screen. |
-| `ANIM-18` | Tab Bar · Selection | `18-tab-bar-selection` | Main app shell: Home, Search, Library, Profile. |
-| `ANIM-19` | Sheet · Detents | `19-sheet-detents` | Maps-style place card: peek at medium, expand to read details. |
-| `ANIM-20` | Picker · Wheel | `20-picker-wheel` | Time or duration picker in a reminder sheet. |
-| `ANIM-21` | Page Sheet · Scaled Back | `21-page-sheet-scaled-back` | Detail or account screens opened from a list row (Subscriptions, Billing, Privacy). |
+| `SHT-01` | Floating Sheet · Scaled Page | `01-floating-sheet-scaled` | Settings: tap 'Settings' in the profile menu or tab bar. |
+| `SHT-02` | Floating Sheet · Inset | `02-floating-sheet-inset` | Usage or quota details from a header button. |
+| `SHT-03` | Docked Sheet · Full Height | `04-docked-sheet-full-height` | Activity or history list opened from a header button. |
+| `SHT-04` | Sheet · Detents | `19-sheet-detents` | Maps-style place card: peek at medium, expand to read details. |
+| `SHT-05` | Page Sheet · Scaled Back | `21-page-sheet-scaled-back` | Detail or account screens opened from a list row (Subscriptions, Billing, Privacy). |
+| `NAV-01` | Push Navigation · Slide | `05-push-navigation-slide` | List to detail (a session, a task, a message). |
+| `NAV-02` | Sidebar · Reveal | `06-sidebar-reveal` | Main navigation: Projects, Code, Artifacts, Recents. |
+| `NAV-03` | Sidebar · Scaled Card | `08-sidebar-scaled-card` | Workspace or channel switcher (Everything, channels, folders, New channel). |
+| `NAV-04` | Large Title · Collapse | `12-large-title-collapse` | Inbox or mail list screen. |
+| `NAV-05` | Tab Bar · Selection | `18-tab-bar-selection` | Main app shell: Home, Search, Library, Profile. |
+| `OVL-01` | Context Menu · Morph | `03-context-menu-morph` | Chat or session screen: the '...' button in the top bar (Pin, Rename, Share, Archive). |
+| `OVL-02` | Alert · Dialog | `15-alert-dialog` | Confirm delete of a chat or project. |
+| `OVL-03` | Action · Sheet | `16-action-sheet` | Message long-press options (Copy, Share, Delete). |
+| `OVL-04` | Banner · Notification | `17-banner-notification` | New message while in another screen. |
+| `CTL-01` | Toggle Switch · Thumb Slide | `09-toggle-switch` | Settings rows: notifications, sync, dark mode. |
+| `CTL-02` | Segmented Control · Sliding Pill | `10-segmented-control` | Filter row above a list: All / Unread / Starred. |
+| `CTL-03` | Picker · Wheel | `20-picker-wheel` | Time or duration picker in a reminder sheet. |
+| `LST-01` | Pull To Refresh · Rubber Band | `11-pull-to-refresh` | Chat or session list: refresh recents. |
+| `LST-02` | Row · Swipe Actions | `13-swipe-actions` | Mail-style inbox: archive and delete. |
+| `LST-03` | Scroll · Rubber Band | `14-rubber-band-overscroll` | Any long feed or list. |
+| `SRC-01` | Search Bar · Expand | `07-search-bar-expand` | Sessions or chat list: search plus 'New session' pill at the bottom. |
 
-## ANIM-01 · Floating Sheet · Scaled Page
+## SHT-01 · Floating Sheet · Scaled Page
 
 **Where to put it**
 - Settings: tap 'Settings' in the profile menu or tab bar.
@@ -35,7 +35,7 @@ Tell your agent the **code**. Example: *"Build ANIM-03 on the chat top bar."* Ag
 - Any secondary screen that should keep the main page visible behind it.
 
 **Prompt to copy**
-> Build ANIM-01 (Floating Sheet · Scaled Page) for the Settings screen. Open it when the user taps the Settings row in the profile menu.
+> Build SHT-01 (Floating Sheet · Scaled Page) for the Settings screen. Open it when the user taps the Settings row in the profile menu.
 
 **Wiring**
 ```kotlin
@@ -49,7 +49,7 @@ FloatingSheetHost(state, sheet = {
 }
 ```
 
-## ANIM-02 · Floating Sheet · Inset
+## SHT-02 · Floating Sheet · Inset
 
 **Where to put it**
 - Usage or quota details from a header button.
@@ -58,7 +58,7 @@ FloatingSheetHost(state, sheet = {
 - Anywhere a small floating panel is enough and the page must stay still.
 
 **Prompt to copy**
-> Build ANIM-02 (Floating Sheet · Inset) as the Usage panel. Open it from the 'Usage' button in the top bar.
+> Build SHT-02 (Floating Sheet · Inset) as the Usage panel. Open it from the 'Usage' button in the top bar.
 
 **Wiring**
 ```kotlin
@@ -71,7 +71,165 @@ FloatingSheetHost(state, sheet = {
 }
 ```
 
-## ANIM-03 · Context Menu · Morph
+## SHT-03 · Docked Sheet · Full Height
+
+**Where to put it**
+- Activity or history list opened from a header button.
+- Long forms or pickers that need nearly the full screen.
+- Content that should feel like a second screen but keeps the page visible at the top.
+
+**Prompt to copy**
+> Build SHT-03 (Docked Sheet · Full Height) for the Activity screen. Open it from the clock button in the header.
+
+**Wiring**
+```kotlin
+val state = rememberFloatingSheetState(SheetStyle.Docked)
+FloatingSheetHost(state, sheet = {
+    SheetHeader("Activity", onClose = { scope.launch { state.hide() } })
+    SheetCard { Text("Environment") }
+}) {
+    HomeScreen(onActivityClick = { scope.launch { state.show() } })
+}
+```
+
+## SHT-04 · Sheet · Detents
+
+**Where to put it**
+- Maps-style place card: peek at medium, expand to read details.
+- Filter or share panel that can grow to full content.
+- Playlist or order details over a content page.
+- Comment thread sheet over a feed.
+
+**Prompt to copy**
+> Build SHT-04 (Sheet · Detents) for the order details panel, opening at medium and expandable to large.
+
+**Wiring**
+```kotlin
+DetentSheet(
+    page = { Feed() },
+    sheet = { OrderDetails() },
+    initialDetent = Detent.Medium,
+)
+```
+
+## SHT-05 · Page Sheet · Scaled Back
+
+**Where to put it**
+- Detail or account screens opened from a list row (Subscriptions, Billing, Privacy).
+- Full-height forms and settings pages that should feel like a second screen above the page.
+- Use SHT-01 instead when the sheet should float with margins.
+
+**Prompt to copy**
+> Build SHT-05 (Page Sheet · Scaled Back) for the Subscriptions row on the Settings screen. Tap the row to open the sheet.
+
+**Wiring**
+```kotlin
+val state = rememberFloatingSheetState(SheetStyle.Page)
+FloatingSheetHost(state, sheet = {
+    SheetHeader("Subscriptions", onClose = { scope.launch { state.hide() } })
+    SheetCard { Text("WhatsApp Plus") }
+}) {
+    SettingsScreen(onSubscriptionsClick = { scope.launch { state.show() } })
+}
+```
+
+## NAV-01 · Push Navigation · Slide
+
+**Where to put it**
+- List to detail (a session, a task, a message).
+- Home to Scheduled tasks or another full screen.
+- Any drill-down inside the main navigation.
+
+**Prompt to copy**
+> Build NAV-01 (Push Navigation · Slide) for going from the Sessions list to the Session detail screen, with edge-swipe back.
+
+**Wiring**
+```kotlin
+var pushed by remember { mutableStateOf(false) }
+PushNavigation(pushed, onBack = { pushed = false },
+    root = { SessionsList(onItemClick = { pushed = true }) },
+    detail = { SessionDetail(onBack = { pushed = false }) })
+```
+
+## NAV-02 · Sidebar · Reveal
+
+**Where to put it**
+- Main navigation: Projects, Code, Artifacts, Recents.
+- Account or workspace switcher.
+- Any top-level menu that replaces a bottom tab bar.
+
+**Prompt to copy**
+> Build NAV-02 (Sidebar · Reveal) as the main navigation. Open it from the hamburger icon in the home top bar.
+
+**Wiring**
+```kotlin
+val state = rememberSidebarState()
+SidebarHost(state, sidebar = { MainNavigation(onItemClick = { scope.launch { state.close() } }) }) {
+    HomeScreen(onMenuClick = { scope.launch { state.open() } })
+}
+```
+
+## NAV-03 · Sidebar · Scaled Card
+
+**Where to put it**
+- Workspace or channel switcher (Everything, channels, folders, New channel).
+- Main navigation on dark-themed apps where a flat slide would look heavy.
+- Any sidebar where the page should feel like a card lifted off the background.
+
+**Prompt to copy**
+> Build NAV-03 (Sidebar · Scaled Card) as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.
+
+**Wiring**
+```kotlin
+val state = rememberSidebarCardState()
+SidebarCardHost(
+    state,
+    sidebarHeader = { WorkspaceTitle() },
+    sidebarContent = { ChannelList(onChannelClick = { scope.launch { state.close() } }) },
+) {
+    ChatScreen(onMenuClick = { scope.launch { state.open() } })
+}
+```
+
+## NAV-04 · Large Title · Collapse
+
+**Where to put it**
+- Inbox or mail list screen.
+- Settings root screen.
+- Files or documents library.
+- Search results with a long list.
+
+**Prompt to copy**
+> Build NAV-04 (Large Title · Collapse) on the Settings screen so the big title shrinks into the top bar as the list scrolls.
+
+**Wiring**
+```kotlin
+LargeTitleScaffold(title = "Settings") { listState ->
+    LazyColumn(state = listState) { items(40) { Text("Row $it") } }
+}
+```
+
+## NAV-05 · Tab Bar · Selection
+
+**Where to put it**
+- Main app shell: Home, Search, Library, Profile.
+- Chat app: Chats, Projects, Code, Settings.
+- Shop app: Browse, Cart, Orders, Account.
+
+**Prompt to copy**
+> Build NAV-05 (Tab Bar · Selection) as the bottom navigation of the app with four tabs.
+
+**Wiring**
+```kotlin
+var sel by remember { mutableIntStateOf(0) }
+SelectionTabBar(
+    labels = listOf("Home", "Search", "Library", "Profile"),
+    selected = sel,
+    onSelect = { sel = it },
+)
+```
+
+## OVL-01 · Context Menu · Morph
 
 **Where to put it**
 - Chat or session screen: the '...' button in the top bar (Pin, Rename, Share, Archive).
@@ -79,7 +237,7 @@ FloatingSheetHost(state, sheet = {
 - Any toolbar button that opens 4 to 8 quick actions.
 
 **Prompt to copy**
-> Build ANIM-03 (Context Menu · Morph) on the '...' button in the chat screen top bar with items Pin, Rename, Share, Archive, Send feedback.
+> Build OVL-01 (Context Menu · Morph) on the '...' button in the chat screen top bar with items Pin, Rename, Share, Archive, Send feedback.
 
 **Wiring**
 ```kotlin
@@ -95,64 +253,165 @@ Box(Modifier.fillMaxSize()) {
 }
 ```
 
-## ANIM-04 · Docked Sheet · Full Height
+## OVL-02 · Alert · Dialog
 
 **Where to put it**
-- Activity or history list opened from a header button.
-- Long forms or pickers that need nearly the full screen.
-- Content that should feel like a second screen but keeps the page visible at the top.
+- Confirm delete of a chat or project.
+- Sign out confirmation.
+- Discard unsaved draft.
+- Permission rationale before a system prompt.
 
 **Prompt to copy**
-> Build ANIM-04 (Docked Sheet · Full Height) for the Activity screen. Open it from the clock button in the header.
+> Build OVL-02 (Alert · Dialog) as the delete-chat confirmation, shown from the chat menu Delete item.
 
 **Wiring**
 ```kotlin
-val state = rememberFloatingSheetState(SheetStyle.Docked)
-FloatingSheetHost(state, sheet = {
-    SheetHeader("Activity", onClose = { scope.launch { state.hide() } })
-    SheetCard { Text("Environment") }
-}) {
-    HomeScreen(onActivityClick = { scope.launch { state.show() } })
+var show by remember { mutableStateOf(false) }
+AlertDialogHost(visible = show, title = "Delete chat?", message = "This cannot be undone.", buttons = listOf(AlertButton("Cancel") { show = false }, AlertButton("Delete", destructive = true) { show = false; vm.delete() }), onDismissRequest = { show = false })
+```
+
+## OVL-03 · Action · Sheet
+
+**Where to put it**
+- Message long-press options (Copy, Share, Delete).
+- Attach menu (Camera, Photos, File).
+- Profile photo change.
+- Share/export choices from a document.
+
+**Prompt to copy**
+> Build OVL-03 (Action · Sheet) for the attach button in the chat composer with Photos, Camera, File and a Cancel group.
+
+**Wiring**
+```kotlin
+var show by remember { mutableStateOf(false) }
+ActionSheetHost(visible = show, actions = listOf(SheetAction("Photos") { pick() }, SheetAction("Delete", destructive = true) { del() }), onDismissRequest = { show = false })
+```
+
+## OVL-04 · Banner · Notification
+
+**Where to put it**
+- New message while in another screen.
+- Background upload finished.
+- Offline/online status change.
+- Timer or reminder fired.
+
+**Prompt to copy**
+> Build OVL-04 (Banner · Notification) to show an in-app message-received banner over any screen.
+
+**Wiring**
+```kotlin
+val state = rememberBannerState()
+BannerHost(state) { AppNav() }
+LaunchedEffect(event) { state.show(BannerData("Alex", "Lunch at 1?")) }
+```
+
+## CTL-01 · Toggle Switch · Thumb Slide
+
+**Where to put it**
+- Settings rows: notifications, sync, dark mode.
+- Form option inside a bottom sheet.
+- Permission toggles in onboarding.
+- Per-item enable switch in a list.
+
+**Prompt to copy**
+> Build CTL-01 (Toggle Switch · Thumb Slide) as the notifications toggle in the settings list, with thumb stretch on press.
+
+**Wiring**
+```kotlin
+var on by remember { mutableStateOf(false) }
+ToggleSwitch(checked = on, onCheckedChange = { on = it })
+```
+
+## CTL-02 · Segmented Control · Sliding Pill
+
+**Where to put it**
+- Filter row above a list: All / Unread / Starred.
+- Day / Week / Month switcher in a calendar header.
+- Chat settings: Model A / Model B / Model C.
+- Map/list view mode switch.
+
+**Prompt to copy**
+> Build CTL-02 (Segmented Control · Sliding Pill) as the All/Unread/Starred filter above the inbox list.
+
+**Wiring**
+```kotlin
+var sel by remember { mutableIntStateOf(0) }
+SegmentedControl(listOf("All", "Unread", "Starred"), sel, onSelect = { sel = it })
+```
+
+## CTL-03 · Picker · Wheel
+
+**Where to put it**
+- Time or duration picker in a reminder sheet.
+- Date picker in a scheduling form.
+- Single-choice list such as unit or country code.
+- Sort or filter option inside a SHT-04 detent sheet.
+
+**Prompt to copy**
+> Build CTL-03 (Picker · Wheel) for choosing the reminder hour in the schedule form.
+
+**Wiring**
+```kotlin
+var idx by remember { mutableIntStateOf(8) }
+WheelPicker(items = (0..23).map { "%02d".format(it) }, selectedIndex = idx, onSelected = { idx = it })
+```
+
+## LST-01 · Pull To Refresh · Rubber Band
+
+**Where to put it**
+- Chat or session list: refresh recents.
+- Feed or inbox list.
+- Orders / history screen.
+- Any LazyColumn that mirrors server state.
+
+**Prompt to copy**
+> Build LST-01 (Pull To Refresh · Rubber Band) on the sessions list, calling reload() when released past the threshold.
+
+**Wiring**
+```kotlin
+var refreshing by remember { mutableStateOf(false) }
+PullToRefreshBox(refreshing, onRefresh = { scope.launch { refreshing = true; reload(); refreshing = false } }) {
+    LazyColumn { items(rows) { RowItem(it) } }
 }
 ```
 
-## ANIM-05 · Push Navigation · Slide
+## LST-02 · Row · Swipe Actions
 
 **Where to put it**
-- List to detail (a session, a task, a message).
-- Home to Scheduled tasks or another full screen.
-- Any drill-down inside the main navigation.
+- Mail-style inbox: archive and delete.
+- Task list: complete and flag.
+- Chat list: mute and delete.
+- Notes list: pin and delete.
 
 **Prompt to copy**
-> Build ANIM-05 (Push Navigation · Slide) for going from the Sessions list to the Session detail screen, with edge-swipe back.
+> Build LST-02 (Row · Swipe Actions) on the chat list with Mute and Delete, full swipe deletes.
 
 **Wiring**
 ```kotlin
-var pushed by remember { mutableStateOf(false) }
-PushNavigation(pushed, onBack = { pushed = false },
-    root = { SessionsList(onItemClick = { pushed = true }) },
-    detail = { SessionDetail(onBack = { pushed = false }) })
+SwipeActionRow(
+    actions = listOf(SwipeAction("Mute", Color.Gray) { }, SwipeAction("Delete", Color.Red) { onDelete() }),
+) { Text("Row") }
 ```
 
-## ANIM-06 · Sidebar · Reveal
+## LST-03 · Scroll · Rubber Band
 
 **Where to put it**
-- Main navigation: Projects, Code, Artifacts, Recents.
-- Account or workspace switcher.
-- Any top-level menu that replaces a bottom tab bar.
+- Any long feed or list.
+- Settings screen.
+- Chat message history.
+- Photo grid.
 
 **Prompt to copy**
-> Build ANIM-06 (Sidebar · Reveal) as the main navigation. Open it from the hamburger icon in the home top bar.
+> Build LST-03 (Scroll · Rubber Band) so the feed stretches past top and bottom and springs back.
 
 **Wiring**
 ```kotlin
-val state = rememberSidebarState()
-SidebarHost(state, sidebar = { MainNavigation(onItemClick = { scope.launch { state.close() } }) }) {
-    HomeScreen(onMenuClick = { scope.launch { state.open() } })
+RubberBandScroll {
+    Column { repeat(30) { Text("Row $it") } }
 }
 ```
 
-## ANIM-07 · Search Bar · Expand
+## SRC-01 · Search Bar · Expand
 
 **Where to put it**
 - Sessions or chat list: search plus 'New session' pill at the bottom.
@@ -160,7 +419,7 @@ SidebarHost(state, sidebar = { MainNavigation(onItemClick = { scope.launch { sta
 - Filter fields that should sit just above the keyboard.
 
 **Prompt to copy**
-> Build ANIM-07 (Search Bar · Expand) at the bottom of the Sessions list, with a 'New session' pill as the action.
+> Build SRC-01 (Search Bar · Expand) at the bottom of the Sessions list, with a 'New session' pill as the action.
 
 **Wiring**
 ```kotlin
@@ -174,265 +433,6 @@ Column(Modifier.fillMaxSize()) {
 }
 ```
 
-## ANIM-08 · Sidebar · Scaled Card
-
-**Where to put it**
-- Workspace or channel switcher (Everything, channels, folders, New channel).
-- Main navigation on dark-themed apps where a flat slide would look heavy.
-- Any sidebar where the page should feel like a card lifted off the background.
-
-**Prompt to copy**
-> Build ANIM-08 (Sidebar · Scaled Card) as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.
-
-**Wiring**
-```kotlin
-val state = rememberSidebarCardState()
-SidebarCardHost(
-    state,
-    sidebarHeader = { WorkspaceTitle() },
-    sidebarContent = { ChannelList(onChannelClick = { scope.launch { state.close() } }) },
-) {
-    ChatScreen(onMenuClick = { scope.launch { state.open() } })
-}
-```
-
-## ANIM-09 · Toggle Switch · Thumb Slide
-
-**Where to put it**
-- Settings rows: notifications, sync, dark mode.
-- Form option inside a bottom sheet.
-- Permission toggles in onboarding.
-- Per-item enable switch in a list.
-
-**Prompt to copy**
-> Build ANIM-09 (Toggle Switch · Thumb Slide) as the notifications toggle in the settings list, with thumb stretch on press.
-
-**Wiring**
-```kotlin
-var on by remember { mutableStateOf(false) }
-ToggleSwitch(checked = on, onCheckedChange = { on = it })
-```
-
-## ANIM-10 · Segmented Control · Sliding Pill
-
-**Where to put it**
-- Filter row above a list: All / Unread / Starred.
-- Day / Week / Month switcher in a calendar header.
-- Chat settings: Model A / Model B / Model C.
-- Map/list view mode switch.
-
-**Prompt to copy**
-> Build ANIM-10 (Segmented Control · Sliding Pill) as the All/Unread/Starred filter above the inbox list.
-
-**Wiring**
-```kotlin
-var sel by remember { mutableIntStateOf(0) }
-SegmentedControl(listOf("All", "Unread", "Starred"), sel, onSelect = { sel = it })
-```
-
-## ANIM-11 · Pull To Refresh · Rubber Band
-
-**Where to put it**
-- Chat or session list: refresh recents.
-- Feed or inbox list.
-- Orders / history screen.
-- Any LazyColumn that mirrors server state.
-
-**Prompt to copy**
-> Build ANIM-11 (Pull To Refresh · Rubber Band) on the sessions list, calling reload() when released past the threshold.
-
-**Wiring**
-```kotlin
-var refreshing by remember { mutableStateOf(false) }
-PullToRefreshBox(refreshing, onRefresh = { scope.launch { refreshing = true; reload(); refreshing = false } }) {
-    LazyColumn { items(rows) { RowItem(it) } }
-}
-```
-
-## ANIM-12 · Large Title · Collapse
-
-**Where to put it**
-- Inbox or mail list screen.
-- Settings root screen.
-- Files or documents library.
-- Search results with a long list.
-
-**Prompt to copy**
-> Build ANIM-12 (Large Title · Collapse) on the Settings screen so the big title shrinks into the top bar as the list scrolls.
-
-**Wiring**
-```kotlin
-LargeTitleScaffold(title = "Settings") { listState ->
-    LazyColumn(state = listState) { items(40) { Text("Row $it") } }
-}
-```
-
-## ANIM-13 · Row · Swipe Actions
-
-**Where to put it**
-- Mail-style inbox: archive and delete.
-- Task list: complete and flag.
-- Chat list: mute and delete.
-- Notes list: pin and delete.
-
-**Prompt to copy**
-> Build ANIM-13 (Row · Swipe Actions) on the chat list with Mute and Delete, full swipe deletes.
-
-**Wiring**
-```kotlin
-SwipeActionRow(
-    actions = listOf(SwipeAction("Mute", Color.Gray) { }, SwipeAction("Delete", Color.Red) { onDelete() }),
-) { Text("Row") }
-```
-
-## ANIM-14 · Scroll · Rubber Band
-
-**Where to put it**
-- Any long feed or list.
-- Settings screen.
-- Chat message history.
-- Photo grid.
-
-**Prompt to copy**
-> Build ANIM-14 (Scroll · Rubber Band) so the feed stretches past top and bottom and springs back.
-
-**Wiring**
-```kotlin
-RubberBandScroll {
-    Column { repeat(30) { Text("Row $it") } }
-}
-```
-
-## ANIM-15 · Alert · Dialog
-
-**Where to put it**
-- Confirm delete of a chat or project.
-- Sign out confirmation.
-- Discard unsaved draft.
-- Permission rationale before a system prompt.
-
-**Prompt to copy**
-> Build ANIM-15 (Alert · Dialog) as the delete-chat confirmation, shown from the chat menu Delete item.
-
-**Wiring**
-```kotlin
-var show by remember { mutableStateOf(false) }
-AlertDialogHost(visible = show, title = "Delete chat?", message = "This cannot be undone.", buttons = listOf(AlertButton("Cancel") { show = false }, AlertButton("Delete", destructive = true) { show = false; vm.delete() }), onDismissRequest = { show = false })
-```
-
-## ANIM-16 · Action · Sheet
-
-**Where to put it**
-- Message long-press options (Copy, Share, Delete).
-- Attach menu (Camera, Photos, File).
-- Profile photo change.
-- Share/export choices from a document.
-
-**Prompt to copy**
-> Build ANIM-16 (Action · Sheet) for the attach button in the chat composer with Photos, Camera, File and a Cancel group.
-
-**Wiring**
-```kotlin
-var show by remember { mutableStateOf(false) }
-ActionSheetHost(visible = show, actions = listOf(SheetAction("Photos") { pick() }, SheetAction("Delete", destructive = true) { del() }), onDismissRequest = { show = false })
-```
-
-## ANIM-17 · Banner · Notification
-
-**Where to put it**
-- New message while in another screen.
-- Background upload finished.
-- Offline/online status change.
-- Timer or reminder fired.
-
-**Prompt to copy**
-> Build ANIM-17 (Banner · Notification) to show an in-app message-received banner over any screen.
-
-**Wiring**
-```kotlin
-val state = rememberBannerState()
-BannerHost(state) { AppNav() }
-LaunchedEffect(event) { state.show(BannerData("Alex", "Lunch at 1?")) }
-```
-
-## ANIM-18 · Tab Bar · Selection
-
-**Where to put it**
-- Main app shell: Home, Search, Library, Profile.
-- Chat app: Chats, Projects, Code, Settings.
-- Shop app: Browse, Cart, Orders, Account.
-
-**Prompt to copy**
-> Build ANIM-18 (Tab Bar · Selection) as the bottom navigation of the app with four tabs.
-
-**Wiring**
-```kotlin
-var sel by remember { mutableIntStateOf(0) }
-SelectionTabBar(
-    labels = listOf("Home", "Search", "Library", "Profile"),
-    selected = sel,
-    onSelect = { sel = it },
-)
-```
-
-## ANIM-19 · Sheet · Detents
-
-**Where to put it**
-- Maps-style place card: peek at medium, expand to read details.
-- Filter or share panel that can grow to full content.
-- Playlist or order details over a content page.
-- Comment thread sheet over a feed.
-
-**Prompt to copy**
-> Build ANIM-19 (Sheet · Detents) for the order details panel, opening at medium and expandable to large.
-
-**Wiring**
-```kotlin
-DetentSheet(
-    page = { Feed() },
-    sheet = { OrderDetails() },
-    initialDetent = Detent.Medium,
-)
-```
-
-## ANIM-20 · Picker · Wheel
-
-**Where to put it**
-- Time or duration picker in a reminder sheet.
-- Date picker in a scheduling form.
-- Single-choice list such as unit or country code.
-- Sort or filter option inside a ANIM-19 detent sheet.
-
-**Prompt to copy**
-> Build ANIM-20 (Picker · Wheel) for choosing the reminder hour in the schedule form.
-
-**Wiring**
-```kotlin
-var idx by remember { mutableIntStateOf(8) }
-WheelPicker(items = (0..23).map { "%02d".format(it) }, selectedIndex = idx, onSelected = { idx = it })
-```
-
-## ANIM-21 · Page Sheet · Scaled Back
-
-**Where to put it**
-- Detail or account screens opened from a list row (Subscriptions, Billing, Privacy).
-- Full-height forms and settings pages that should feel like a second screen above the page.
-- Use ANIM-01 instead when the sheet should float with margins.
-
-**Prompt to copy**
-> Build ANIM-21 (Page Sheet · Scaled Back) for the Subscriptions row on the Settings screen. Tap the row to open the sheet.
-
-**Wiring**
-```kotlin
-val state = rememberFloatingSheetState(SheetStyle.Page)
-FloatingSheetHost(state, sheet = {
-    SheetHeader("Subscriptions", onClose = { scope.launch { state.hide() } })
-    SheetCard { Text("WhatsApp Plus") }
-}) {
-    SettingsScreen(onSubscriptionsClick = { scope.launch { state.show() } })
-}
-```
-
 ## Combining
-- Main screen = ANIM-06 sidebar around a list; row tap = ANIM-05 push; header `...` = ANIM-03 menu; header buttons = ANIM-01/02/04 sheets; bottom bar = ANIM-07.
+- Main screen = NAV-02 sidebar around a list; row tap = NAV-01 push; header `...` = OVL-01 menu; header buttons = SHT-01/02/03 sheets; bottom bar = SRC-01.
 - Do not stack two sheets. Close one before opening another.

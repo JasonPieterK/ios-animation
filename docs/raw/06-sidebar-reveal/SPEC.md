@@ -1,6 +1,6 @@
-# ANIM-06 · Sidebar · Reveal
+# NAV-02 · Sidebar · Reveal
 
-- **Code:** `ANIM-06`  **Folder:** `animations/06-sidebar-reveal/`
+- **Code:** `NAV-02`  **Folder:** `animations/06-sidebar-reveal/`
 - **Source video:** ScreenRecording 21-09-20 (3.0 s) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/Sidebar.kt` → `SidebarHost`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -49,7 +49,7 @@ Tap the menu icon top-left, or swipe right.
 - Any top-level menu that replaces a bottom tab bar.
 
 ## Example prompt
-> Build ANIM-06 (Sidebar · Reveal) as the main navigation. Open it from the hamburger icon in the home top bar.
+> Build NAV-02 (Sidebar · Reveal) as the main navigation. Open it from the hamburger icon in the home top bar.
 
 ## Example wiring (Compose)
 ```kotlin

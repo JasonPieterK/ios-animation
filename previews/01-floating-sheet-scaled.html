@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>ANIM-01 · Floating Sheet · Scaled Page</title>
+<!doctype html><meta charset=utf-8><title>SHT-01 · Floating Sheet · Scaled Page</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}body{margin:0;padding-top:76px!important;font:14px/1.4 system-ui,-apple-system,sans-serif;background:#eceae6;color:#222;display:flex;gap:40px;padding:32px;justify-content:center;align-items:flex-start;min-height:100vh}
 #stage{flex:none}#side{width:340px}.chip{display:inline-block;background:#222;color:#fff;border-radius:7px;padding:2px 9px;font-weight:600;font-size:12px;letter-spacing:.04em}
@@ -17,16 +17,16 @@ body.mini{padding:14px;background:transparent;display:block}body.mini #side{disp
 #nav a:hover{background:#f3f1ed}#nav .off{opacity:.35;pointer-events:none}#nav .mid{flex:1;text-align:center;color:#666;font-size:13px}#nav .all{background:#222;color:#fff;box-shadow:none}
 body.mini #nav{display:none}body.mini{padding-top:14px!important}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All animations</a><a class="prev off">‹ Prev</a><span class=mid>ANIM-01 · 1 of 21 · ← → keys</span><a class=next href="02-floating-sheet-inset.html">ANIM-02 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All animations</a><a class="prev off">‹ Prev</a><span class=mid>SHT-01 · 1 of 21 · ← → keys</span><a class=next href="02-floating-sheet-inset.html">SHT-02 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<span class=chip>ANIM-01</span><h1>Floating Sheet · Scaled Page</h1><p>A card with margin on all sides rises from the bottom. The page behind shrinks, rounds its corners and dims.</p>
+<span class=chip>SHT-01</span><h1>Floating Sheet · Scaled Page</h1><p>A card with margin on all sides rises from the bottom. The page behind shrinks, rounds its corners and dims.</p>
 <div class=hint><b>Try it</b>Tap a row or button (e.g. Settings). You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> slow-mo 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build ANIM-01 (Floating Sheet · Scaled Page) for the Settings screen. Open it when the user taps the Settings row in the profile menu.</pre><button class="p g" id=copyprompt>Copy prompt</button><div style="color:#888;font-size:12px">Spec: animations/01-floating-sheet-scaled/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build SHT-01 (Floating Sheet · Scaled Page) for the Settings screen. Open it when the user taps the Settings row in the profile menu.</pre><button class="p g" id=copyprompt>Copy prompt</button><div style="color:#888;font-size:12px">Spec: animations/01-floating-sheet-scaled/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "ANIM-01", "id": "01-floating-sheet-scaled", "name": "Floating Sheet \u00b7 Scaled Page", "values": {"sideInsetDp": 8, "bottomInsetDp": 8, "sheetCornerDp": 36, "heightFraction": 0.88, "backgroundScale": 0.92, "backgroundCornerDp": 36, "scrimAlpha": 0.35, "spring": {"dampingRatio": 0.86, "stiffness": 380}, "dismiss": {"fractionThreshold": 0.4, "velocityDpPerSec": 700}, "behindColor": "#000000"}}</script><script src=preview.js></script>
+<script>window.SPEC={"code": "SHT-01", "id": "01-floating-sheet-scaled", "name": "Floating Sheet \u00b7 Scaled Page", "values": {"sideInsetDp": 8, "bottomInsetDp": 8, "sheetCornerDp": 36, "heightFraction": 0.88, "backgroundScale": 0.92, "backgroundCornerDp": 36, "scrimAlpha": 0.35, "spring": {"dampingRatio": 0.86, "stiffness": 380}, "dismiss": {"fractionThreshold": 0.4, "velocityDpPerSec": 700}, "behindColor": "#000000"}}</script><script src=preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

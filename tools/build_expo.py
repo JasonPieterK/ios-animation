@@ -17,7 +17,7 @@ NAMES = {
     "16": "ActionSheet", "17": "BannerNotification", "18": "TabBarSelection",
     "19": "SheetDetents", "20": "PickerWheel", "21": "PageSheet",
 }
-ESTIMATED_FROM = 9  # ANIM-09..20 are researched, not measured
+ESTIMATED_FROM = 9  # researched ones, not measured
 
 
 def strip_colors(v):

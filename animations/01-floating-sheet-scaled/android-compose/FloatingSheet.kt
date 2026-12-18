@@ -57,7 +57,7 @@ data class SheetStyle(
         val Inset = SheetStyle(8.dp, 4.dp, 36.dp, 0.50f, 1f, 0.dp, 0.25f, 0.88f, 420f)
         /** Edge-to-edge sheet: touches left, right, bottom. Only top corners round. */
         val Docked = SheetStyle(0.dp, 0.dp, 40.dp, 0.92f, 1f, 0.dp, 0.25f, 0.90f, 450f)
-        /** Page sheet: full width, top corners only, page behind scales back to 0.93 and dims (ANIM-21). */
+        /** Page sheet: full width, top corners only, page behind scales back to 0.93 and dims (SHT-05). */
         val Page = SheetStyle(0.dp, 0.dp, 26.dp, 0.94f, 0.93f, 20.dp, 0.4f, 1.0f, 900f)
     }
 }

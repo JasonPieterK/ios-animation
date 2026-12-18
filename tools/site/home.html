@@ -6,11 +6,11 @@
 <section class="hero"><h1>iOS motion,<br><span>rebuilt for Android and Expo.</span></h1>
 <p>%%COUNT%% interactive components. Tap them, drag them, slow them down. Copy the Jetpack Compose or Expo code, or copy a ready prompt for your AI agent.</p>
 <div class="row"><a class="btn pri" href="#lib">Browse components</a><button class="btn ai" id="libAI">Copy library prompt for AI agents</button><a class="btn" href="%%REPO%%" target="_blank" rel="noopener">GitHub</a></div></section>
-<div class="tools" id="lib"><button class="chip on" data-f="all">All</button>%%CHIPS%%<input class="search" id="q" placeholder="Search (e.g. sheet, toggle, ANIM-03)"></div>
+<div class="tools" id="lib"><button class="chip on" data-f="all">All</button>%%CHIPS%%<input class="search" id="q" placeholder="Search (e.g. sheet, toggle, OVL-01)"></div>
 <main class="grid" id="grid">
 %%CARDS%%
 </main>
-<div class="foot">ANIM-01 to ANIM-08 are measured from screen recordings. ANIM-09 to ANIM-20 are researched from public sources and mostly estimated. Motion only: no Apple code, SF Symbols, fonts or logos.</div>
+<div class="foot">%%MEASURED%% are measured from screen recordings. %%RESEARCHED%% are researched from public sources and mostly estimated. Motion only: no Apple code, SF Symbols, fonts or logos.</div>
 <script>
 const cards=[...document.querySelectorAll('.card')];let f='all',q='';
 function apply(){cards.forEach(c=>{c.style.display=((f==='all'||c.dataset.cat===f)&&c.dataset.q.includes(q))?'':'none'})}
@@ -21,7 +21,7 @@ Library: %%SITE%%/  Repo: %%REPO%%
 Index of all components with spec and code URLs: %%SITE%%/llms.txt  (machine list: %%SITE%%/components.json)
 Per component: %%SITE%%/raw/<folder>/SPEC.md, spec.json, android/*.kt (Jetpack Compose), expo/*.tsx (Expo + Reanimated 4).
 Rules: copy MOTION only (use my app's colors, fonts, icons; no Apple code, SF Symbols, SF Pro or logos). One progress value drives all parts; springs; interruptible; back closes overlays. Match the live preview at %%SITE%%/c/<folder>.html.
-When I say "build ANIM-03 on the chat top bar", fetch the SPEC and the code for my platform, ask which screen only if unclear, then implement.`;
+When I say "build OVL-01 on the chat top bar", fetch the SPEC and the code for my platform, ask which screen only if unclear, then implement.`;
  try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
  const o=e.target.textContent;e.target.textContent='Copied ✓';setTimeout(()=>e.target.textContent=o,1500)};
 </script></body></html>

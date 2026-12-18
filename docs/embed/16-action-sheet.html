@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>ANIM-16 · Action · Sheet</title>
+<!doctype html><meta charset=utf-8><title>OVL-03 · Action · Sheet</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}body{margin:0;padding-top:76px!important;font:14px/1.4 system-ui,-apple-system,sans-serif;background:#eceae6;color:#222;display:flex;gap:40px;padding:32px;justify-content:center;align-items:flex-start;min-height:100vh}
 #stage{flex:none}#side{width:340px}.chip{display:inline-block;background:#222;color:#fff;border-radius:7px;padding:2px 9px;font-weight:600;font-size:12px;letter-spacing:.04em}
@@ -17,16 +17,16 @@ body.mini{padding:14px;background:transparent;display:block}body.mini #side{disp
 #nav a:hover{background:#f3f1ed}#nav .off{opacity:.35;pointer-events:none}#nav .mid{flex:1;text-align:center;color:#666;font-size:13px}#nav .all{background:#222;color:#fff;box-shadow:none}
 body.mini #nav{display:none}body.mini{padding-top:14px!important}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All animations</a><a class=prev href="15-alert-dialog.html">‹ ANIM-15</a><span class=mid>ANIM-16 · 16 of 21 · ← → keys</span><a class=next href="17-banner-notification.html">ANIM-17 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All animations</a><a class=prev href="15-alert-dialog.html">‹ OVL-02</a><span class=mid>OVL-03 · 13 of 21 · ← → keys</span><a class=next href="17-banner-notification.html">OVL-04 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<span class=chip>ANIM-16</span><h1>Action · Sheet</h1><p>Two floating rounded groups rise from the bottom over a dimmed page: the action list, then a separate Cancel group below it with a small gap. Tapping outside or Cancel dismisses.</p>
+<span class=chip>OVL-03</span><h1>Action · Sheet</h1><p>Two floating rounded groups rise from the bottom over a dimmed page: the action list, then a separate Cancel group below it with a small gap. Tapping outside or Cancel dismisses.</p>
 <div class=hint><b>Try it</b>Tap a more or share action; the sheet rises from the bottom edge. You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> slow-mo 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build ANIM-16 (Action · Sheet) for the attach button in the chat composer with Photos, Camera, File and a Cancel group.</pre><button class="p g" id=copyprompt>Copy prompt</button><div style="color:#888;font-size:12px">Spec: animations/16-action-sheet/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build OVL-03 (Action · Sheet) for the attach button in the chat composer with Photos, Camera, File and a Cancel group.</pre><button class="p g" id=copyprompt>Copy prompt</button><div style="color:#888;font-size:12px">Spec: animations/16-action-sheet/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "ANIM-16", "id": "16-action-sheet", "name": "Action \u00b7 Sheet", "values": {"sideMarginDp": 8, "bottomMarginDp": 8, "cornerDp": 13, "groupGapDp": 8, "rowHeightDp": 57, "dimAlpha": 0.4, "dividerDp": 0.5, "spring": {"dampingRatio": 1.0, "stiffness": 400}, "dismissFlingDpPerSec": 800}}</script><script src=../preview.js></script>
+<script>window.SPEC={"code": "OVL-03", "id": "16-action-sheet", "name": "Action \u00b7 Sheet", "values": {"sideMarginDp": 8, "bottomMarginDp": 8, "cornerDp": 13, "groupGapDp": 8, "rowHeightDp": 57, "dimAlpha": 0.4, "dividerDp": 0.5, "spring": {"dampingRatio": 1.0, "stiffness": 400}, "dismissFlingDpPerSec": 800}}</script><script src=../preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

@@ -1,13 +1,13 @@
-# ANIM-19 · Sheet · Detents
+# SHT-04 · Sheet · Detents
 
-- **Code:** `ANIM-19`  **Folder:** `animations/19-sheet-detents/`
+- **Code:** `SHT-04`  **Folder:** `animations/19-sheet-detents/`
 - **Source video:** research: Apple HIG sheets; WWDC21 session 10063; third-party sheet library defaults (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/DetentSheet.kt` → `DetentSheet`
 - **Values:** `spec.json` (generated from `catalog.json`)
 - **Live preview (visual target):** `previews/19-sheet-detents.html` — tap the phone, drag, slow-mo, scrub
 
 ## Summary
-A bottom sheet that rests at two heights: medium (half the screen) and large (almost full). Dragging the grabber or content moves it with the finger; on release it snaps to the nearest detent, biased by fling velocity. When it reaches large, the page behind scales back and dims. Builds on ANIM-01/02/04 (open and dismiss); this spec covers only the in-sheet height change.
+A bottom sheet that rests at two heights: medium (half the screen) and large (almost full). Dragging the grabber or content moves it with the finger; on release it snaps to the nearest detent, biased by fling velocity. When it reaches large, the page behind scales back and dims. Builds on SHT-01/02/04 (open and dismiss); this spec covers only the in-sheet height change.
 
 ## Trigger
 Drag the sheet up or down, or tap the grabber. Fling to jump a detent.
@@ -80,7 +80,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Comment thread sheet over a feed.
 
 ## Example prompt
-> Build ANIM-19 (Sheet · Detents) for the order details panel, opening at medium and expandable to large.
+> Build SHT-04 (Sheet · Detents) for the order details panel, opening at medium and expandable to large.
 
 ## Example wiring (Compose)
 ```kotlin
@@ -105,7 +105,7 @@ DetentSheet(
 - [ ] 60 fps (use `graphicsLayer`, no layout per frame).
 
 ## Known gaps
-- Dismiss below medium is ANIM-01/02/04 territory and is not modeled here.
+- Dismiss below medium is SHT-01/02/04 territory and is not modeled here.
 - Large top gap, corner radius, springs and projection time are estimated.
-- Page scale 0.92 should be kept equal to the ANIM-01 backgroundScale if that differs.
+- Page scale 0.92 should be kept equal to the SHT-01 backgroundScale if that differs.
 - Values are estimated from video frames. Tune on a real device, then edit `catalog.json` and rebuild.

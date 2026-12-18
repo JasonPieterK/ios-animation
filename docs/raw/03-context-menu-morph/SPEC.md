@@ -1,6 +1,6 @@
-# ANIM-03 · Context Menu · Morph
+# OVL-01 · Context Menu · Morph
 
-- **Code:** `ANIM-03`  **Folder:** `animations/03-context-menu-morph/`
+- **Code:** `OVL-01`  **Folder:** `animations/03-context-menu-morph/`
 - **Source video:** ScreenRecording 21-08-36 (3.3 s) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/MorphMenu.kt` → `MorphMenu`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -56,7 +56,7 @@ Tap the top-right '...' button.
 - Any toolbar button that opens 4 to 8 quick actions.
 
 ## Example prompt
-> Build ANIM-03 (Context Menu · Morph) on the '...' button in the chat screen top bar with items Pin, Rename, Share, Archive, Send feedback.
+> Build OVL-01 (Context Menu · Morph) on the '...' button in the chat screen top bar with items Pin, Rename, Share, Archive, Send feedback.
 
 ## Example wiring (Compose)
 ```kotlin

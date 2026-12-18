@@ -168,7 +168,7 @@
   };
 
 
-  // ---- ANIM-09 Toggle Switch · Thumb Slide ----
+  // ---- CTL-01 Toggle Switch · Thumb Slide ----
 scenes['09-toggle-switch'] = () => {
   const pg = page(phone); header(pg, 'Settings', { t: '‹', f: () => {} }, null);
   const S = 2.2, TW = V.trackWidthDp * S, TH = V.trackHeightDp * S, TD = V.thumbDp * S, IN = V.thumbInsetDp * S, travel = TW - TD - 2 * IN;
@@ -194,7 +194,7 @@ scenes['09-toggle-switch'] = () => {
   };
 };
 
-  // ---- ANIM-10 Segmented Control · Sliding Pill ----
+  // ---- CTL-02 Segmented Control · Sliding Pill ----
 scenes['10-segmented-control'] = () => {
   const pg = page(phone); header(pg, 'Inbox', null, null);
   const labels = ['All', 'Unread', 'Starred'], n = labels.length, SW = 357, S = SW / n;
@@ -213,7 +213,7 @@ scenes['10-segmented-control'] = () => {
   };
 };
 
-  // ---- ANIM-11 Pull To Refresh · Rubber Band ----
+  // ---- LST-01 Pull To Refresh · Rubber Band ----
 scenes['11-pull-to-refresh'] = () => {
   const pg = page(phone); header(pg, 'Sessions', null, null);
   const sc = 1, thr = V.thresholdDp * sc, hold = V.holdOffsetDp * sc;
@@ -234,7 +234,7 @@ scenes['11-pull-to-refresh'] = () => {
   };
 };
 
-  // ---- ANIM-12 Large Title · Collapse ----
+  // ---- NAV-04 Large Title · Collapse ----
 scenes['12-large-title-collapse'] = () => {
   const pg = page(phone);
   const list = el('', { position: 'absolute', left: 0, right: 0, top: 0, height: '900px' }, pg);
@@ -253,7 +253,7 @@ scenes['12-large-title-collapse'] = () => {
     bar.style.opacity = clamp((c * D - (D - V.blurRampDp)) / V.blurRampDp); };
 };
 
-  // ---- ANIM-13 Row · Swipe Actions ----
+  // ---- LST-02 Row · Swipe Actions ----
 scenes['13-swipe-actions'] = () => {
   const pg = page(phone); header(pg, 'Messages', null, null);
   const A = V.actionWidthDp, N = V.actionCount, OPEN = V.openOffsetDp, RH = V.rowHeightDp;
@@ -276,7 +276,7 @@ scenes['13-swipe-actions'] = () => {
       r.a1.style.width = (A + extra) * (Math.min(off, OPEN) / OPEN) + 'px'; r.a2.style.width = Math.min(off, OPEN) / N + 'px'; r.a1.style.opacity = r.a2.style.opacity = off > 8 ? 1 : 0; }); };
 };
 
-  // ---- ANIM-14 Scroll · Rubber Band ----
+  // ---- LST-03 Scroll · Rubber Band ----
 scenes['14-rubber-band-overscroll'] = () => {
   const pg = page(phone); header(pg, 'Feed', null, null);
   const list = el('', { position: 'absolute', left: 0, right: 0, top: 0, height: '900px' }, pg);
@@ -290,7 +290,7 @@ scenes['14-rubber-band-overscroll'] = () => {
   return (p) => { list.style.transform = `translateY(${p * SCALE}px)`; };
 };
 
-  // ---- ANIM-18 Tab Bar · Selection ----
+  // ---- NAV-05 Tab Bar · Selection ----
 scenes['18-tab-bar-selection'] = () => {
   const N = 4, labels = ['Home', 'Search', 'Library', 'Profile'];
   const pg = page(phone);
@@ -325,7 +325,7 @@ scenes['18-tab-bar-selection'] = () => {
   };
 };
 
-  // ---- ANIM-19 Sheet · Detents ----
+  // ---- SHT-04 Sheet · Detents ----
 scenes['19-sheet-detents'] = () => {
   const root = el('', { position: 'absolute', inset: 0, background: '#000' }, phone);
   const pg = page(root, { transformOrigin: '50% 50%' });
@@ -351,7 +351,7 @@ scenes['19-sheet-detents'] = () => {
   };
 };
 
-  // ---- ANIM-20 Picker · Wheel ----
+  // ---- CTL-03 Picker · Wheel ----
 scenes['20-picker-wheel'] = () => {
   const N = 24, R = V.rowHeightDp, cy = 360;
   const pg = page(phone);
@@ -382,7 +382,7 @@ scenes['20-picker-wheel'] = () => {
   };
 };
 
-  // ---- ANIM-15 Alert · Dialog ----
+  // ---- OVL-02 Alert · Dialog ----
 scenes['15-alert-dialog'] = () => {
   const pg = page(phone); header(pg, 'Chats', null, null); rows(pg, 7, 120);
   btn(pg, { left: '16px', bottom: '40px', width: '140px', height: '40px' }, 'Delete chat', () => open());
@@ -407,7 +407,7 @@ scenes['15-alert-dialog'] = () => {
   };
 };
 
-  // ---- ANIM-16 Action · Sheet ----
+  // ---- OVL-03 Action · Sheet ----
 scenes['16-action-sheet'] = () => {
   const pg = page(phone); header(pg, 'Chat', null, null); rows(pg, 7, 120);
   btn(pg, { left: '16px', bottom: '40px', width: '120px', height: '40px' }, 'Attach +', () => open());
@@ -429,7 +429,7 @@ scenes['16-action-sheet'] = () => {
   };
 };
 
-  // ---- ANIM-17 Banner · Notification ----
+  // ---- OVL-04 Banner · Notification ----
 scenes['17-banner-notification'] = () => {
   const pg = page(phone); header(pg, 'Inbox', null, null); rows(pg, 8, 120);
   btn(pg, { left: '16px', bottom: '40px', width: '150px', height: '40px' }, 'Send banner', () => { clearTimeout(tm); open(); });

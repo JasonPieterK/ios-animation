@@ -1,4 +1,4 @@
-# ANIM-14 notes
+# LST-03 notes
 
 Sources:
 - https://gist.github.com/originell/6961057 : rubber band formula, constant 0.55

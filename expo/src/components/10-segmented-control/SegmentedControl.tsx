@@ -1,4 +1,4 @@
-// ESTIMATED values (ANIM-10): researched, not measured. Tune on device.
+// ESTIMATED values (CTL-02): researched, not measured. Tune on device.
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";

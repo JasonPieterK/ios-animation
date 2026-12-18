@@ -1,4 +1,4 @@
-// ESTIMATED values (ANIM-15): researched, not measured. Tune on device.
+// ESTIMATED values (OVL-02): researched, not measured. Tune on device.
 import React from "react";
 import { BackHandler, StyleSheet, View } from "react-native";
 import Animated, {

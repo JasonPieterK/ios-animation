@@ -1,6 +1,6 @@
-# ANIM-05 · Push Navigation · Slide
+# NAV-01 · Push Navigation · Slide
 
-- **Code:** `ANIM-05`  **Folder:** `animations/05-push-navigation-slide/`
+- **Code:** `NAV-01`  **Folder:** `animations/05-push-navigation-slide/`
 - **Source video:** ScreenRecording 21-09-06 (2.35 s) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/PushNavigation.kt` → `PushNavigation`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -49,7 +49,7 @@ Tap a navigation button or a row.
 - Any drill-down inside the main navigation.
 
 ## Example prompt
-> Build ANIM-05 (Push Navigation · Slide) for going from the Sessions list to the Session detail screen, with edge-swipe back.
+> Build NAV-01 (Push Navigation · Slide) for going from the Sessions list to the Session detail screen, with edge-swipe back.
 
 ## Example wiring (Compose)
 ```kotlin

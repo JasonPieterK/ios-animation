@@ -1,4 +1,4 @@
-// ESTIMATED values (ANIM-12): researched, not measured. Tune on device.
+// ESTIMATED values (NAV-04): researched, not measured. Tune on device.
 import React from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { BlurView } from "expo-blur";

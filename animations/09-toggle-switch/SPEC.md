@@ -1,6 +1,6 @@
-# ANIM-09 · Toggle Switch · Thumb Slide
+# CTL-01 · Toggle Switch · Thumb Slide
 
-- **Code:** `ANIM-09`  **Folder:** `animations/09-toggle-switch/`
+- **Code:** `CTL-01`  **Folder:** `animations/09-toggle-switch/`
 - **Source video:** research: Apple UISwitch docs (fixed-size control), public measurements 51x31 pt, community write-ups; no video (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/ToggleSwitch.kt` → `ToggleSwitch`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -81,7 +81,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Per-item enable switch in a list.
 
 ## Example prompt
-> Build ANIM-09 (Toggle Switch · Thumb Slide) as the notifications toggle in the settings list, with thumb stretch on press.
+> Build CTL-01 (Toggle Switch · Thumb Slide) as the notifications toggle in the settings list, with thumb stretch on press.
 
 ## Example wiring (Compose)
 ```kotlin

@@ -1,6 +1,6 @@
-# ANIM-10 · Segmented Control · Sliding Pill
+# CTL-02 · Segmented Control · Sliding Pill
 
-- **Code:** `ANIM-10`  **Folder:** `animations/10-segmented-control/`
+- **Code:** `CTL-02`  **Folder:** `animations/10-segmented-control/`
 - **Source video:** research: Apple HIG segmented controls, UISegmentedControl docs, community measurements; no video (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/SegmentedControl.kt` → `SegmentedControl`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -80,7 +80,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Map/list view mode switch.
 
 ## Example prompt
-> Build ANIM-10 (Segmented Control · Sliding Pill) as the All/Unread/Starred filter above the inbox list.
+> Build CTL-02 (Segmented Control · Sliding Pill) as the All/Unread/Starred filter above the inbox list.
 
 ## Example wiring (Compose)
 ```kotlin

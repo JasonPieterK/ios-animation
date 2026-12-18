@@ -1,5 +1,5 @@
 {
-  "code": "ANIM-14",
+  "code": "LST-03",
   "id": "14-rubber-band-overscroll",
   "name": "Scroll \u00b7 Rubber Band",
   "source_video": "research: community reverse engineering of UIScrollView (gist 6961057, medium articles); Apple DecelerationRate constants (no video)",

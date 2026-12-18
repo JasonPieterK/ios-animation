@@ -1,4 +1,4 @@
-// ESTIMATED values (ANIM-19): researched, not measured. Tune on device.
+// ESTIMATED values (SHT-04): researched, not measured. Tune on device.
 import React, { useEffect, useState } from "react";
 import { BackHandler, StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
@@ -22,7 +22,7 @@ export type SheetDetentsProps = {
   /** Node, or render prop receiving the bottom inset (px clipped below the screen edge: travel at medium, 0 at large) so scrollables can pad themselves. */
   children?: React.ReactNode | ((contentBottomInset: SharedValue<number>) => React.ReactNode);
   initialDetent?: Detent;
-  /** Called on back button while at medium (dismiss itself is ANIM-01/02/04). */
+  /** Called on back button while at medium (dismiss itself is SHT-01/02/04). */
   onRequestClose?: () => void;
   sheetColor?: string;
   /** Colour behind the scaled page. */

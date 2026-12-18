@@ -4,17 +4,10 @@ Run: python3 tools/build_site.py      Output: docs/ (committed; Pages source = m
 import json, html, pathlib, re, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs"
+OUT = pathlib.Path(__import__("os").environ.get("OUT_DIR") or ROOT / "docs")
 REPO = "https://github.com/JasonPieterK/ios-animation"
 SITE = "https://jasonpieterk.github.io/ios-animation"
-CAT = {  # category per code
-    "ANIM-01": "Sheets", "ANIM-02": "Sheets", "ANIM-04": "Sheets", "ANIM-19": "Sheets", "ANIM-21": "Sheets",
-    "ANIM-03": "Overlays", "ANIM-15": "Overlays", "ANIM-16": "Overlays", "ANIM-17": "Overlays",
-    "ANIM-05": "Navigation", "ANIM-06": "Navigation", "ANIM-08": "Navigation", "ANIM-18": "Navigation",
-    "ANIM-07": "Controls", "ANIM-09": "Controls", "ANIM-10": "Controls", "ANIM-20": "Controls",
-    "ANIM-11": "Lists", "ANIM-12": "Lists", "ANIM-13": "Lists", "ANIM-14": "Lists",
-}
-ORDER = ["Sheets", "Overlays", "Navigation", "Controls", "Lists"]
+ORDER = ["Sheets", "Navigation", "Overlays", "Search", "Controls", "Lists"]
 rd = lambda p: (ROOT / p).read_text()
 esc = html.escape
 
@@ -52,6 +45,7 @@ def md(src):
 
 def main():
     cat = json.loads(rd("catalog.json"))
+    CAT = {a["code"]: a["group"] for a in cat}
     if OUT.exists(): shutil.rmtree(OUT)
     for d in ("c", "embed", "raw"): (OUT / d).mkdir(parents=True)
     shutil.copy(ROOT / "tools/site/style.css", OUT / "style.css")
@@ -60,7 +54,7 @@ def main():
     shared = {n: rd(f"expo/src/{n}") for n in ("springFromRatio.ts", "reducedMotion.ts", "tokens.ts")}
     comps, cards = [], []
     for i, a in enumerate(cat):
-        f = a["folder"]; code = a["code"]; est = 9 <= int(code[5:]) <= 20
+        f = a["folder"]; code = a["code"]; est = not a["measured"]
         # embed (mini preview) page: reuse generated previews/<folder>.html
         emb = rd(f"previews/{f}.html").replace("src=preview.js", "src=../preview.js")
         (OUT / "embed" / f"{f}.html").write_text(emb)
@@ -81,7 +75,7 @@ def main():
         (OUT / "raw" / f / "SPEC.md").write_text(spec_md)
         shutil.copy(ROOT / f"animations/{f}/spec.json", OUT / "raw" / f / "spec.json")
         prev, nxt = (cat[i - 1] if i else None), (cat[i + 1] if i < len(cat) - 1 else None)
-        data = dict(code=code, folder=f, name=a["name"], category=CAT[code], summary=a["summary"], trigger=a["trigger"],
+        data = dict(code=code, alias=a["alias"], stage=a["stage"], folder=f, name=a["name"], category=CAT[code], summary=a["summary"], trigger=a["trigger"],
                     placements=a["placements"], prompt=a["prompt"], estimated=est, specMd=spec_md, values=a["values"],
                     android=android, expo=expo, repo=REPO, site=SITE, video=a["video"], checklist=[
                         "Matches the live preview (slow-mo + scrub) at 0, 25, 50, 75, 100% progress.",
@@ -97,12 +91,12 @@ def main():
               .replace("%%PROMPTLINE%%", esc(a["prompt"])).replace("%%SPEC%%", jdump(dict(code=code, id=f, name=a["name"], values=a["values"])))
               .replace("%%DATA%%", jdump(data)).replace("%%REPO%%", REPO))
         (OUT / "c" / f"{f}.html").write_text(pg)
-        comps.append(dict(code=code, folder=f, name=a["name"], category=CAT[code], summary=a["summary"], estimated=est))
-        cards.append(f'<a class="card" data-cat="{CAT[code]}" data-q="{esc((code + " " + a["name"] + " " + a["summary"] + " " + CAT[code]).lower())}" href="c/{f}.html">'
+        comps.append(dict(code=code, alias=a["alias"], folder=f, name=a["name"], category=CAT[code], stage=a["stage"], summary=a["summary"], estimated=est))
+        cards.append(f'<a class="card" data-cat="{CAT[code]}" data-q="{esc((code + " " + a["alias"] + " " + a["name"] + " " + a["summary"] + " " + CAT[code]).lower())}" href="c/{f}.html">'
                      f'<div class="v"><iframe loading="lazy" src="embed/{f}.html?mini" title="{esc(a["name"])}"></iframe></div>'
                      f'<div class="m"><span class="tag{" est" if est else " mea"}">{code}</span><b>{esc(a["name"])}</b><small>{CAT[code]}{" · estimated" if est else " · measured"}</small></div></a>')
     chips = "".join(f'<button class="chip" data-f="{c}">{c}</button>' for c in ORDER)
-    home = home_tpl.replace("%%CARDS%%", "\n".join(cards)).replace("%%CHIPS%%", chips).replace("%%COUNT%%", str(len(cat))).replace("%%REPO%%", REPO).replace("%%SITE%%", SITE)
+    home = home_tpl.replace("%%CARDS%%", "\n".join(cards)).replace("%%CHIPS%%", chips).replace("%%COUNT%%", str(len(cat))).replace("%%MEASURED%%", ", ".join(a["code"] for a in cat if a["measured"])).replace("%%RESEARCHED%%", ", ".join(a["code"] for a in cat if not a["measured"])).replace("%%REPO%%", REPO).replace("%%SITE%%", SITE)
     (OUT / "index.html").write_text(home)
     (OUT / "components.json").write_text(json.dumps(comps, indent=1))
     ll = [f"# iOS Motion Library", "", "> Native iOS component motion rebuilt for Android (Jetpack Compose) and Expo (React Native + Reanimated 4). Motion only: no Apple code, SF Symbols, fonts or logos.", "",

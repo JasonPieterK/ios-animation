@@ -1,6 +1,6 @@
-# ANIM-13 · Row · Swipe Actions
+# LST-02 · Row · Swipe Actions
 
-- **Code:** `ANIM-13`  **Folder:** `animations/13-swipe-actions/`
+- **Code:** `LST-02`  **Folder:** `animations/13-swipe-actions/`
 - **Source video:** research: Apple UIKit docs UISwipeActionsConfiguration (performsFirstActionWithFullSwipe); community measurements (no video) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/SwipeActions.kt` → `SwipeActionRow`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -76,7 +76,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Notes list: pin and delete.
 
 ## Example prompt
-> Build ANIM-13 (Row · Swipe Actions) on the chat list with Mute and Delete, full swipe deletes.
+> Build LST-02 (Row · Swipe Actions) on the chat list with Mute and Delete, full swipe deletes.
 
 ## Example wiring (Compose)
 ```kotlin

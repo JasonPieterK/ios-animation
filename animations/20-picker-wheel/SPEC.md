@@ -1,6 +1,6 @@
-# ANIM-20 · Picker · Wheel
+# CTL-03 · Picker · Wheel
 
-- **Code:** `ANIM-20`  **Folder:** `animations/20-picker-wheel/`
+- **Code:** `CTL-03`  **Folder:** `animations/20-picker-wheel/`
 - **Source video:** research: Apple HIG pickers; no published row metrics, values measured by convention/estimated (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/WheelPicker.kt` → `WheelPicker`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -68,10 +68,10 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Time or duration picker in a reminder sheet.
 - Date picker in a scheduling form.
 - Single-choice list such as unit or country code.
-- Sort or filter option inside a ANIM-19 detent sheet.
+- Sort or filter option inside a SHT-04 detent sheet.
 
 ## Example prompt
-> Build ANIM-20 (Picker · Wheel) for choosing the reminder hour in the schedule form.
+> Build CTL-03 (Picker · Wheel) for choosing the reminder hour in the schedule form.
 
 ## Example wiring (Compose)
 ```kotlin

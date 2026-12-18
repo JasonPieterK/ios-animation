@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>ANIM-08 · Sidebar · Scaled Card</title>
+<!doctype html><meta charset=utf-8><title>NAV-03 · Sidebar · Scaled Card</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}body{margin:0;padding-top:76px!important;font:14px/1.4 system-ui,-apple-system,sans-serif;background:#eceae6;color:#222;display:flex;gap:40px;padding:32px;justify-content:center;align-items:flex-start;min-height:100vh}
 #stage{flex:none}#side{width:340px}.chip{display:inline-block;background:#222;color:#fff;border-radius:7px;padding:2px 9px;font-weight:600;font-size:12px;letter-spacing:.04em}
@@ -17,16 +17,16 @@ body.mini{padding:14px;background:transparent;display:block}body.mini #side{disp
 #nav a:hover{background:#f3f1ed}#nav .off{opacity:.35;pointer-events:none}#nav .mid{flex:1;text-align:center;color:#666;font-size:13px}#nav .all{background:#222;color:#fff;box-shadow:none}
 body.mini #nav{display:none}body.mini{padding-top:14px!important}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All animations</a><a class=prev href="07-search-bar-expand.html">‹ ANIM-07</a><span class=mid>ANIM-08 · 8 of 21 · ← → keys</span><a class=next href="09-toggle-switch.html">ANIM-09 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All animations</a><a class=prev href="06-sidebar-reveal.html">‹ NAV-02</a><span class=mid>NAV-03 · 8 of 21 · ← → keys</span><a class=next href="12-large-title-collapse.html">NAV-04 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<span class=chip>ANIM-08</span><h1>Sidebar · Scaled Card</h1><p>The page turns into a rounded, slightly smaller card and slides right, revealing a sidebar behind it. The sidebar title stays; its list fades and drifts in from the left once the card is part-way across.</p>
+<span class=chip>NAV-03</span><h1>Sidebar · Scaled Card</h1><p>The page turns into a rounded, slightly smaller card and slides right, revealing a sidebar behind it. The sidebar title stays; its list fades and drifts in from the left once the card is part-way across.</p>
 <div class=hint><b>Try it</b>Tap the menu icon top-left, or swipe right. Tap the visible card, swipe left, or press back to close. You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> slow-mo 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build ANIM-08 (Sidebar · Scaled Card) as the channel sidebar. Open it from the menu icon in the chat top bar; keep the &#x27;Claude Duet&#x27; title fixed and fade in the channel list.</pre><button class="p g" id=copyprompt>Copy prompt</button><div style="color:#888;font-size:12px">Spec: animations/08-sidebar-scaled-card/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build NAV-03 (Sidebar · Scaled Card) as the channel sidebar. Open it from the menu icon in the chat top bar; keep the &#x27;Claude Duet&#x27; title fixed and fade in the channel list.</pre><button class="p g" id=copyprompt>Copy prompt</button><div style="color:#888;font-size:12px">Spec: animations/08-sidebar-scaled-card/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "ANIM-08", "id": "08-sidebar-scaled-card", "name": "Sidebar \u00b7 Scaled Card", "values": {"pageOffsetFraction": 0.83, "pageScale": 0.91, "pageCornerDp": 32, "borderDp": 1, "borderColor": "#1FFFFFFF", "spring": {"dampingRatio": 1.0, "stiffness": 420}, "contentFadeStart": 0.35, "contentSlideDp": 40, "flingVelocityDpPerSec": 1200, "sidebarColor": "#000000"}}</script><script src=../preview.js></script>
+<script>window.SPEC={"code": "NAV-03", "id": "08-sidebar-scaled-card", "name": "Sidebar \u00b7 Scaled Card", "values": {"pageOffsetFraction": 0.83, "pageScale": 0.91, "pageCornerDp": 32, "borderDp": 1, "borderColor": "#1FFFFFFF", "spring": {"dampingRatio": 1.0, "stiffness": 420}, "contentFadeStart": 0.35, "contentSlideDp": 40, "flingVelocityDpPerSec": 1200, "sidebarColor": "#000000"}}</script><script src=../preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

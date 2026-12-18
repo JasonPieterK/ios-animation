@@ -1,4 +1,4 @@
-# ANIM-12 notes
+# NAV-04 notes
 
 Sources:
 - https://developer.apple.com/design/human-interface-guidelines/navigation-bars : Large title shows when scrolled to top, standard title when scrolled (behavior only)

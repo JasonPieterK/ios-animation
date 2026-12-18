@@ -1,170 +1,212 @@
 [
  {
-  "code": "ANIM-01",
+  "code": "SHT-01",
+  "alias": "ANIM-01",
   "folder": "01-floating-sheet-scaled",
   "name": "Floating Sheet \u00b7 Scaled Page",
   "category": "Sheets",
+  "stage": "phone",
   "summary": "A card with margin on all sides rises from the bottom. The page behind shrinks, rounds its corners and dims.",
   "estimated": false
  },
  {
-  "code": "ANIM-02",
+  "code": "SHT-02",
+  "alias": "ANIM-02",
   "folder": "02-floating-sheet-inset",
   "name": "Floating Sheet \u00b7 Inset",
   "category": "Sheets",
+  "stage": "phone",
   "summary": "A shorter floating card rises from the bottom over a page that only dims. The page does not move or scale. No keyboard is involved.",
   "estimated": false
  },
  {
-  "code": "ANIM-03",
-  "folder": "03-context-menu-morph",
-  "name": "Context Menu \u00b7 Morph",
-  "category": "Overlays",
-  "summary": "Tapping a round '...' button grows a menu out of that button's corner. Content starts big and blurry, then settles sharp. Dismiss shrinks it back into the button.",
-  "estimated": false
- },
- {
-  "code": "ANIM-04",
+  "code": "SHT-03",
+  "alias": "ANIM-04",
   "folder": "04-docked-sheet-full-height",
   "name": "Docked Sheet \u00b7 Full Height",
   "category": "Sheets",
+  "stage": "phone",
   "summary": "A tall sheet that touches the left, right and bottom edges rises almost to the top. The page only dims.",
   "estimated": false
  },
  {
-  "code": "ANIM-05",
+  "code": "SHT-04",
+  "alias": "ANIM-19",
+  "folder": "19-sheet-detents",
+  "name": "Sheet \u00b7 Detents",
+  "category": "Sheets",
+  "stage": "phone",
+  "summary": "A bottom sheet that rests at two heights: medium (half the screen) and large (almost full). Dragging the grabber or content moves it with the finger; on release it snaps to the nearest detent, biased by fling velocity. When it reaches large, the page behind scales back and dims. Builds on SHT-01/02/04 (open and dismiss); this spec covers only the in-sheet height change.",
+  "estimated": true
+ },
+ {
+  "code": "SHT-05",
+  "alias": "ANIM-21",
+  "folder": "21-page-sheet-scaled-back",
+  "name": "Page Sheet \u00b7 Scaled Back",
+  "category": "Sheets",
+  "stage": "phone",
+  "summary": "A full-width sheet that touches left, right and bottom rises fast to about 6% below the top. The page behind scales back a little, rounds its top corners and dims. Critically damped: no bounce.",
+  "estimated": false
+ },
+ {
+  "code": "NAV-01",
+  "alias": "ANIM-05",
   "folder": "05-push-navigation-slide",
   "name": "Push Navigation \u00b7 Slide",
   "category": "Navigation",
+  "stage": "phone",
   "summary": "A new screen slides in from the right edge. The old screen moves left about 30% and dims. The incoming screen has rounded left corners while moving.",
   "estimated": false
  },
  {
-  "code": "ANIM-06",
+  "code": "NAV-02",
+  "alias": "ANIM-06",
   "folder": "06-sidebar-reveal",
   "name": "Sidebar \u00b7 Reveal",
   "category": "Navigation",
+  "stage": "phone",
   "summary": "The whole page slides right and reveals a sidebar behind it. A strip of the page stays visible on the right. The sidebar content drifts in from the left and un-dims.",
   "estimated": false
  },
  {
-  "code": "ANIM-07",
-  "folder": "07-search-bar-expand",
-  "name": "Search Bar \u00b7 Expand",
-  "category": "Controls",
-  "summary": "The bottom bar has a round search button and a pill action. Tapping search grows the button into a full-width field, adds an X button, pushes the pill out, and rides up on the keyboard. Close reverses.",
-  "estimated": false
- },
- {
-  "code": "ANIM-08",
+  "code": "NAV-03",
+  "alias": "ANIM-08",
   "folder": "08-sidebar-scaled-card",
   "name": "Sidebar \u00b7 Scaled Card",
   "category": "Navigation",
+  "stage": "phone",
   "summary": "The page turns into a rounded, slightly smaller card and slides right, revealing a sidebar behind it. The sidebar title stays; its list fades and drifts in from the left once the card is part-way across.",
   "estimated": false
  },
  {
-  "code": "ANIM-09",
-  "folder": "09-toggle-switch",
-  "name": "Toggle Switch \u00b7 Thumb Slide",
-  "category": "Controls",
-  "summary": "A pill track with a round thumb. Tapping or dragging the thumb slides it to the other end while the track fades from grey to the accent color. While the finger is down the thumb stretches wider toward the travel direction, then springs back on release.",
-  "estimated": true
- },
- {
-  "code": "ANIM-10",
-  "folder": "10-segmented-control",
-  "name": "Segmented Control \u00b7 Sliding Pill",
-  "category": "Controls",
-  "summary": "A grey rounded bar holds 2-5 equal text segments. A white pill marks the selected one. Tapping another segment slides the pill there with a springy glide; the pressed segment's pill shrinks slightly while the finger is down.",
-  "estimated": true
- },
- {
-  "code": "ANIM-11",
-  "folder": "11-pull-to-refresh",
-  "name": "Pull To Refresh \u00b7 Rubber Band",
-  "category": "Lists",
-  "summary": "Dragging a scrolled-to-top list downward moves the content with resistance (rubber band). A spinner above the list draws itself in as you pull. Past the threshold, releasing makes the content settle at a hold offset while the spinner spins. When loading ends, the content springs back to the top.",
-  "estimated": true
- },
- {
-  "code": "ANIM-12",
+  "code": "NAV-04",
+  "alias": "ANIM-12",
   "folder": "12-large-title-collapse",
   "name": "Large Title \u00b7 Collapse",
-  "category": "Lists",
+  "category": "Navigation",
+  "stage": "phone",
   "summary": "A big bold title sits above the list. Scrolling up shrinks it away while a small centered title fades in inside the top bar. A blur and a thin line appear under the bar once content slides beneath it. Pulling down past the top stretches the big title.",
   "estimated": true
  },
  {
-  "code": "ANIM-13",
-  "folder": "13-swipe-actions",
-  "name": "Row \u00b7 Swipe Actions",
-  "category": "Lists",
-  "summary": "Dragging a list row left slides it aside and reveals colored action buttons that follow the finger. Release past halfway and they stay open. Drag far across and the first button stretches over the row and fires. Release early and it springs closed.",
-  "estimated": true
- },
- {
-  "code": "ANIM-14",
-  "folder": "14-rubber-band-overscroll",
-  "name": "Scroll \u00b7 Rubber Band",
-  "category": "Lists",
-  "summary": "Dragging a scroll view past its top or bottom edge moves the content with growing resistance, never beyond the view size. On release it springs back to the edge. A fling that hits the edge overshoots a little, then returns.",
-  "estimated": true
- },
- {
-  "code": "ANIM-15",
-  "folder": "15-alert-dialog",
-  "name": "Alert \u00b7 Dialog",
-  "category": "Overlays",
-  "summary": "A small centered card pops in over a dimmed page: it scales down from slightly larger than its final size while fading in. Buttons highlight on press. Tapping a button closes it; tapping the dim does nothing.",
-  "estimated": true
- },
- {
-  "code": "ANIM-16",
-  "folder": "16-action-sheet",
-  "name": "Action \u00b7 Sheet",
-  "category": "Overlays",
-  "summary": "Two floating rounded groups rise from the bottom over a dimmed page: the action list, then a separate Cancel group below it with a small gap. Tapping outside or Cancel dismisses.",
-  "estimated": true
- },
- {
-  "code": "ANIM-17",
-  "folder": "17-banner-notification",
-  "name": "Banner \u00b7 Notification",
-  "category": "Overlays",
-  "summary": "A rounded card drops in from above the screen top with a slight overshoot, rests near the top, auto-dismisses after about 4 s, and can be swiped up (or flicked) to dismiss early.",
-  "estimated": true
- },
- {
-  "code": "ANIM-18",
+  "code": "NAV-05",
+  "alias": "ANIM-18",
   "folder": "18-tab-bar-selection",
   "name": "Tab Bar \u00b7 Selection",
   "category": "Navigation",
+  "stage": "phone",
   "summary": "A bottom bar with 3-5 tabs. Tapping a tab moves a soft pill indicator to it with a spring, brightens the new icon with a small bounce, and fades the old one. Pressing a tab shrinks its icon slightly before release.",
   "estimated": true
  },
  {
-  "code": "ANIM-19",
-  "folder": "19-sheet-detents",
-  "name": "Sheet \u00b7 Detents",
-  "category": "Sheets",
-  "summary": "A bottom sheet that rests at two heights: medium (half the screen) and large (almost full). Dragging the grabber or content moves it with the finger; on release it snaps to the nearest detent, biased by fling velocity. When it reaches large, the page behind scales back and dims. Builds on ANIM-01/02/04 (open and dismiss); this spec covers only the in-sheet height change.",
+  "code": "OVL-01",
+  "alias": "ANIM-03",
+  "folder": "03-context-menu-morph",
+  "name": "Context Menu \u00b7 Morph",
+  "category": "Overlays",
+  "stage": "phone",
+  "summary": "Tapping a round '...' button grows a menu out of that button's corner. Content starts big and blurry, then settles sharp. Dismiss shrinks it back into the button.",
+  "estimated": false
+ },
+ {
+  "code": "OVL-02",
+  "alias": "ANIM-15",
+  "folder": "15-alert-dialog",
+  "name": "Alert \u00b7 Dialog",
+  "category": "Overlays",
+  "stage": "phone",
+  "summary": "A small centered card pops in over a dimmed page: it scales down from slightly larger than its final size while fading in. Buttons highlight on press. Tapping a button closes it; tapping the dim does nothing.",
   "estimated": true
  },
  {
-  "code": "ANIM-20",
+  "code": "OVL-03",
+  "alias": "ANIM-16",
+  "folder": "16-action-sheet",
+  "name": "Action \u00b7 Sheet",
+  "category": "Overlays",
+  "stage": "phone",
+  "summary": "Two floating rounded groups rise from the bottom over a dimmed page: the action list, then a separate Cancel group below it with a small gap. Tapping outside or Cancel dismisses.",
+  "estimated": true
+ },
+ {
+  "code": "OVL-04",
+  "alias": "ANIM-17",
+  "folder": "17-banner-notification",
+  "name": "Banner \u00b7 Notification",
+  "category": "Overlays",
+  "stage": "phone",
+  "summary": "A rounded card drops in from above the screen top with a slight overshoot, rests near the top, auto-dismisses after about 4 s, and can be swiped up (or flicked) to dismiss early.",
+  "estimated": true
+ },
+ {
+  "code": "CTL-01",
+  "alias": "ANIM-09",
+  "folder": "09-toggle-switch",
+  "name": "Toggle Switch \u00b7 Thumb Slide",
+  "category": "Controls",
+  "stage": "bare",
+  "summary": "A pill track with a round thumb. Tapping or dragging the thumb slides it to the other end while the track fades from grey to the accent color. While the finger is down the thumb stretches wider toward the travel direction, then springs back on release.",
+  "estimated": true
+ },
+ {
+  "code": "CTL-02",
+  "alias": "ANIM-10",
+  "folder": "10-segmented-control",
+  "name": "Segmented Control \u00b7 Sliding Pill",
+  "category": "Controls",
+  "stage": "bare",
+  "summary": "A grey rounded bar holds 2-5 equal text segments. A white pill marks the selected one. Tapping another segment slides the pill there with a springy glide; the pressed segment's pill shrinks slightly while the finger is down.",
+  "estimated": true
+ },
+ {
+  "code": "CTL-03",
+  "alias": "ANIM-20",
   "folder": "20-picker-wheel",
   "name": "Picker \u00b7 Wheel",
   "category": "Controls",
+  "stage": "bare",
   "summary": "A vertical wheel of text rows. Rows near the center are sharp and full size; rows farther away rotate away on a cylinder, shrink, and fade. A flat highlight band marks the selected row. Release snaps to the nearest row with a spring, carrying fling velocity.",
   "estimated": true
  },
  {
-  "code": "ANIM-21",
-  "folder": "21-page-sheet-scaled-back",
-  "name": "Page Sheet \u00b7 Scaled Back",
-  "category": "Sheets",
-  "summary": "A full-width sheet that touches left, right and bottom rises fast to about 6% below the top. The page behind scales back a little, rounds its top corners and dims. Critically damped: no bounce.",
+  "code": "LST-01",
+  "alias": "ANIM-11",
+  "folder": "11-pull-to-refresh",
+  "name": "Pull To Refresh \u00b7 Rubber Band",
+  "category": "Lists",
+  "stage": "phone",
+  "summary": "Dragging a scrolled-to-top list downward moves the content with resistance (rubber band). A spinner above the list draws itself in as you pull. Past the threshold, releasing makes the content settle at a hold offset while the spinner spins. When loading ends, the content springs back to the top.",
+  "estimated": true
+ },
+ {
+  "code": "LST-02",
+  "alias": "ANIM-13",
+  "folder": "13-swipe-actions",
+  "name": "Row \u00b7 Swipe Actions",
+  "category": "Lists",
+  "stage": "phone",
+  "summary": "Dragging a list row left slides it aside and reveals colored action buttons that follow the finger. Release past halfway and they stay open. Drag far across and the first button stretches over the row and fires. Release early and it springs closed.",
+  "estimated": true
+ },
+ {
+  "code": "LST-03",
+  "alias": "ANIM-14",
+  "folder": "14-rubber-band-overscroll",
+  "name": "Scroll \u00b7 Rubber Band",
+  "category": "Lists",
+  "stage": "phone",
+  "summary": "Dragging a scroll view past its top or bottom edge moves the content with growing resistance, never beyond the view size. On release it springs back to the edge. A fling that hits the edge overshoots a little, then returns.",
+  "estimated": true
+ },
+ {
+  "code": "SRC-01",
+  "alias": "ANIM-07",
+  "folder": "07-search-bar-expand",
+  "name": "Search Bar \u00b7 Expand",
+  "category": "Search",
+  "stage": "phone",
+  "summary": "The bottom bar has a round search button and a pill action. Tapping search grows the button into a full-width field, adds an X button, pushes the pill out, and rides up on the keyboard. Close reverses.",
   "estimated": false
  }
 ]

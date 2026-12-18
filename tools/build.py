@@ -44,13 +44,13 @@ for a in C:
 
 # USAGE.md: where + what, copy-paste prompts
 U = ["# Where to use each animation", "",
-     "Tell your agent the **code**. Example: *\"Build ANIM-03 on the chat top bar.\"* Agents read `animations/<folder>/SPEC.md`.", "",
+     "Tell your agent the **code**. Example: *\"Build OVL-01 on the chat top bar.\"* Agents read `animations/<folder>/SPEC.md`.", "",
      "| Code | Name | Folder | Good for |", "|---|---|---|---|"]
 U += [f"| `{a['code']}` | {a['name']} | `{a['folder']}` | {a['placements'][0]} |" for a in C]
 for a in C:
     U += ["", f"## {a['code']} · {a['name']}", "", "**Where to put it**"] + [f"- {x}" for x in a['placements']] + [
           "", "**Prompt to copy**", f"> {a['prompt']}", "", "**Wiring**", "```kotlin", a['snippet'], "```"]
-U += ["", "## Combining", "- Main screen = ANIM-06 sidebar around a list; row tap = ANIM-05 push; header `...` = ANIM-03 menu; header buttons = ANIM-01/02/04 sheets; bottom bar = ANIM-07.", "- Do not stack two sheets. Close one before opening another.", ""]
+U += ["", "## Combining", "- Main screen = NAV-02 sidebar around a list; row tap = NAV-01 push; header `...` = OVL-01 menu; header buttons = SHT-01/02/03 sheets; bottom bar = SRC-01.", "- Do not stack two sheets. Close one before opening another.", ""]
 w("USAGE.md", "\n".join(U))
 
 rows = "\n".join(f"| `{a['code']}` | [{a['name']}](animations/{a['folder']}/SPEC.md) | `animations/{a['folder']}/` | [preview](previews/{a['folder']}.html) |" for a in C)
@@ -62,7 +62,7 @@ Specs and Android (Jetpack Compose) reference code that copy the **motion** of n
 |---|---|---|---|
 {rows}
 
-Tell an agent: **"Build ANIM-03 on the chat top bar."** See `USAGE.md` for where each one goes and prompts to copy.
+Tell an agent: **"Build OVL-01 on the chat top bar."** See `USAGE.md` for where each one goes and prompts to copy.
 
 ## Live previews
 Open `previews/index.html` in a browser. Each preview is a phone you can tap and drag, with slow-mo, a scrub slider and editable values. It is the visual target for the Android build.
@@ -81,7 +81,7 @@ AGENTS.md               rules for coding agents
 
 ## Status
 - Android reference code written, **not compiled** (no Android SDK where it was authored).
-- ANIM-01 to ANIM-08 and ANIM-21: measured from screen recordings. ANIM-09 to ANIM-20: researched from public sources, many values only estimated (see each SPEC.md 'Sources and confidence'). Tune on device or replace with measurements from recordings.
+- Measured from screen recordings: {', '.join(a['code'] for a in C if a['measured'])}. Researched from public sources (values mostly estimated, see each SPEC.md 'Sources and confidence'): {', '.join(a['code'] for a in C if not a['measured'])}. Tune on device or replace with measurements.
 """)
 
 # previews
@@ -108,5 +108,5 @@ w("previews/index.html", f"""<!doctype html><meta charset=utf-8><title>iOS anima
 .g{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}}a{{text-decoration:none;color:inherit}}
 .c{{height:470px;overflow:hidden;border-radius:20px;background:#e3e1dc;position:relative}}iframe{{width:430px;height:940px;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none;position:absolute;left:50%;margin-left:-215px;}}
 b{{display:block;margin-top:8px}}i{{font-style:normal;background:#222;color:#fff;border-radius:6px;padding:2px 7px;margin-right:6px;font-size:12px}}</style>
-<h1>iOS animation previews</h1><p>Click a card to open an interactive phone. Tell your agent the code (for example ANIM-08).</p><div class=g>{cards}</div>""")
+<h1>iOS animation previews</h1><p>Click a card to open an interactive phone. Tell your agent the code (for example NAV-03).</p><div class=g>{cards}</div>""")
 print("built", len(C))

@@ -2,7 +2,7 @@
 
 Goal: rebuild iOS-native animations in an Android app (Jetpack Compose) so they feel the same.
 
-The user names an animation by **code**: `ANIM-01`, `ANIM-02`, … (full list in `README.md`). Example: "Build ANIM-03 on the chat top bar."
+The user names an animation by **code**: `SHT-01`, `SHT-02`, … (full list in `README.md`). Example: "Build OVL-01 on the chat top bar."
 
 1. Find the folder for the code in `README.md` → `animations/<folder>/SPEC.md`. It is the source of truth.
 2. Read `USAGE.md` for where that animation goes and an example wiring. If the user did not say where, ask once, or pick the first example placement.

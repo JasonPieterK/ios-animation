@@ -1,4 +1,4 @@
-# ANIM-17 notes
+# OVL-04 notes
 
 Sources:
 - https://developer.apple.com/design/human-interface-guidelines/notifications : Notification behavior guidance; no pixel numbers
