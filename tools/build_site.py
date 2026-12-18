@@ -61,13 +61,14 @@ def main():
     for d in ("c", "embed", "raw"): (OUT / d).mkdir(parents=True)
     shutil.copy(ROOT / "tools/site/style.css", OUT / "style.css")
     shutil.copy(ROOT / "previews/preview.js", OUT / "preview.js")
+    JSV = __import__("hashlib").md5((ROOT / "previews/preview.js").read_bytes()).hexdigest()[:8]
     page_tpl = rd("tools/site/page.html"); home_tpl = rd("tools/site/home.html")
     shared = {n: rd(f"expo/src/{n}") for n in ("springFromRatio.ts", "reducedMotion.ts", "tokens.ts")}
     comps, cards = [], {g: [] for g in ORDER}
     byg = {g: [a for a in cat if a["group"] == g] for g in ORDER}
     for i, a in enumerate(cat):
         f = a["folder"]; code = a["code"]; est = not a["measured"]; G = a["group"]; bare = a["stage"] == "bare"
-        emb = rd(f"previews/{f}.html").replace("src=preview.js", "src=../preview.js")
+        emb = rd(f"previews/{f}.html").replace("src=preview.js", f"src=../preview.js?v={JSV}")
         (OUT / "embed" / f"{f}.html").write_text(emb)
         spec_md = rd(f"animations/{f}/SPEC.md")
         android = [{"name": a["kt"], "lang": "kotlin", "code": rd(f"animations/{f}/android-compose/{a['kt']}")}]
@@ -100,7 +101,7 @@ def main():
               .replace("%%MARK%%", mark(G)).replace("%%ALIAS%%", a["alias"]).replace("%%STAGE%%", a["stage"])
               .replace("%%TRIGGER%%", esc(a["trigger"])).replace("%%NAV%%", nav).replace("%%SPECHTML%%", md(spec_md))
               .replace("%%BADGE%%", '<span class="tag est">RESEARCHED · VALUES ESTIMATED</span>' if est else '<span class="tag mea">MEASURED FROM VIDEO</span>')
-              .replace("%%PROMPTLINE%%", esc(a["prompt"])).replace("%%SPEC%%", jdump(dict(code=code, id=f, name=a["name"], stage=a["stage"], values=a["values"])))
+              .replace("%%JSV%%", JSV).replace("%%PROMPTLINE%%", esc(a["prompt"])).replace("%%SPEC%%", jdump(dict(code=code, id=f, name=a["name"], stage=a["stage"], values=a["values"])))
               .replace("%%DATA%%", jdump(data)).replace("%%REPO%%", REPO))
         (OUT / "c" / f"{f}.html").write_text(pg)
         comps.append(dict(code=code, alias=a["alias"], group=G, stage=a["stage"], folder=f, name=a["name"], summary=a["summary"], measured=not est,
