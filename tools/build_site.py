@@ -7,13 +7,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(__import__("os").environ.get("OUT_DIR") or ROOT / "docs")
 REPO = "https://github.com/JasonPieterK/ios-animation"
 SITE = "https://jasonpieterk.github.io/ios-animation"
-ORDER = ["Sheets", "Navigation", "Overlays", "Search", "Controls", "Lists"]
-GDESC = {"Sheets": "Cards and panels that rise over the page.", "Navigation": "Moving between screens and drawers.", "Overlays": "Menus, alerts and banners above content.",
+ORDER = ["Sheets", "Navigation", "Tab Bars", "Overlays", "Search", "Controls", "Lists"]
+GDESC = {"Sheets": "Cards and panels that rise over the page.", "Navigation": "Moving between screens and drawers.", "Tab Bars": "Bottom bars that shrink, float and open.", "Overlays": "Menus, alerts and banners above content.",
          "Search": "Search fields that expand and filter.", "Controls": "Small controls. No phone needed.", "Lists": "Scrolling, refresh and swipe rows."}
 GSLUG = lambda g: g.lower()
 def mark(g, cls="mk"):
     sh = {"Sheets": '<rect width="20" height="20" fill="#E63222" stroke="#111" stroke-width="2"/>',
           "Navigation": '<polygon points="10,1 19,19 1,19" fill="#1F3FA8" stroke="#111" stroke-width="2"/>',
+          "Tab Bars": '<rect x="1" y="5" width="18" height="10" rx="5" fill="#E63222" stroke="#111" stroke-width="2"/>',
           "Overlays": '<circle cx="10" cy="10" r="9" fill="#F6C400" stroke="#111" stroke-width="2"/>',
           "Search": '<path d="M1 12a9 9 0 0 1 18 0z" fill="#111"/>',
           "Controls": '<circle cx="10" cy="10" r="9" fill="#1F3FA8" stroke="#111" stroke-width="2"/>',

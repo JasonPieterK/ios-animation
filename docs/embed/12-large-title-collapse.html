@@ -8,7 +8,7 @@ body{margin:0;padding:32px;padding-top:76px!important;font:14px/1.45 var(--f);ba
 .chip{display:inline-block;background:var(--black);color:#fff;padding:3px 10px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .mark{width:22px;height:22px;display:inline-block;flex:none;background:var(--black)}
 .m-SHT{background:var(--red)}.m-NAV{width:0;height:0;background:none;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:22px solid var(--blue);margin:0 -1px}
-.m-OVL{background:var(--yellow);border-radius:50%;border:3px solid var(--black)}.m-SRC{height:11px;width:22px;margin-top:11px;border-radius:22px 22px 0 0;background:var(--black)}
+.m-TAB{background:var(--red);height:12px;width:28px;margin-top:5px;border-radius:12px;border:3px solid var(--black)}.m-OVL{background:var(--yellow);border-radius:50%;border:3px solid var(--black)}.m-SRC{height:11px;width:22px;margin-top:11px;border-radius:22px 22px 0 0;background:var(--black)}
 .m-CTL{background:var(--blue);border-radius:50%}.m-LST{background:var(--yellow);height:10px;width:26px;border:3px solid var(--black)}
 h1{font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1.1;margin:12px 0 8px}
 p{margin:0 0 12px;color:#333}
@@ -37,7 +37,7 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="08-sidebar-scaled-card.html">‹ NAV-03</a><span class=mid>NAV-04 · 9 of 21 · ← → keys</span><a class=next href="18-tab-bar-selection.html">NAV-05 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="08-sidebar-scaled-card.html">‹ NAV-03</a><span class=mid>NAV-04 · 9 of 23 · ← → keys</span><a class=next href="18-tab-bar-selection.html">NAV-05 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
 <div class=codeline><span class=mark id=mark></span><span class=chip>NAV-04</span></div><h1>Large Title · Collapse</h1><p>A big bold title sits above the list. Scrolling up shrinks it away while a small centered title fades in inside the top bar. A blur and a thin line appear under the bar once content slides beneath it. Pulling down past the top stretches the big title.</p>
@@ -48,5 +48,5 @@ body.mini:not(.bare){padding:14px!important}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build NAV-04 (Large Title · Collapse) on the Settings screen so the big title shrinks into the top bar as the list scrolls.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/12-large-title-collapse/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "NAV-04", "id": "12-large-title-collapse", "name": "Large Title \u00b7 Collapse", "stage": "phone", "values": {"largeTitleSp": 34, "inlineTitleSp": 17, "navBarDp": 44, "largeAreaDp": 52, "collapseDistanceDp": 52, "largeFadeEndFraction": 0.6, "inlineFadeStartFraction": 0.6, "blurRampDp": 12, "hairlineDp": 0.5, "stretchMaxScale": 1.12, "stretchPerDp": 0.0012, "snapThreshold": 0.5, "spring": {"dampingRatio": 1.0, "stiffness": 400}}}</script><script src=../preview.js?v=fc03041c></script>
+<script>window.SPEC={"code": "NAV-04", "id": "12-large-title-collapse", "name": "Large Title \u00b7 Collapse", "stage": "phone", "values": {"largeTitleSp": 34, "inlineTitleSp": 17, "navBarDp": 44, "largeAreaDp": 52, "collapseDistanceDp": 52, "largeFadeEndFraction": 0.6, "inlineFadeStartFraction": 0.6, "blurRampDp": 12, "hairlineDp": 0.5, "stretchMaxScale": 1.12, "stretchPerDp": 0.0012, "snapThreshold": 0.5, "spring": {"dampingRatio": 1.0, "stiffness": 400}}}</script><script src=../preview.js?v=3ae2bac5></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

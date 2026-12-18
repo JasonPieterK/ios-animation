@@ -14,17 +14,19 @@ Tell your agent the **code**. Example: *"Build OVL-01 on the chat top bar."* Age
 | `NAV-03` | Sidebar · Scaled Card | `08-sidebar-scaled-card` | Workspace or channel switcher (Everything, channels, folders, New channel). |
 | `NAV-04` | Large Title · Collapse | `12-large-title-collapse` | Inbox or mail list screen. |
 | `NAV-05` | Tab Bar · Selection | `18-tab-bar-selection` | Main app shell: Home, Search, Library, Profile. |
+| `NAV-06` | Navigation · Swipe Back Anywhere | `23-swipe-back-anywhere` | Any pushed detail screen: list to detail, feed to post, settings sub-pages. |
+| `TAB-01` | Tab Bar · Shrinks On Scroll | `22-tab-bar-shrink-on-scroll` | Travel or listing app: Explore, Saved, Trips, You with a search button. |
 | `OVL-01` | Context Menu · Morph | `03-context-menu-morph` | Chat or session screen: the '...' button in the top bar (Pin, Rename, Share, Archive). |
 | `OVL-02` | Alert · Dialog | `15-alert-dialog` | Confirm delete of a chat or project. |
 | `OVL-03` | Action · Sheet | `16-action-sheet` | Message long-press options (Copy, Share, Delete). |
 | `OVL-04` | Banner · Notification | `17-banner-notification` | New message while in another screen. |
+| `SRC-01` | Search Bar · Expand | `07-search-bar-expand` | Sessions or chat list: search plus 'New session' pill at the bottom. |
 | `CTL-01` | Toggle Switch · Thumb Slide | `09-toggle-switch` | Settings rows: notifications, sync, dark mode. |
 | `CTL-02` | Segmented Control · Sliding Pill | `10-segmented-control` | Filter row above a list: All / Unread / Starred. |
 | `CTL-03` | Picker · Wheel | `20-picker-wheel` | Time or duration picker in a reminder sheet. |
 | `LST-01` | Pull To Refresh · Rubber Band | `11-pull-to-refresh` | Chat or session list: refresh recents. |
 | `LST-02` | Row · Swipe Actions | `13-swipe-actions` | Mail-style inbox: archive and delete. |
 | `LST-03` | Scroll · Rubber Band | `14-rubber-band-overscroll` | Any long feed or list. |
-| `SRC-01` | Search Bar · Expand | `07-search-bar-expand` | Sessions or chat list: search plus 'New session' pill at the bottom. |
 
 ## SHT-01 · Floating Sheet · Scaled Page
 
@@ -229,6 +231,50 @@ SelectionTabBar(
 )
 ```
 
+## NAV-06 · Navigation · Swipe Back Anywhere
+
+**Where to put it**
+- Any pushed detail screen: list to detail, feed to post, settings sub-pages.
+- Full-screen stacks where an edge strip is too small to hit one-handed.
+- Screens with a fixed bottom tab bar that stays put during the swipe.
+
+**Prompt to copy**
+> Build NAV-06 (Navigation · Swipe Back Anywhere) for the Lessons list to Lesson detail screen. A right drag anywhere on the detail goes back, vertical scrolling still works.
+
+**Wiring**
+```kotlin
+var open by remember { mutableStateOf(false) }
+SwipeBackAnywhere(open, onBack = { open = false },
+    root = { LessonList(onItemClick = { open = true }) },
+    detail = { LessonDetail() })
+```
+
+## TAB-01 · Tab Bar · Shrinks On Scroll
+
+**Where to put it**
+- Travel or listing app: Explore, Saved, Trips, You with a search button.
+- Feed or photo list where the bar should get out of the way while reading.
+- Music or media app: Home, Search, Library, Radio over a long track list.
+- Any main list with a floating bottom bar.
+
+**Prompt to copy**
+> Build TAB-01 (Tab Bar · Shrinks On Scroll) as the floating bottom bar of the Explore list. It shrinks to one circle when the user scrolls down and expands when they scroll up.
+
+**Wiring**
+```kotlin
+val state = rememberTabBarShrinkState()
+val scroll = rememberTabBarShrinkScroll(state, isAtTop = { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 })
+var sel by remember { mutableIntStateOf(0) }
+Box(Modifier.fillMaxSize()) {
+    LazyColumn(state = listState, modifier = Modifier.nestedScroll(scroll)) { /* items */ }
+    TabBarShrink(
+        labels = listOf("Explore", "Saved", "Trips", "You"),
+        selected = sel, onSelect = { sel = it }, state = state,
+        modifier = Modifier.align(Alignment.BottomCenter),
+    )
+}
+```
+
 ## OVL-01 · Context Menu · Morph
 
 **Where to put it**
@@ -303,6 +349,28 @@ ActionSheetHost(visible = show, actions = listOf(SheetAction("Photos") { pick() 
 val state = rememberBannerState()
 BannerHost(state) { AppNav() }
 LaunchedEffect(event) { state.show(BannerData("Alex", "Lunch at 1?")) }
+```
+
+## SRC-01 · Search Bar · Expand
+
+**Where to put it**
+- Sessions or chat list: search plus 'New session' pill at the bottom.
+- Any list screen with a bottom action bar.
+- Filter fields that should sit just above the keyboard.
+
+**Prompt to copy**
+> Build SRC-01 (Search Bar · Expand) at the bottom of the Sessions list, with a 'New session' pill as the action.
+
+**Wiring**
+```kotlin
+var expanded by remember { mutableStateOf(false) }
+var query by remember { mutableStateOf("") }
+Column(Modifier.fillMaxSize()) {
+    SessionsList(query, Modifier.weight(1f))
+    ExpandingSearchBar(expanded, { expanded = it }, query, { query = it }) {
+        Button(onClick = { /* new session */ }) { Text("New session") }
+    }
+}
 ```
 
 ## CTL-01 · Toggle Switch · Thumb Slide
@@ -408,28 +476,6 @@ SwipeActionRow(
 ```kotlin
 RubberBandScroll {
     Column { repeat(30) { Text("Row $it") } }
-}
-```
-
-## SRC-01 · Search Bar · Expand
-
-**Where to put it**
-- Sessions or chat list: search plus 'New session' pill at the bottom.
-- Any list screen with a bottom action bar.
-- Filter fields that should sit just above the keyboard.
-
-**Prompt to copy**
-> Build SRC-01 (Search Bar · Expand) at the bottom of the Sessions list, with a 'New session' pill as the action.
-
-**Wiring**
-```kotlin
-var expanded by remember { mutableStateOf(false) }
-var query by remember { mutableStateOf("") }
-Column(Modifier.fillMaxSize()) {
-    SessionsList(query, Modifier.weight(1f))
-    ExpandingSearchBar(expanded, { expanded = it }, query, { query = it }) {
-        Button(onClick = { /* new session */ }) { Text("New session") }
-    }
 }
 ```
 

@@ -15,7 +15,7 @@ NAMES = {
     "10": "SegmentedControl", "11": "PullToRefresh", "12": "LargeTitleCollapse",
     "13": "SwipeActions", "14": "RubberBandScroll", "15": "AlertDialog",
     "16": "ActionSheet", "17": "BannerNotification", "18": "TabBarSelection",
-    "19": "SheetDetents", "20": "PickerWheel", "21": "PageSheet",
+    "19": "SheetDetents", "20": "PickerWheel", "21": "PageSheet", "22": "TabBarShrink", "23": "SwipeBackAnywhere",
 }
 ESTIMATED_FROM = 9  # researched ones, not measured
 
