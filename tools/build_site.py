@@ -8,7 +8,7 @@ OUT = ROOT / "docs"
 REPO = "https://github.com/JasonPieterK/ios-animation"
 SITE = "https://jasonpieterk.github.io/ios-animation"
 CAT = {  # category per code
-    "ANIM-01": "Sheets", "ANIM-02": "Sheets", "ANIM-04": "Sheets", "ANIM-19": "Sheets",
+    "ANIM-01": "Sheets", "ANIM-02": "Sheets", "ANIM-04": "Sheets", "ANIM-19": "Sheets", "ANIM-21": "Sheets",
     "ANIM-03": "Overlays", "ANIM-15": "Overlays", "ANIM-16": "Overlays", "ANIM-17": "Overlays",
     "ANIM-05": "Navigation", "ANIM-06": "Navigation", "ANIM-08": "Navigation", "ANIM-18": "Navigation",
     "ANIM-07": "Controls", "ANIM-09": "Controls", "ANIM-10": "Controls", "ANIM-20": "Controls",
@@ -60,7 +60,7 @@ def main():
     shared = {n: rd(f"expo/src/{n}") for n in ("springFromRatio.ts", "reducedMotion.ts", "tokens.ts")}
     comps, cards = [], []
     for i, a in enumerate(cat):
-        f = a["folder"]; code = a["code"]; est = int(code[5:]) >= 9
+        f = a["folder"]; code = a["code"]; est = 9 <= int(code[5:]) <= 20
         # embed (mini preview) page: reuse generated previews/<folder>.html
         emb = rd(f"previews/{f}.html").replace("src=preview.js", "src=../preview.js")
         (OUT / "embed" / f"{f}.html").write_text(emb)

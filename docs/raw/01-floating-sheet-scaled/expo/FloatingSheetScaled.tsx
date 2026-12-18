@@ -92,7 +92,10 @@ export function FloatingSheetEngine({
           <Animated.View
             style={[{
               position: "absolute", left: v.sideInsetDp, right: v.sideInsetDp, bottom: v.bottomInsetDp,
-              height: sheetH, borderRadius: v.sheetCornerDp, backgroundColor: sheetColor, overflow: "hidden",
+              height: sheetH, backgroundColor: sheetColor, overflow: "hidden",
+              ...(v.sideInsetDp === 0 && v.bottomInsetDp === 0
+                ? { borderTopLeftRadius: v.sheetCornerDp, borderTopRightRadius: v.sheetCornerDp }
+                : { borderRadius: v.sheetCornerDp }),
             }, sheetStyle]}
           >
             {sheet}

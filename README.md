@@ -1,8 +1,5 @@
 # iOS Animation
 
-**Live library: https://jasonpieterk.github.io/ios-animation/** (copy code · copy for AI agents · Android + Expo)
-
-
 Specs and Android (Jetpack Compose) reference code that copy the **motion** of native iOS UI. One folder per animation, one code per animation.
 
 | Code | Animation | Folder | Preview |
@@ -27,6 +24,7 @@ Specs and Android (Jetpack Compose) reference code that copy the **motion** of n
 | `ANIM-18` | [Tab Bar · Selection](animations/18-tab-bar-selection/SPEC.md) | `animations/18-tab-bar-selection/` | [preview](previews/18-tab-bar-selection.html) |
 | `ANIM-19` | [Sheet · Detents](animations/19-sheet-detents/SPEC.md) | `animations/19-sheet-detents/` | [preview](previews/19-sheet-detents.html) |
 | `ANIM-20` | [Picker · Wheel](animations/20-picker-wheel/SPEC.md) | `animations/20-picker-wheel/` | [preview](previews/20-picker-wheel.html) |
+| `ANIM-21` | [Page Sheet · Scaled Back](animations/21-page-sheet-scaled-back/SPEC.md) | `animations/21-page-sheet-scaled-back/` | [preview](previews/21-page-sheet-scaled-back.html) |
 
 Tell an agent: **"Build ANIM-03 on the chat top bar."** See `USAGE.md` for where each one goes and prompts to copy.
 
@@ -47,4 +45,4 @@ AGENTS.md               rules for coding agents
 
 ## Status
 - Android reference code written, **not compiled** (no Android SDK where it was authored).
-- ANIM-01 to ANIM-08: measured from screen recordings. ANIM-09 to ANIM-20: researched from public sources, many values only estimated (see each SPEC.md 'Sources and confidence'). Tune on device or replace with measurements from recordings.
+- ANIM-01 to ANIM-08 and ANIM-21: measured from screen recordings. ANIM-09 to ANIM-20: researched from public sources, many values only estimated (see each SPEC.md 'Sources and confidence'). Tune on device or replace with measurements from recordings.

@@ -20,4 +20,5 @@ export const animations = [
   { code: "ANIM-18", name: "Tab Bar \u00b7 Selection", route: "18-tab-bar-selection", estimated: true },
   { code: "ANIM-19", name: "Sheet \u00b7 Detents", route: "19-sheet-detents", estimated: true },
   { code: "ANIM-20", name: "Picker \u00b7 Wheel", route: "20-picker-wheel", estimated: true },
+  { code: "ANIM-21", name: "Page Sheet \u00b7 Scaled Back", route: "21-page-sheet-scaled-back", estimated: false },
 ] as const;

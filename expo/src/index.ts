@@ -22,5 +22,6 @@ export * as BannerNotificationValues from "./components/17-banner-notification/v
 export * as TabBarSelectionValues from "./components/18-tab-bar-selection/values";
 export * as SheetDetentsValues from "./components/19-sheet-detents/values";
 export * as PickerWheelValues from "./components/20-picker-wheel/values";
+export * as PageSheetValues from "./components/21-page-sheet-scaled-back/values";
 // Components are exported by hand-written src/components.ts
 export * from "./components";

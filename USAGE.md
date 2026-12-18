@@ -24,6 +24,7 @@ Tell your agent the **code**. Example: *"Build ANIM-03 on the chat top bar."* Ag
 | `ANIM-18` | Tab Bar · Selection | `18-tab-bar-selection` | Main app shell: Home, Search, Library, Profile. |
 | `ANIM-19` | Sheet · Detents | `19-sheet-detents` | Maps-style place card: peek at medium, expand to read details. |
 | `ANIM-20` | Picker · Wheel | `20-picker-wheel` | Time or duration picker in a reminder sheet. |
+| `ANIM-21` | Page Sheet · Scaled Back | `21-page-sheet-scaled-back` | Detail or account screens opened from a list row (Subscriptions, Billing, Privacy). |
 
 ## ANIM-01 · Floating Sheet · Scaled Page
 
@@ -409,6 +410,27 @@ DetentSheet(
 ```kotlin
 var idx by remember { mutableIntStateOf(8) }
 WheelPicker(items = (0..23).map { "%02d".format(it) }, selectedIndex = idx, onSelected = { idx = it })
+```
+
+## ANIM-21 · Page Sheet · Scaled Back
+
+**Where to put it**
+- Detail or account screens opened from a list row (Subscriptions, Billing, Privacy).
+- Full-height forms and settings pages that should feel like a second screen above the page.
+- Use ANIM-01 instead when the sheet should float with margins.
+
+**Prompt to copy**
+> Build ANIM-21 (Page Sheet · Scaled Back) for the Subscriptions row on the Settings screen. Tap the row to open the sheet.
+
+**Wiring**
+```kotlin
+val state = rememberFloatingSheetState(SheetStyle.Page)
+FloatingSheetHost(state, sheet = {
+    SheetHeader("Subscriptions", onClose = { scope.launch { state.hide() } })
+    SheetCard { Text("WhatsApp Plus") }
+}) {
+    SettingsScreen(onSubscriptionsClick = { scope.launch { state.show() } })
+}
 ```
 
 ## Combining
