@@ -90,7 +90,7 @@ shell = open(f"{R}/tools/preview_shell.html").read()
 os.makedirs(f"{R}/previews", exist_ok=True)
 w("previews/preview.js", open(f"{R}/tools/preview.src.js").read())
 for i, a in enumerate(C):
-    spec = dict(code=a['code'], id=a['folder'], name=a['name'], values=a['values'])
+    spec = dict(code=a['code'], id=a['folder'], name=a['name'], stage=a['stage'], values=a['values'])
     pv = C[i-1] if i > 0 else None; nx = C[i+1] if i < len(C)-1 else None
     nav = ('<a class=all href=index.html>☰ All animations</a>'
            + (f'<a class=prev href="{pv["folder"]}.html">‹ {pv["code"]}</a>' if pv else '<a class="prev off">‹ Prev</a>')
