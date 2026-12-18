@@ -104,7 +104,7 @@ for i, a in enumerate(C):
 GROUPS = []
 for a in C:
     if a['group'] not in GROUPS: GROUPS.append(a['group'])
-MARK = dict(Sheets='sq', Navigation='tri', Overlays='ci', Search='half', Controls='cb', Lists='bar')
+MARK = dict(Sheets='sq', Navigation='tri', **{'Tab Bars':'pill'}, Overlays='ci', Search='half', Controls='cb', Lists='bar')
 sections = ""
 for gname in GROUPS:
     items = [a for a in C if a['group'] == gname]
@@ -117,7 +117,7 @@ w("previews/index.html", f"""<!doctype html><meta charset=utf-8><title>Motion li
 h1{{font-size:30px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em}}p{{margin:0 0 8px;color:#333}}
 h2{{display:flex;align-items:center;gap:12px;font-size:15px;text-transform:uppercase;letter-spacing:.16em;border-bottom:3px solid var(--black);padding-bottom:8px;margin:36px 0 18px}}h2 em{{font-style:normal;margin-left:auto;font-size:12px}}
 .mk{{width:20px;height:20px;background:var(--black);display:inline-block}}.mk.sq{{background:var(--red)}}.mk.tri{{width:0;height:0;background:none;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:20px solid var(--blue)}}
-.mk.ci{{background:var(--yellow);border-radius:50%;border:3px solid var(--black)}}.mk.half{{height:10px;margin-top:10px;width:20px;border-radius:20px 20px 0 0}}.mk.cb{{background:var(--blue);border-radius:50%}}.mk.bar{{background:var(--yellow);height:9px;width:24px;border:3px solid var(--black)}}
+.mk.ci{{background:var(--yellow);border-radius:50%;border:3px solid var(--black)}}.mk.half{{height:10px;margin-top:10px;width:20px;border-radius:20px 20px 0 0}}.mk.cb{{background:var(--blue);border-radius:50%}}.mk.pill{{background:var(--red);height:12px;width:26px;margin-top:4px;border-radius:12px;border:3px solid var(--black)}}.mk.bar{{background:var(--yellow);height:9px;width:24px;border:3px solid var(--black)}}
 .g{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}}a{{text-decoration:none;color:inherit}}
 .c{{height:470px;overflow:hidden;background:#fff;border:3px solid var(--black);box-shadow:5px 5px 0 var(--black);position:relative;transition:transform .12s,box-shadow .12s}}a:hover .c{{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--red)}}
 iframe{{width:430px;height:940px;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none;position:absolute;left:50%;margin-left:-215px}}

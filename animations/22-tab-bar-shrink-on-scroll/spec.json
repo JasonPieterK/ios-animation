@@ -1,0 +1,36 @@
+{
+  "code": "TAB-01",
+  "id": "22-tab-bar-shrink-on-scroll",
+  "name": "Tab Bar \u00b7 Shrinks On Scroll",
+  "source_video": "Video by arshan.adili (nav #1)",
+  "android_entry": "android-compose/TabBarShrink.kt::TabBarShrink",
+  "values": {
+    "barHeightDp": 68,
+    "searchCircleDp": 68,
+    "sideInsetDp": 16,
+    "gapDp": 10,
+    "bottomInsetDp": 24,
+    "iconDp": 22,
+    "labelFadeEndFraction": 0.35,
+    "othersFadeEndFraction": 0.45,
+    "collapseDistanceDp": 24,
+    "expandDistanceDp": 12,
+    "spring": {
+      "dampingRatio": 1.0,
+      "stiffness": 500
+    }
+  },
+  "confidence": {
+    "barHeightDp": "measured",
+    "searchCircleDp": "measured",
+    "sideInsetDp": "measured",
+    "gapDp": "measured",
+    "bottomInsetDp": "measured",
+    "iconDp": "estimated",
+    "labelFadeEndFraction": "measured",
+    "othersFadeEndFraction": "measured",
+    "collapseDistanceDp": "estimated",
+    "expandDistanceDp": "estimated",
+    "spring": "measured"
+  }
+}

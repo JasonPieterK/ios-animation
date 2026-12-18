@@ -453,6 +453,97 @@ scenes['17-banner-notification'] = () => {
   };
 };
 
+// ---- TAB-01 Tab Bar · Shrinks On Scroll ----
+scenes['22-tab-bar-shrink-on-scroll'] = () => {
+  const pg = page(phone);
+  const CARD = 150, GAP = 16, N = 14, TOP = 136, total = TOP + N * (CARD + GAP) + 160, maxOff = total - H;
+  const list = el('', { position: 'absolute', left: 0, right: 0, top: 0, height: total + 'px' }, pg);
+  header(list, 'Explore', null, null);
+  for (let i = 0; i < N; i++) {
+    const c = el('', { position: 'absolute', left: '16px', right: '16px', top: TOP + i * (CARD + GAP) + 'px', height: CARD + 'px', borderRadius: '22px', background: i % 2 ? '#e4e2de' : '#ebe9e5' }, list);
+    el('', { position: 'absolute', left: '16px', bottom: '34px', height: '12px', width: 120 + (i * 41) % 90 + 'px', borderRadius: '6px', background: '#d0cdc7' }, c);
+    el('', { position: 'absolute', left: '16px', bottom: '14px', height: '8px', width: '90px', borderRadius: '5px', background: '#dcd9d3' }, c);
+  }
+  // fade strip under the bar
+  const BH = V.barHeightDp, CD = V.searchCircleDp, SI = V.sideInsetDp, GP = V.gapDp, BI = V.bottomInsetDp;
+  const full = W - SI * 2 - CD - GP, labels = ['Explore', 'Saved', 'Trips', 'You'], N_T = labels.length;
+  let sel = 0;
+  const wrap = el('', { position: 'absolute', left: SI + 'px', right: SI + 'px', bottom: BI + 'px', height: BH + 'px', pointerEvents: 'none' }, phone);
+  const pill = el('', { position: 'absolute', left: 0, top: 0, height: BH + 'px', width: full + 'px', borderRadius: BH / 2 + 'px', background: 'rgba(255,255,255,.92)', boxShadow: '0 6px 24px #0002, 0 0 0 1px #0001', overflow: 'hidden', pointerEvents: 'auto' }, wrap);
+  const tint = el('', { position: 'absolute', inset: 0, background: '#cfe0ea', opacity: 0 }, pill);
+  const row = el('', { position: 'absolute', left: 0, top: 0, width: full + 'px', height: BH + 'px', display: 'flex' }, pill);
+  const tabW = full / N_T;
+  const tabs = labels.map((t, i) => {
+    const c = el('', { flex: 1, height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '3px', font: '11px system-ui', color: '#333', cursor: 'pointer' }, row);
+    const hl = el('', { position: 'absolute', width: '58px', height: BH - 10 + 'px', borderRadius: '999px', background: '#0001', top: '5px', left: '50%', marginLeft: '-29px', opacity: 0 }, c);
+    el('', { width: V.iconDp + 'px', height: V.iconDp + 'px', borderRadius: '6px', background: i === 0 ? '#b8532f' : '#333', position: 'relative' }, c);
+    const lab = el('', { position: 'relative' }, c); lab.textContent = t;
+    c.addEventListener('click', () => { sel = i; tabs.forEach((x, k) => { x.hl.style.opacity = k === sel ? 1 : 0; x.ic.style.background = k === sel ? '#b8532f' : '#333'; }); });
+    return { c, hl, lab, ic: c.children[1] };
+  });
+  tabs[0].hl.style.opacity = 1;
+  const act = el('u', { position: 'absolute', right: 0, top: 0, width: CD + 'px', height: CD + 'px', borderRadius: '50%', background: 'rgba(255,255,255,.92)', boxShadow: '0 6px 24px #0002, 0 0 0 1px #0001', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'auto' }, wrap);
+  el('', { width: '20px', height: '20px', borderRadius: '50%', border: '2.5px solid #222' }, act);
+  const hint = el('', { position: 'absolute', left: 0, right: 0, top: '112px', textAlign: 'center', font: '12px system-ui', color: '#0007', pointerEvents: 'none' }, list); hint.textContent = 'Scroll down: bar shrinks. Scroll up: expands.';
+
+  // scroll model: drag / wheel / momentum; direction + distance decide the target, spring plays it
+  let off = 0, off0 = 0, last = 0, acc = 0, vel = 0, userDriven = false, autoBase = 0, dragging = false, tPrev = performance.now();
+  const setOff = (v) => {
+    v = clamp(v, 0, maxOff); const d = v - last; last = off = v;
+    if (v <= 0) { acc = 0; if (sp.t !== 0) { userDriven = true; close(); } return; }
+    if (d === 0) return;
+    if (acc !== 0 && (d > 0) !== (acc > 0)) acc = 0;
+    acc += d;
+    if (acc >= V.collapseDistanceDp && sp.t !== 1) { userDriven = true; open(); }
+    else if (acc <= -V.expandDistanceDp && sp.t !== 0) { userDriven = true; close(); }
+  };
+  drag(pg, () => { off0 = off; dragging = true; vel = 0; acc = 0; userDriven = true; },
+    (dx, dy) => { const prev = off; setOff(off0 - dy); const now = performance.now(); vel = lerp(vel, (off - prev) / Math.max(0.001, (now - tPrev) / 1000), 0.4); tPrev = now; },
+    (vx, vy) => { dragging = false; vel = -vy; });
+  phone.addEventListener('wheel', (e) => { e.preventDefault(); userDriven = true; vel = 0; setOff(off + e.deltaY); }, { passive: false });
+  ['#toggle', '#replay'].forEach((s) => $(s).addEventListener('click', () => { userDriven = false; autoBase = off - sp.x * 160; vel = 0; }, true));
+  return (p) => {
+    const now = performance.now(), dt = Math.min(0.05, (now - tPrev) / 1000); tPrev = now;
+    if (!dragging && userDriven && Math.abs(vel) > 8) { setOff(off + vel * dt); vel *= Math.pow(0.05, dt); }
+    if (!userDriven) { off = clamp(autoBase + clamp(p) * 160, 0, maxOff); last = off; acc = 0; }
+    list.style.transform = `translateY(${-off}px)`;
+    const q = Math.min(1.2, Math.max(-0.1, p)), w = lerp(full, BH, q);
+    pill.style.width = w + 'px';
+    tint.style.opacity = clamp(p);
+    tabs.forEach((t, i) => {
+      t.lab.style.opacity = clamp(1 - p / V.labelFadeEndFraction);
+      t.c.style.opacity = i === sel ? 1 : clamp(1 - p / V.othersFadeEndFraction);
+      t.c.style.transform = i === sel ? `translateX(${(BH / 2 - (i + 0.5) * tabW) * p}px) translateY(${7 * p}px)` : 'none';
+      t.hl.style.opacity = i === sel ? 1 - clamp(p) : 0;
+    });
+  };
+};
+
+scenes['23-swipe-back-anywhere'] = () => {
+    const a = page(phone); header(a, 'Lessons', null, null); rows(a, 9, 120, () => open());
+    const dim = el('', { position: 'absolute', inset: 0, background: '#000', opacity: 0, pointerEvents: 'none' }, a);
+    const d = page(phone, { boxShadow: `-6px 0 ${V.shadowDp}px rgba(0,0,0,${V.shadowAlpha})` });
+    const body = el('', { position: 'absolute', left: 0, right: 0, top: 0, height: '900px' }, d); // scrollable content
+    el('', { position: 'absolute', left: 0, right: 0, top: 0, height: '300px', background: '#d6d3cd' }, body);
+    for (let i = 0; i < 8; i++) el('', { position: 'absolute', left: '16px', right: i % 2 ? '70px' : '16px', top: 320 + i * 56 + 'px', height: '40px', borderRadius: '12px', background: '#ebe9e5' }, body);
+    header(d, '', { t: '‹', f: () => close() }, null);
+    // fixed tab bar stays put while the screens move
+    const tab = el('', { position: 'absolute', left: '16px', right: '16px', bottom: '24px', height: '58px', borderRadius: '29px', background: '#fffe', boxShadow: '0 0 0 1px #0001, 0 6px 20px #0002', display: 'flex', justifyContent: 'space-around', alignItems: 'center', pointerEvents: 'none', zIndex: 5 }, phone);
+    for (let i = 0; i < 4; i++) el('', { width: '22px', height: '22px', borderRadius: '6px', background: i === 0 ? '#555' : '#c9c6c0' }, tab);
+    let p0 = 1, mode = 0, sy = 0, sy0 = 0; // mode 0 undecided, 1 swipe-back, 2 vertical scroll
+    drag(d, () => { p0 = sp.x; mode = 0; sy0 = sy; },
+      (dx, dy) => {
+        if (mode === 0) { if (Math.hypot(dx, dy) < V.intentSlopDp) return; mode = (dx > 0 && dx > V.intentRatio * Math.abs(dy)) ? 1 : 2; }
+        if (mode === 1) { sp.manual = true; sp.x = clamp(p0 - dx * V.followRatio / W); sp.v = 0; }
+        else { sy = clamp(sy0 + dy, -(900 - H + 120), 0); body.style.transform = `translateY(${sy}px)`; }
+      },
+      (vx) => { if (mode !== 1) return; (sp.x < V.dismiss.fractionThreshold || vx > V.dismiss.velocityDpPerSec) ? close(-vx / W) : open(-vx / W); });
+    return (p) => { const q = 1 - p;
+      a.style.transform = `translateX(${-V.underlayParallax * W * p}px)`; dim.style.opacity = V.underlayDim * p;
+      d.style.transform = `translateX(${q * W}px)`; d.style.visibility = p < 0.002 ? 'hidden' : 'visible';
+      d.style.boxShadow = p < 0.999 ? `-6px 0 ${V.shadowDp}px rgba(0,0,0,${V.shadowAlpha})` : 'none'; };
+  };
+
   const update = scenes[SPEC.id]();
   // status bar clock on top (no dynamic island)
   if (!BARE) el('', { position: 'absolute', top: '20px', left: '34px', font: '600 15px system-ui', color: '#111', zIndex: 51, pointerEvents: 'none' }, phone).textContent = '9:41';

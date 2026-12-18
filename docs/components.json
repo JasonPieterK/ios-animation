@@ -156,6 +156,41 @@
     "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/18-tab-bar-selection/spec.json",
     "android": "https://jasonpieterk.github.io/ios-animation/raw/18-tab-bar-selection/android/",
     "expo": "https://jasonpieterk.github.io/ios-animation/raw/18-tab-bar-selection/expo/"
+   },
+   {
+    "code": "NAV-06",
+    "alias": "NAV-06",
+    "group": "Navigation",
+    "stage": "phone",
+    "folder": "23-swipe-back-anywhere",
+    "name": "Navigation \u00b7 Swipe Back Anywhere",
+    "summary": "Drag right from anywhere on the top screen (not only the edge) and the screen follows the finger 1:1. The screen underneath slides in from the left (27% of width), lights up from a 25% dim, and the tab bar stays fixed. Release past halfway or with a fling and the screen springs off to the right. Otherwise it springs back. Difference from NAV-01: the gesture covers the whole screen, so it needs a horizontal-vs-vertical intent lock and must not fight scrolling content.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/23-swipe-back-anywhere.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/23-swipe-back-anywhere/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/23-swipe-back-anywhere/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/23-swipe-back-anywhere/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/23-swipe-back-anywhere/expo/"
+   }
+  ]
+ },
+ {
+  "group": "Tab Bars",
+  "items": [
+   {
+    "code": "TAB-01",
+    "alias": "TAB-01",
+    "group": "Tab Bars",
+    "stage": "phone",
+    "folder": "22-tab-bar-shrink-on-scroll",
+    "name": "Tab Bar \u00b7 Shrinks On Scroll",
+    "summary": "A floating bar sits above the list: a wide pill with 4 tabs on the left and a round action button on the right. When the list is scrolled down, the pill quickly shrinks (left edge fixed) into a single circle that holds only the selected tab. Labels and the other tabs fade out first. Scrolling back up expands it again.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/22-tab-bar-shrink-on-scroll.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/22-tab-bar-shrink-on-scroll/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/22-tab-bar-shrink-on-scroll/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/22-tab-bar-shrink-on-scroll/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/22-tab-bar-shrink-on-scroll/expo/"
    }
   ]
  },
