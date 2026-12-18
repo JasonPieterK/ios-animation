@@ -1,6 +1,6 @@
-# ANIM-04 · Docked Sheet · Full Height
+# SHT-03 · Docked Sheet · Full Height
 
-- **Code:** `ANIM-04`  **Folder:** `animations/04-docked-sheet-full-height/`
+- **Code:** `SHT-03`  **Folder:** `animations/04-docked-sheet-full-height/`
 - **Source video:** ScreenRecording 21-08-47 (6.3 s) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/FloatingSheet.kt` → `SheetStyle.Docked`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -52,7 +52,7 @@ Tap a round button in the header.
 - Content that should feel like a second screen but keeps the page visible at the top.
 
 ## Example prompt
-> Build ANIM-04 (Docked Sheet · Full Height) for the Activity screen. Open it from the clock button in the header.
+> Build SHT-03 (Docked Sheet · Full Height) for the Activity screen. Open it from the clock button in the header.
 
 ## Example wiring (Compose)
 ```kotlin

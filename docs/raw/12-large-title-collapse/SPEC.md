@@ -1,6 +1,6 @@
-# ANIM-12 · Large Title · Collapse
+# NAV-04 · Large Title · Collapse
 
-- **Code:** `ANIM-12`  **Folder:** `animations/12-large-title-collapse/`
+- **Code:** `NAV-04`  **Folder:** `animations/12-large-title-collapse/`
 - **Source video:** research: Apple HIG Navigation bars; WWDC17 session 810; community measurements (no video) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/LargeTitle.kt` → `LargeTitleScaffold`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -82,7 +82,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Search results with a long list.
 
 ## Example prompt
-> Build ANIM-12 (Large Title · Collapse) on the Settings screen so the big title shrinks into the top bar as the list scrolls.
+> Build NAV-04 (Large Title · Collapse) on the Settings screen so the big title shrinks into the top bar as the list scrolls.
 
 ## Example wiring (Compose)
 ```kotlin

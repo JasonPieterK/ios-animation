@@ -1,5 +1,5 @@
 {
-  "code": "ANIM-13",
+  "code": "LST-02",
   "id": "13-swipe-actions",
   "name": "Row \u00b7 Swipe Actions",
   "source_video": "research: Apple UIKit docs UISwipeActionsConfiguration (performsFirstActionWithFullSwipe); community measurements (no video)",

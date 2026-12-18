@@ -1,6 +1,6 @@
-# ANIM-11 · Pull To Refresh · Rubber Band
+# LST-01 · Pull To Refresh · Rubber Band
 
-- **Code:** `ANIM-11`  **Folder:** `animations/11-pull-to-refresh/`
+- **Code:** `LST-01`  **Folder:** `animations/11-pull-to-refresh/`
 - **Source video:** research: Apple UIRefreshControl docs, Stack Overflow/open-source thresholds (50-98 pt scaled with view height); no video (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/PullToRefresh.kt` → `PullToRefreshBox`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -75,7 +75,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Any LazyColumn that mirrors server state.
 
 ## Example prompt
-> Build ANIM-11 (Pull To Refresh · Rubber Band) on the sessions list, calling reload() when released past the threshold.
+> Build LST-01 (Pull To Refresh · Rubber Band) on the sessions list, calling reload() when released past the threshold.
 
 ## Example wiring (Compose)
 ```kotlin

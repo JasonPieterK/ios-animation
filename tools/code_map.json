@@ -1,0 +1,23 @@
+{
+ "ANIM-01": "SHT-01",
+ "ANIM-02": "SHT-02",
+ "ANIM-04": "SHT-03",
+ "ANIM-19": "SHT-04",
+ "ANIM-21": "SHT-05",
+ "ANIM-05": "NAV-01",
+ "ANIM-06": "NAV-02",
+ "ANIM-08": "NAV-03",
+ "ANIM-12": "NAV-04",
+ "ANIM-18": "NAV-05",
+ "ANIM-03": "OVL-01",
+ "ANIM-15": "OVL-02",
+ "ANIM-16": "OVL-03",
+ "ANIM-17": "OVL-04",
+ "ANIM-09": "CTL-01",
+ "ANIM-10": "CTL-02",
+ "ANIM-20": "CTL-03",
+ "ANIM-11": "LST-01",
+ "ANIM-13": "LST-02",
+ "ANIM-14": "LST-03",
+ "ANIM-07": "SRC-01"
+}

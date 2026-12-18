@@ -1,4 +1,4 @@
-// ESTIMATED values (ANIM-16): researched, not measured. Tune on device.
+// ESTIMATED values (OVL-03): researched, not measured. Tune on device.
 import React, { useEffect, useMemo, useState } from "react";
 import { BackHandler, Pressable, StyleSheet, View, type ViewStyle } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";

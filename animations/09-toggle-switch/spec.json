@@ -1,5 +1,5 @@
 {
-  "code": "ANIM-09",
+  "code": "CTL-01",
   "id": "09-toggle-switch",
   "name": "Toggle Switch \u00b7 Thumb Slide",
   "source_video": "research: Apple UISwitch docs (fixed-size control), public measurements 51x31 pt, community write-ups; no video",

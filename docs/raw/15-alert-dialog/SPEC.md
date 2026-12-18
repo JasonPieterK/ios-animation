@@ -1,6 +1,6 @@
-# ANIM-15 · Alert · Dialog
+# OVL-02 · Alert · Dialog
 
-- **Code:** `ANIM-15`  **Folder:** `animations/15-alert-dialog/`
+- **Code:** `OVL-02`  **Folder:** `animations/15-alert-dialog/`
 - **Source video:** research: Apple HIG alerts (behavior); community-measured sizes; no video (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/AlertDialog.kt` → `AlertDialogHost`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -73,7 +73,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Permission rationale before a system prompt.
 
 ## Example prompt
-> Build ANIM-15 (Alert · Dialog) as the delete-chat confirmation, shown from the chat menu Delete item.
+> Build OVL-02 (Alert · Dialog) as the delete-chat confirmation, shown from the chat menu Delete item.
 
 ## Example wiring (Compose)
 ```kotlin

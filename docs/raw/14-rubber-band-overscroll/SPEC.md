@@ -1,6 +1,6 @@
-# ANIM-14 · Scroll · Rubber Band
+# LST-03 · Scroll · Rubber Band
 
-- **Code:** `ANIM-14`  **Folder:** `animations/14-rubber-band-overscroll/`
+- **Code:** `LST-03`  **Folder:** `animations/14-rubber-band-overscroll/`
 - **Source video:** research: community reverse engineering of UIScrollView (gist 6961057, medium articles); Apple DecelerationRate constants (no video) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/RubberBand.kt` → `RubberBandScroll`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -66,7 +66,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Photo grid.
 
 ## Example prompt
-> Build ANIM-14 (Scroll · Rubber Band) so the feed stretches past top and bottom and springs back.
+> Build LST-03 (Scroll · Rubber Band) so the feed stretches past top and bottom and springs back.
 
 ## Example wiring (Compose)
 ```kotlin

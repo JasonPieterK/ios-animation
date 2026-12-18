@@ -17,7 +17,7 @@ Tokens: `critical` 1.0 / 400, `snappy` 0.86 / 380, `gentle` 0.9 / 420.
 ## Layout
 ```
 src/tokens.ts  src/springFromRatio.ts  src/reducedMotion.ts
-src/components/NN-name/Name.tsx + values.ts   (one per ANIM-01 to ANIM-20)
+src/components/NN-name/Name.tsx + values.ts   (one per SHT-01 to CTL-03)
 example/   Expo Router app, one screen per animation
 ```
 
@@ -25,7 +25,7 @@ example/   Expo Router app, one screen per animation
 - Hand-written: `Name.tsx` only. Springs, not tweens, unless the SPEC says tween.
 - Interruptible, draggable where the SPEC says, back button closes overlays.
 - Reduced motion: `useReducedMotion()` → `calmTiming` (short fade, no scale, bounce, parallax).
-- **ANIM-09 to ANIM-20 are estimated values** (researched, not measured). Their `values.ts` carries `estimated = true`. Tune on device.
+- **CTL-01 to CTL-03 are estimated values** (researched, not measured). Their `values.ts` carries `estimated = true`. Tune on device.
 
 ## Run the example
 ```

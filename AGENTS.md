@@ -2,7 +2,7 @@
 
 Goal: rebuild iOS-native animations in an Android app (Jetpack Compose) so they feel the same.
 
-The user names an animation by **code**: `ANIM-01`, `ANIM-02`, … (full list in `README.md`). Example: "Build ANIM-03 on the chat top bar."
+The user names an animation by **code**: `SHT-01`, `SHT-02`, … (full list in `README.md`). Example: "Build OVL-01 on the chat top bar."
 
 1. Find the folder for the code in `README.md` → `animations/<folder>/SPEC.md`. It is the source of truth.
 2. Read `USAGE.md` for where that animation goes and an example wiring. If the user did not say where, ask once, or pick the first example placement.
@@ -17,3 +17,6 @@ The user names an animation by **code**: `ANIM-01`, `ANIM-02`, … (full list in
 11. New animation: add an entry to `catalog.json` (next free code), add `android-compose/` code and a scene in `tools/preview.src.js`, then run the build.
 
 Do not stack two sheets. Close one before opening another.
+
+## Codes
+Codes are grouped: SHT sheets, NAV navigation, OVL overlays, SRC search, CTL controls, LST lists. Old `ANIM-nn` codes are aliases (see `alias` in `catalog.json`, `tools/code_map.json`). Library site: https://jasonpieterk.github.io/ios-animation/ . Rebuild with `python3 tools/build.py && python3 tools/build_expo.py && python3 tools/build_site.py`.

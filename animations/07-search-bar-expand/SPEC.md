@@ -1,6 +1,6 @@
-# ANIM-07 · Search Bar · Expand
+# SRC-01 · Search Bar · Expand
 
-- **Code:** `ANIM-07`  **Folder:** `animations/07-search-bar-expand/`
+- **Code:** `SRC-01`  **Folder:** `animations/07-search-bar-expand/`
 - **Source video:** ScreenRecording 21-14-29 (3.8 s) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/ExpandingSearchBar.kt` → `ExpandingSearchBar`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -52,7 +52,7 @@ Tap the round search button.
 - Filter fields that should sit just above the keyboard.
 
 ## Example prompt
-> Build ANIM-07 (Search Bar · Expand) at the bottom of the Sessions list, with a 'New session' pill as the action.
+> Build SRC-01 (Search Bar · Expand) at the bottom of the Sessions list, with a 'New session' pill as the action.
 
 ## Example wiring (Compose)
 ```kotlin

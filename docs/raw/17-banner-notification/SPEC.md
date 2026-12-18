@@ -1,6 +1,6 @@
-# ANIM-17 · Banner · Notification
+# OVL-04 · Banner · Notification
 
-- **Code:** `ANIM-17`  **Folder:** `animations/17-banner-notification/`
+- **Code:** `OVL-04`  **Folder:** `animations/17-banner-notification/`
 - **Source video:** research: community-measured banner behavior; no video (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/Banner.kt` → `BannerHost`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -77,7 +77,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Timer or reminder fired.
 
 ## Example prompt
-> Build ANIM-17 (Banner · Notification) to show an in-app message-received banner over any screen.
+> Build OVL-04 (Banner · Notification) to show an in-app message-received banner over any screen.
 
 ## Example wiring (Compose)
 ```kotlin

@@ -1,4 +1,4 @@
-// ESTIMATED values (ANIM-18): researched, not measured. Tune on device.
+// ESTIMATED values (NAV-05): researched, not measured. Tune on device.
 import React, { memo, useEffect, useMemo } from "react";
 import { StyleSheet, View, type LayoutChangeEvent } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";

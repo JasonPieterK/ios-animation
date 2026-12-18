@@ -1,6 +1,6 @@
-# ANIM-08 · Sidebar · Scaled Card
+# NAV-03 · Sidebar · Scaled Card
 
-- **Code:** `ANIM-08`  **Folder:** `animations/08-sidebar-scaled-card/`
+- **Code:** `NAV-03`  **Folder:** `animations/08-sidebar-scaled-card/`
 - **Source video:** 1000051292 (5.6 s, iPad split view, dark theme) (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/SidebarCard.kt` → `SidebarCardHost`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -56,7 +56,7 @@ Tap the menu icon top-left, or swipe right. Tap the visible card, swipe left, or
 - Any sidebar where the page should feel like a card lifted off the background.
 
 ## Example prompt
-> Build ANIM-08 (Sidebar · Scaled Card) as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.
+> Build NAV-03 (Sidebar · Scaled Card) as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.
 
 ## Example wiring (Compose)
 ```kotlin

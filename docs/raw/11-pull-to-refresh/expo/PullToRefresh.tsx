@@ -1,4 +1,4 @@
-// ESTIMATED values (ANIM-11): researched, not measured. Tune on device.
+// ESTIMATED values (LST-01): researched, not measured. Tune on device.
 import { ReactNode, useEffect, useRef } from "react";
 import { StyleProp, View, ViewStyle } from "react-native";
 import { Gesture, GestureDetector, ScrollView } from "react-native-gesture-handler";

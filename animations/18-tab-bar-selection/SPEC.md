@@ -1,6 +1,6 @@
-# ANIM-18 · Tab Bar · Selection
+# NAV-05 · Tab Bar · Selection
 
-- **Code:** `ANIM-18`  **Folder:** `animations/18-tab-bar-selection/`
+- **Code:** `NAV-05`  **Folder:** `animations/18-tab-bar-selection/`
 - **Source video:** research: Apple HIG tab bars; third-party design wiki (49 pt); estimated springs (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/TabBar.kt` → `SelectionTabBar`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -80,7 +80,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Shop app: Browse, Cart, Orders, Account.
 
 ## Example prompt
-> Build ANIM-18 (Tab Bar · Selection) as the bottom navigation of the app with four tabs.
+> Build NAV-05 (Tab Bar · Selection) as the bottom navigation of the app with four tabs.
 
 ## Example wiring (Compose)
 ```kotlin

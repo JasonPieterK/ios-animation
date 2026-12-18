@@ -1,170 +1,347 @@
 [
  {
-  "code": "ANIM-01",
-  "folder": "01-floating-sheet-scaled",
-  "name": "Floating Sheet \u00b7 Scaled Page",
-  "category": "Sheets",
-  "summary": "A card with margin on all sides rises from the bottom. The page behind shrinks, rounds its corners and dims.",
-  "estimated": false
+  "group": "Sheets",
+  "items": [
+   {
+    "code": "SHT-01",
+    "alias": "ANIM-01",
+    "group": "Sheets",
+    "stage": "phone",
+    "folder": "01-floating-sheet-scaled",
+    "name": "Floating Sheet \u00b7 Scaled Page",
+    "summary": "A card with margin on all sides rises from the bottom. The page behind shrinks, rounds its corners and dims.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/01-floating-sheet-scaled.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/01-floating-sheet-scaled/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/01-floating-sheet-scaled/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/01-floating-sheet-scaled/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/01-floating-sheet-scaled/expo/"
+   },
+   {
+    "code": "SHT-02",
+    "alias": "ANIM-02",
+    "group": "Sheets",
+    "stage": "phone",
+    "folder": "02-floating-sheet-inset",
+    "name": "Floating Sheet \u00b7 Inset",
+    "summary": "A shorter floating card rises from the bottom over a page that only dims. The page does not move or scale. No keyboard is involved.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/02-floating-sheet-inset.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/02-floating-sheet-inset/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/02-floating-sheet-inset/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/02-floating-sheet-inset/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/02-floating-sheet-inset/expo/"
+   },
+   {
+    "code": "SHT-03",
+    "alias": "ANIM-04",
+    "group": "Sheets",
+    "stage": "phone",
+    "folder": "04-docked-sheet-full-height",
+    "name": "Docked Sheet \u00b7 Full Height",
+    "summary": "A tall sheet that touches the left, right and bottom edges rises almost to the top. The page only dims.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/04-docked-sheet-full-height.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/04-docked-sheet-full-height/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/04-docked-sheet-full-height/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/04-docked-sheet-full-height/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/04-docked-sheet-full-height/expo/"
+   },
+   {
+    "code": "SHT-04",
+    "alias": "ANIM-19",
+    "group": "Sheets",
+    "stage": "phone",
+    "folder": "19-sheet-detents",
+    "name": "Sheet \u00b7 Detents",
+    "summary": "A bottom sheet that rests at two heights: medium (half the screen) and large (almost full). Dragging the grabber or content moves it with the finger; on release it snaps to the nearest detent, biased by fling velocity. When it reaches large, the page behind scales back and dims. Builds on SHT-01/02/04 (open and dismiss); this spec covers only the in-sheet height change.",
+    "measured": false,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/19-sheet-detents.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/19-sheet-detents/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/19-sheet-detents/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/19-sheet-detents/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/19-sheet-detents/expo/"
+   },
+   {
+    "code": "SHT-05",
+    "alias": "ANIM-21",
+    "group": "Sheets",
+    "stage": "phone",
+    "folder": "21-page-sheet-scaled-back",
+    "name": "Page Sheet \u00b7 Scaled Back",
+    "summary": "A full-width sheet that touches left, right and bottom rises fast to about 6% below the top. The page behind scales back a little, rounds its top corners and dims. Critically damped: no bounce.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/21-page-sheet-scaled-back.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/21-page-sheet-scaled-back/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/21-page-sheet-scaled-back/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/21-page-sheet-scaled-back/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/21-page-sheet-scaled-back/expo/"
+   }
+  ]
  },
  {
-  "code": "ANIM-02",
-  "folder": "02-floating-sheet-inset",
-  "name": "Floating Sheet \u00b7 Inset",
-  "category": "Sheets",
-  "summary": "A shorter floating card rises from the bottom over a page that only dims. The page does not move or scale. No keyboard is involved.",
-  "estimated": false
+  "group": "Navigation",
+  "items": [
+   {
+    "code": "NAV-01",
+    "alias": "ANIM-05",
+    "group": "Navigation",
+    "stage": "phone",
+    "folder": "05-push-navigation-slide",
+    "name": "Push Navigation \u00b7 Slide",
+    "summary": "A new screen slides in from the right edge. The old screen moves left about 30% and dims. The incoming screen has rounded left corners while moving.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/05-push-navigation-slide.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/05-push-navigation-slide/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/05-push-navigation-slide/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/05-push-navigation-slide/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/05-push-navigation-slide/expo/"
+   },
+   {
+    "code": "NAV-02",
+    "alias": "ANIM-06",
+    "group": "Navigation",
+    "stage": "phone",
+    "folder": "06-sidebar-reveal",
+    "name": "Sidebar \u00b7 Reveal",
+    "summary": "The whole page slides right and reveals a sidebar behind it. A strip of the page stays visible on the right. The sidebar content drifts in from the left and un-dims.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/06-sidebar-reveal.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/06-sidebar-reveal/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/06-sidebar-reveal/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/06-sidebar-reveal/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/06-sidebar-reveal/expo/"
+   },
+   {
+    "code": "NAV-03",
+    "alias": "ANIM-08",
+    "group": "Navigation",
+    "stage": "phone",
+    "folder": "08-sidebar-scaled-card",
+    "name": "Sidebar \u00b7 Scaled Card",
+    "summary": "The page turns into a rounded, slightly smaller card and slides right, revealing a sidebar behind it. The sidebar title stays; its list fades and drifts in from the left once the card is part-way across.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/08-sidebar-scaled-card.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/08-sidebar-scaled-card/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/08-sidebar-scaled-card/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/08-sidebar-scaled-card/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/08-sidebar-scaled-card/expo/"
+   },
+   {
+    "code": "NAV-04",
+    "alias": "ANIM-12",
+    "group": "Navigation",
+    "stage": "phone",
+    "folder": "12-large-title-collapse",
+    "name": "Large Title \u00b7 Collapse",
+    "summary": "A big bold title sits above the list. Scrolling up shrinks it away while a small centered title fades in inside the top bar. A blur and a thin line appear under the bar once content slides beneath it. Pulling down past the top stretches the big title.",
+    "measured": false,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/12-large-title-collapse.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/12-large-title-collapse/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/12-large-title-collapse/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/12-large-title-collapse/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/12-large-title-collapse/expo/"
+   },
+   {
+    "code": "NAV-05",
+    "alias": "ANIM-18",
+    "group": "Navigation",
+    "stage": "phone",
+    "folder": "18-tab-bar-selection",
+    "name": "Tab Bar \u00b7 Selection",
+    "summary": "A bottom bar with 3-5 tabs. Tapping a tab moves a soft pill indicator to it with a spring, brightens the new icon with a small bounce, and fades the old one. Pressing a tab shrinks its icon slightly before release.",
+    "measured": false,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/18-tab-bar-selection.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/18-tab-bar-selection/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/18-tab-bar-selection/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/18-tab-bar-selection/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/18-tab-bar-selection/expo/"
+   }
+  ]
  },
  {
-  "code": "ANIM-03",
-  "folder": "03-context-menu-morph",
-  "name": "Context Menu \u00b7 Morph",
-  "category": "Overlays",
-  "summary": "Tapping a round '...' button grows a menu out of that button's corner. Content starts big and blurry, then settles sharp. Dismiss shrinks it back into the button.",
-  "estimated": false
+  "group": "Overlays",
+  "items": [
+   {
+    "code": "OVL-01",
+    "alias": "ANIM-03",
+    "group": "Overlays",
+    "stage": "phone",
+    "folder": "03-context-menu-morph",
+    "name": "Context Menu \u00b7 Morph",
+    "summary": "Tapping a round '...' button grows a menu out of that button's corner. Content starts big and blurry, then settles sharp. Dismiss shrinks it back into the button.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/03-context-menu-morph.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/03-context-menu-morph/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/03-context-menu-morph/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/03-context-menu-morph/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/03-context-menu-morph/expo/"
+   },
+   {
+    "code": "OVL-02",
+    "alias": "ANIM-15",
+    "group": "Overlays",
+    "stage": "phone",
+    "folder": "15-alert-dialog",
+    "name": "Alert \u00b7 Dialog",
+    "summary": "A small centered card pops in over a dimmed page: it scales down from slightly larger than its final size while fading in. Buttons highlight on press. Tapping a button closes it; tapping the dim does nothing.",
+    "measured": false,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/15-alert-dialog.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/15-alert-dialog/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/15-alert-dialog/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/15-alert-dialog/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/15-alert-dialog/expo/"
+   },
+   {
+    "code": "OVL-03",
+    "alias": "ANIM-16",
+    "group": "Overlays",
+    "stage": "phone",
+    "folder": "16-action-sheet",
+    "name": "Action \u00b7 Sheet",
+    "summary": "Two floating rounded groups rise from the bottom over a dimmed page: the action list, then a separate Cancel group below it with a small gap. Tapping outside or Cancel dismisses.",
+    "measured": false,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/16-action-sheet.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/16-action-sheet/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/16-action-sheet/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/16-action-sheet/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/16-action-sheet/expo/"
+   },
+   {
+    "code": "OVL-04",
+    "alias": "ANIM-17",
+    "group": "Overlays",
+    "stage": "phone",
+    "folder": "17-banner-notification",
+    "name": "Banner \u00b7 Notification",
+    "summary": "A rounded card drops in from above the screen top with a slight overshoot, rests near the top, auto-dismisses after about 4 s, and can be swiped up (or flicked) to dismiss early.",
+    "measured": false,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/17-banner-notification.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/17-banner-notification/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/17-banner-notification/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/17-banner-notification/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/17-banner-notification/expo/"
+   }
+  ]
  },
  {
-  "code": "ANIM-04",
-  "folder": "04-docked-sheet-full-height",
-  "name": "Docked Sheet \u00b7 Full Height",
-  "category": "Sheets",
-  "summary": "A tall sheet that touches the left, right and bottom edges rises almost to the top. The page only dims.",
-  "estimated": false
+  "group": "Search",
+  "items": [
+   {
+    "code": "SRC-01",
+    "alias": "ANIM-07",
+    "group": "Search",
+    "stage": "phone",
+    "folder": "07-search-bar-expand",
+    "name": "Search Bar \u00b7 Expand",
+    "summary": "The bottom bar has a round search button and a pill action. Tapping search grows the button into a full-width field, adds an X button, pushes the pill out, and rides up on the keyboard. Close reverses.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/07-search-bar-expand.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/07-search-bar-expand/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/07-search-bar-expand/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/07-search-bar-expand/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/07-search-bar-expand/expo/"
+   }
+  ]
  },
  {
-  "code": "ANIM-05",
-  "folder": "05-push-navigation-slide",
-  "name": "Push Navigation \u00b7 Slide",
-  "category": "Navigation",
-  "summary": "A new screen slides in from the right edge. The old screen moves left about 30% and dims. The incoming screen has rounded left corners while moving.",
-  "estimated": false
+  "group": "Controls",
+  "items": [
+   {
+    "code": "CTL-01",
+    "alias": "ANIM-09",
+    "group": "Controls",
+    "stage": "bare",
+    "folder": "09-toggle-switch",
+    "name": "Toggle Switch \u00b7 Thumb Slide",
+    "summary": "A pill track with a round thumb. Tapping or dragging the thumb slides it to the other end while the track fades from grey to the accent color. While the finger is down the thumb stretches wider toward the travel direction, then springs back on release.",
+    "measured": false,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/09-toggle-switch.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/09-toggle-switch/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/09-toggle-switch/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/09-toggle-switch/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/09-toggle-switch/expo/"
+   },
+   {
+    "code": "CTL-02",
+    "alias": "ANIM-10",
+    "group": "Controls",
+    "stage": "bare",
+    "folder": "10-segmented-control",
+    "name": "Segmented Control \u00b7 Sliding Pill",
+    "summary": "A grey rounded bar holds 2-5 equal text segments. A white pill marks the selected one. Tapping another segment slides the pill there with a springy glide; the pressed segment's pill shrinks slightly while the finger is down.",
+    "measured": false,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/10-segmented-control.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/10-segmented-control/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/10-segmented-control/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/10-segmented-control/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/10-segmented-control/expo/"
+   },
+   {
+    "code": "CTL-03",
+    "alias": "ANIM-20",
+    "group": "Controls",
+    "stage": "bare",
+    "folder": "20-picker-wheel",
+    "name": "Picker \u00b7 Wheel",
+    "summary": "A vertical wheel of text rows. Rows near the center are sharp and full size; rows farther away rotate away on a cylinder, shrink, and fade. A flat highlight band marks the selected row. Release snaps to the nearest row with a spring, carrying fling velocity.",
+    "measured": false,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/20-picker-wheel.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/20-picker-wheel/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/20-picker-wheel/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/20-picker-wheel/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/20-picker-wheel/expo/"
+   }
+  ]
  },
  {
-  "code": "ANIM-06",
-  "folder": "06-sidebar-reveal",
-  "name": "Sidebar \u00b7 Reveal",
-  "category": "Navigation",
-  "summary": "The whole page slides right and reveals a sidebar behind it. A strip of the page stays visible on the right. The sidebar content drifts in from the left and un-dims.",
-  "estimated": false
- },
- {
-  "code": "ANIM-07",
-  "folder": "07-search-bar-expand",
-  "name": "Search Bar \u00b7 Expand",
-  "category": "Controls",
-  "summary": "The bottom bar has a round search button and a pill action. Tapping search grows the button into a full-width field, adds an X button, pushes the pill out, and rides up on the keyboard. Close reverses.",
-  "estimated": false
- },
- {
-  "code": "ANIM-08",
-  "folder": "08-sidebar-scaled-card",
-  "name": "Sidebar \u00b7 Scaled Card",
-  "category": "Navigation",
-  "summary": "The page turns into a rounded, slightly smaller card and slides right, revealing a sidebar behind it. The sidebar title stays; its list fades and drifts in from the left once the card is part-way across.",
-  "estimated": false
- },
- {
-  "code": "ANIM-09",
-  "folder": "09-toggle-switch",
-  "name": "Toggle Switch \u00b7 Thumb Slide",
-  "category": "Controls",
-  "summary": "A pill track with a round thumb. Tapping or dragging the thumb slides it to the other end while the track fades from grey to the accent color. While the finger is down the thumb stretches wider toward the travel direction, then springs back on release.",
-  "estimated": true
- },
- {
-  "code": "ANIM-10",
-  "folder": "10-segmented-control",
-  "name": "Segmented Control \u00b7 Sliding Pill",
-  "category": "Controls",
-  "summary": "A grey rounded bar holds 2-5 equal text segments. A white pill marks the selected one. Tapping another segment slides the pill there with a springy glide; the pressed segment's pill shrinks slightly while the finger is down.",
-  "estimated": true
- },
- {
-  "code": "ANIM-11",
-  "folder": "11-pull-to-refresh",
-  "name": "Pull To Refresh \u00b7 Rubber Band",
-  "category": "Lists",
-  "summary": "Dragging a scrolled-to-top list downward moves the content with resistance (rubber band). A spinner above the list draws itself in as you pull. Past the threshold, releasing makes the content settle at a hold offset while the spinner spins. When loading ends, the content springs back to the top.",
-  "estimated": true
- },
- {
-  "code": "ANIM-12",
-  "folder": "12-large-title-collapse",
-  "name": "Large Title \u00b7 Collapse",
-  "category": "Lists",
-  "summary": "A big bold title sits above the list. Scrolling up shrinks it away while a small centered title fades in inside the top bar. A blur and a thin line appear under the bar once content slides beneath it. Pulling down past the top stretches the big title.",
-  "estimated": true
- },
- {
-  "code": "ANIM-13",
-  "folder": "13-swipe-actions",
-  "name": "Row \u00b7 Swipe Actions",
-  "category": "Lists",
-  "summary": "Dragging a list row left slides it aside and reveals colored action buttons that follow the finger. Release past halfway and they stay open. Drag far across and the first button stretches over the row and fires. Release early and it springs closed.",
-  "estimated": true
- },
- {
-  "code": "ANIM-14",
-  "folder": "14-rubber-band-overscroll",
-  "name": "Scroll \u00b7 Rubber Band",
-  "category": "Lists",
-  "summary": "Dragging a scroll view past its top or bottom edge moves the content with growing resistance, never beyond the view size. On release it springs back to the edge. A fling that hits the edge overshoots a little, then returns.",
-  "estimated": true
- },
- {
-  "code": "ANIM-15",
-  "folder": "15-alert-dialog",
-  "name": "Alert \u00b7 Dialog",
-  "category": "Overlays",
-  "summary": "A small centered card pops in over a dimmed page: it scales down from slightly larger than its final size while fading in. Buttons highlight on press. Tapping a button closes it; tapping the dim does nothing.",
-  "estimated": true
- },
- {
-  "code": "ANIM-16",
-  "folder": "16-action-sheet",
-  "name": "Action \u00b7 Sheet",
-  "category": "Overlays",
-  "summary": "Two floating rounded groups rise from the bottom over a dimmed page: the action list, then a separate Cancel group below it with a small gap. Tapping outside or Cancel dismisses.",
-  "estimated": true
- },
- {
-  "code": "ANIM-17",
-  "folder": "17-banner-notification",
-  "name": "Banner \u00b7 Notification",
-  "category": "Overlays",
-  "summary": "A rounded card drops in from above the screen top with a slight overshoot, rests near the top, auto-dismisses after about 4 s, and can be swiped up (or flicked) to dismiss early.",
-  "estimated": true
- },
- {
-  "code": "ANIM-18",
-  "folder": "18-tab-bar-selection",
-  "name": "Tab Bar \u00b7 Selection",
-  "category": "Navigation",
-  "summary": "A bottom bar with 3-5 tabs. Tapping a tab moves a soft pill indicator to it with a spring, brightens the new icon with a small bounce, and fades the old one. Pressing a tab shrinks its icon slightly before release.",
-  "estimated": true
- },
- {
-  "code": "ANIM-19",
-  "folder": "19-sheet-detents",
-  "name": "Sheet \u00b7 Detents",
-  "category": "Sheets",
-  "summary": "A bottom sheet that rests at two heights: medium (half the screen) and large (almost full). Dragging the grabber or content moves it with the finger; on release it snaps to the nearest detent, biased by fling velocity. When it reaches large, the page behind scales back and dims. Builds on ANIM-01/02/04 (open and dismiss); this spec covers only the in-sheet height change.",
-  "estimated": true
- },
- {
-  "code": "ANIM-20",
-  "folder": "20-picker-wheel",
-  "name": "Picker \u00b7 Wheel",
-  "category": "Controls",
-  "summary": "A vertical wheel of text rows. Rows near the center are sharp and full size; rows farther away rotate away on a cylinder, shrink, and fade. A flat highlight band marks the selected row. Release snaps to the nearest row with a spring, carrying fling velocity.",
-  "estimated": true
- },
- {
-  "code": "ANIM-21",
-  "folder": "21-page-sheet-scaled-back",
-  "name": "Page Sheet \u00b7 Scaled Back",
-  "category": "Sheets",
-  "summary": "A full-width sheet that touches left, right and bottom rises fast to about 6% below the top. The page behind scales back a little, rounds its top corners and dims. Critically damped: no bounce.",
-  "estimated": false
+  "group": "Lists",
+  "items": [
+   {
+    "code": "LST-01",
+    "alias": "ANIM-11",
+    "group": "Lists",
+    "stage": "phone",
+    "folder": "11-pull-to-refresh",
+    "name": "Pull To Refresh \u00b7 Rubber Band",
+    "summary": "Dragging a scrolled-to-top list downward moves the content with resistance (rubber band). A spinner above the list draws itself in as you pull. Past the threshold, releasing makes the content settle at a hold offset while the spinner spins. When loading ends, the content springs back to the top.",
+    "measured": false,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/11-pull-to-refresh.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/11-pull-to-refresh/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/11-pull-to-refresh/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/11-pull-to-refresh/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/11-pull-to-refresh/expo/"
+   },
+   {
+    "code": "LST-02",
+    "alias": "ANIM-13",
+    "group": "Lists",
+    "stage": "phone",
+    "folder": "13-swipe-actions",
+    "name": "Row \u00b7 Swipe Actions",
+    "summary": "Dragging a list row left slides it aside and reveals colored action buttons that follow the finger. Release past halfway and they stay open. Drag far across and the first button stretches over the row and fires. Release early and it springs closed.",
+    "measured": false,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/13-swipe-actions.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/13-swipe-actions/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/13-swipe-actions/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/13-swipe-actions/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/13-swipe-actions/expo/"
+   },
+   {
+    "code": "LST-03",
+    "alias": "ANIM-14",
+    "group": "Lists",
+    "stage": "phone",
+    "folder": "14-rubber-band-overscroll",
+    "name": "Scroll \u00b7 Rubber Band",
+    "summary": "Dragging a scroll view past its top or bottom edge moves the content with growing resistance, never beyond the view size. On release it springs back to the edge. A fling that hits the edge overshoots a little, then returns.",
+    "measured": false,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/14-rubber-band-overscroll.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/14-rubber-band-overscroll/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/14-rubber-band-overscroll/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/14-rubber-band-overscroll/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/14-rubber-band-overscroll/expo/"
+   }
+  ]
  }
 ]

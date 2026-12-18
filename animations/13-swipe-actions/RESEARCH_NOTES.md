@@ -1,4 +1,4 @@
-# ANIM-13 notes
+# LST-02 notes
 
 Sources:
 - https://developer.apple.com/documentation/uikit/uiswipeactionsconfiguration : performsFirstActionWithFullSwipe flag

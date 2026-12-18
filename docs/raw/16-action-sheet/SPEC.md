@@ -1,6 +1,6 @@
-# ANIM-16 · Action · Sheet
+# OVL-03 · Action · Sheet
 
-- **Code:** `ANIM-16`  **Folder:** `animations/16-action-sheet/`
+- **Code:** `OVL-03`  **Folder:** `animations/16-action-sheet/`
 - **Source video:** research: Apple HIG action sheets (behavior); community-measured sizes; no video (only motion is specified; ignore app visuals in `frames/`)
 - **Android reference:** `android-compose/ActionSheet.kt` → `ActionSheetHost`
 - **Values:** `spec.json` (generated from `catalog.json`)
@@ -74,7 +74,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Share/export choices from a document.
 
 ## Example prompt
-> Build ANIM-16 (Action · Sheet) for the attach button in the chat composer with Photos, Camera, File and a Cancel group.
+> Build OVL-03 (Action · Sheet) for the attach button in the chat composer with Photos, Camera, File and a Cancel group.
 
 ## Example wiring (Compose)
 ```kotlin

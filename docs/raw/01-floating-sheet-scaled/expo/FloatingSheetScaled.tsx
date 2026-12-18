@@ -27,7 +27,7 @@ export interface FloatingSheetScaledProps {
   behindColor?: string;
 }
 
-/** Shared engine for ANIM-01 / ANIM-02: one progress value (0 hidden .. 1 open) drives page, scrim and sheet. */
+/** Shared engine for SHT-01 / SHT-02: one progress value (0 hidden .. 1 open) drives page, scrim and sheet. */
 export function FloatingSheetEngine({
   v, visible, onRequestClose, children, sheet, sheetColor = "#fff", behindColor = "#000",
 }: FloatingSheetScaledProps & { v: SheetValues }) {
@@ -106,7 +106,7 @@ export function FloatingSheetEngine({
   );
 }
 
-/** ANIM-01: page behind shrinks and rounds while a floating card rises. */
+/** SHT-01: page behind shrinks and rounds while a floating card rises. */
 export const FloatingSheetScaled = React.memo(function FloatingSheetScaled(props: FloatingSheetScaledProps) {
   return <FloatingSheetEngine v={values} {...props} />;
 });
