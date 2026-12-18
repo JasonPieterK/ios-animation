@@ -109,3 +109,5 @@ pre.code{margin:0;background:var(--black);color:#eee;border:3px solid var(--blac
 }
 @media(max-width:560px){.top a.l{display:none}.wrap{padding:16px 14px 40px}.bar .btn{flex:1 1 140px;justify-content:center}.rc{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.logo .mark{display:block;width:30px;height:30px}
