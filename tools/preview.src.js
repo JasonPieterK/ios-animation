@@ -454,8 +454,7 @@ scenes['17-banner-notification'] = () => {
 };
 
   const update = scenes[SPEC.id]();
-  // status bar + island on top
-  if (!BARE) el('', { position: 'absolute', top: '14px', left: '50%', width: '118px', height: '34px', marginLeft: '-59px', borderRadius: '20px', background: '#000', zIndex: 50, pointerEvents: 'none' }, phone);
+  // status bar clock on top (no dynamic island)
   if (!BARE) el('', { position: 'absolute', top: '20px', left: '34px', font: '600 15px system-ui', color: '#111', zIndex: 51, pointerEvents: 'none' }, phone).textContent = '9:41';
 
   // ---------- loop + controls ----------
