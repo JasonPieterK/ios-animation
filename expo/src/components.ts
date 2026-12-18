@@ -19,3 +19,4 @@ export * from "./components/17-banner-notification/BannerNotification";
 export * from "./components/18-tab-bar-selection/TabBarSelection";
 export * from "./components/19-sheet-detents/SheetDetents";
 export * from "./components/20-picker-wheel/PickerWheel";
+export * from "./components/21-page-sheet-scaled-back/PageSheet";

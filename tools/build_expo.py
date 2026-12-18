@@ -15,7 +15,7 @@ NAMES = {
     "10": "SegmentedControl", "11": "PullToRefresh", "12": "LargeTitleCollapse",
     "13": "SwipeActions", "14": "RubberBandScroll", "15": "AlertDialog",
     "16": "ActionSheet", "17": "BannerNotification", "18": "TabBarSelection",
-    "19": "SheetDetents", "20": "PickerWheel",
+    "19": "SheetDetents", "20": "PickerWheel", "21": "PageSheet",
 }
 ESTIMATED_FROM = 9  # ANIM-09..20 are researched, not measured
 
@@ -52,7 +52,7 @@ def main():
     for a in cat:
         n = a["folder"][:2]
         name = NAMES[n]
-        est = int(n) >= ESTIMATED_FROM
+        est = ESTIMATED_FROM <= int(n) <= 20
         v = json.dumps(strip_colors(a["values"]), indent=2)
         body = HDR
         if est:

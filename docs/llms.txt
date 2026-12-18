@@ -31,3 +31,4 @@ Repo: https://github.com/JasonPieterK/ios-animation
 - ANIM-18 Tab Bar · Selection (Navigation, estimated values): https://jasonpieterk.github.io/ios-animation/c/18-tab-bar-selection.html | https://jasonpieterk.github.io/ios-animation/raw/18-tab-bar-selection/SPEC.md
 - ANIM-19 Sheet · Detents (Sheets, estimated values): https://jasonpieterk.github.io/ios-animation/c/19-sheet-detents.html | https://jasonpieterk.github.io/ios-animation/raw/19-sheet-detents/SPEC.md
 - ANIM-20 Picker · Wheel (Controls, estimated values): https://jasonpieterk.github.io/ios-animation/c/20-picker-wheel.html | https://jasonpieterk.github.io/ios-animation/raw/20-picker-wheel/SPEC.md
+- ANIM-21 Page Sheet · Scaled Back (Sheets): https://jasonpieterk.github.io/ios-animation/c/21-page-sheet-scaled-back.html | https://jasonpieterk.github.io/ios-animation/raw/21-page-sheet-scaled-back/SPEC.md

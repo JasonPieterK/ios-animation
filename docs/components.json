@@ -158,5 +158,13 @@
   "category": "Controls",
   "summary": "A vertical wheel of text rows. Rows near the center are sharp and full size; rows farther away rotate away on a cylinder, shrink, and fade. A flat highlight band marks the selected row. Release snaps to the nearest row with a spring, carrying fling velocity.",
   "estimated": true
+ },
+ {
+  "code": "ANIM-21",
+  "folder": "21-page-sheet-scaled-back",
+  "name": "Page Sheet \u00b7 Scaled Back",
+  "category": "Sheets",
+  "summary": "A full-width sheet that touches left, right and bottom rises fast to about 6% below the top. The page behind scales back a little, rounds its top corners and dims. Critically damped: no bounce.",
+  "estimated": false
  }
 ]

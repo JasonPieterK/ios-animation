@@ -81,7 +81,7 @@ AGENTS.md               rules for coding agents
 
 ## Status
 - Android reference code written, **not compiled** (no Android SDK where it was authored).
-- ANIM-01 to ANIM-08: measured from screen recordings. ANIM-09 to ANIM-20: researched from public sources, many values only estimated (see each SPEC.md 'Sources and confidence'). Tune on device or replace with measurements from recordings.
+- ANIM-01 to ANIM-08 and ANIM-21: measured from screen recordings. ANIM-09 to ANIM-20: researched from public sources, many values only estimated (see each SPEC.md 'Sources and confidence'). Tune on device or replace with measurements from recordings.
 """)
 
 # previews

@@ -71,7 +71,7 @@
     return () => {
       const root = el('', { position: 'absolute', inset: 0, background: '#000' }, phone);
       const pg = page(root, { transformOrigin: '50% 50%' });
-      const label = { scaled: 'Settings', inset: 'Usage', docked: 'Activity' }[kind];
+      const label = { scaled: 'Settings', inset: 'Usage', docked: 'Activity', page: 'Subscriptions' }[kind];
       header(pg, 'Home', null, { t: '⋯', f: () => {} });
       rows(pg, 8, 120);
       cta(pg, 'Open ' + label, () => open());
@@ -94,6 +94,7 @@
   scenes['01-floating-sheet-scaled'] = sheetScene('scaled');
   scenes['02-floating-sheet-inset'] = sheetScene('inset');
   scenes['04-docked-sheet-full-height'] = sheetScene('docked');
+  scenes['21-page-sheet-scaled-back'] = sheetScene('page');
 
   scenes['03-context-menu-morph'] = () => {
     const pg = page(phone); header(pg, 'Chat', { t: '‹', f: () => {} }, { t: '⋯', f: () => (isOpen() ? close() : open()) }); rows(pg, 9, 120);
