@@ -17,3 +17,6 @@ The user names an animation by **code**: `SHT-01`, `SHT-02`, … (full list in `
 11. New animation: add an entry to `catalog.json` (next free code), add `android-compose/` code and a scene in `tools/preview.src.js`, then run the build.
 
 Do not stack two sheets. Close one before opening another.
+
+## Codes
+Codes are grouped: SHT sheets, NAV navigation, OVL overlays, SRC search, CTL controls, LST lists. Old `ANIM-nn` codes are aliases (see `alias` in `catalog.json`, `tools/code_map.json`). Library site: https://jasonpieterk.github.io/ios-animation/ . Rebuild with `python3 tools/build.py && python3 tools/build_expo.py && python3 tools/build_site.py`.

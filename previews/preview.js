@@ -1,9 +1,12 @@
 /* Interactive motion preview. Reads window.SPEC. Spring math matches Compose (mass 1).
    Grey wireframe only: the MOTION is the reference, not the look. */
 (function () {
-  const W = 393, H = 852, KB = 290;
+  const BARE = window.SPEC.stage === 'bare';
+  const W = BARE ? 420 : 393, H = BARE ? 300 : 852, KB = 290;
   const MINI = /[?&]mini/.test(location.search);
   if (MINI) document.body.classList.add('mini');
+  if (BARE) document.body.classList.add('bare');
+  { const m = document.getElementById('mark'); if (m) m.className = 'mark m-' + window.SPEC.code.slice(0, 3); }
   const $ = (s) => document.querySelector(s);
   const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const el = (cls, css, parent) => { const e = document.createElement('div'); e.className = cls; if (css) Object.assign(e.style, css); if (parent) parent.appendChild(e); return e; };
@@ -43,14 +46,14 @@
 
   // ---------- phone + wireframe bits ----------
   const phone = $('#phone');
-  phone.style.cssText = `position:relative;width:${W}px;height:${H}px;overflow:hidden;border-radius:52px;background:#000;box-shadow:0 0 0 9px #1c1c1e,0 24px 60px #0004;touch-action:none`;
+  if (!BARE) phone.style.cssText = `position:relative;width:${W}px;height:${H}px;overflow:hidden;border-radius:52px;background:#000;box-shadow:0 0 0 9px #1c1c1e,0 24px 60px #0004;touch-action:none`;
   const rows = (parent, n, top, onclick) => { for (let i = 0; i < n; i++) { const r = el('', { position: 'absolute', left: '16px', right: '16px', top: top + i * 64 + 'px', height: '52px', borderRadius: '14px', background: '#ebe9e5', display: 'flex', alignItems: 'center', gap: '12px', padding: '0 12px' }, parent); el('', { width: '28px', height: '28px', borderRadius: '50%', background: '#d6d3cd' }, r); el('', { height: '10px', width: (90 + (i * 37) % 120) + 'px', borderRadius: '6px', background: '#d6d3cd' }, r); if (onclick) click(r, () => onclick(i)); } };
   const btn = (parent, css, txt, f) => { const b = el('', Object.assign({ position: 'absolute', background: '#fff', borderRadius: '999px', font: '600 15px system-ui', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#222', boxShadow: '0 0 0 1px #0001' }, css), parent); b.textContent = txt || ''; if (f) click(b, f); return b; };
   const header = (parent, title, left, right) => {
     el('', { position: 'absolute', top: '64px', left: 0, right: 0, textAlign: 'center', font: '600 17px system-ui', color: '#222', pointerEvents: 'none' }, parent).textContent = title;
     return { l: left && btn(parent, { left: '16px', top: '56px', width: '38px', height: '38px' }, left.t, left.f), r: right && btn(parent, { right: '16px', top: '56px', width: '38px', height: '38px' }, right.t, right.f) };
   };
-  const page = (parent, css) => el('', Object.assign({ position: 'absolute', inset: 0, background: '#fbfaf8', overflow: 'hidden' }, css), parent);
+  const page = (parent, css) => el('', Object.assign({ position: 'absolute', inset: 0, background: BARE ? 'transparent' : '#fbfaf8', overflow: 'hidden' }, css), parent);
   const cta = (parent, label, f) => btn(parent, { left: '16px', right: '16px', bottom: '30px', height: '50px', background: '#222', color: '#fff', borderRadius: '16px' }, label, f);
   const keyboard = (parent) => {
     const k = el('', { position: 'absolute', left: 0, right: 0, bottom: 0, height: KB + 'px', background: '#d1d3d9', borderRadius: '24px 24px 0 0', padding: '12px 4px' }, parent);
@@ -170,14 +173,12 @@
 
   // ---- CTL-01 Toggle Switch · Thumb Slide ----
 scenes['09-toggle-switch'] = () => {
-  const pg = page(phone); header(pg, 'Settings', { t: '‹', f: () => {} }, null);
-  const S = 2.2, TW = V.trackWidthDp * S, TH = V.trackHeightDp * S, TD = V.thumbDp * S, IN = V.thumbInsetDp * S, travel = TW - TD - 2 * IN;
-  ['Notifications', 'Sync', 'Dark mode'].forEach((t, i) => {
-    const r = el('', { position: 'absolute', left: '16px', right: '16px', top: 120 + i * 70 + 'px', height: '56px', borderRadius: '14px', background: '#ebe9e5', display: 'flex', alignItems: 'center', padding: '0 14px', font: '16px system-ui', color: '#222' }, pg); r.textContent = t;
-  });
-  const track = el('u', { position: 'absolute', left: (W - TW) / 2 + 'px', top: '420px', width: TW + 'px', height: TH + 'px', borderRadius: '999px', background: '#ddd' }, pg);
+  const pg = page(phone);
+  const S = 2.3, TW = V.trackWidthDp * S, TH = V.trackHeightDp * S, TD = V.thumbDp * S, IN = V.thumbInsetDp * S, travel = TW - TD - 2 * IN;
+  el('', { position: 'absolute', left: 0, right: 0, top: '30px', textAlign: 'center', font: '700 12px system-ui', letterSpacing: '.14em', color: '#555' }, pg).textContent = 'AIRPLANE MODE';
+  const track = el('u', { position: 'absolute', left: (W - TW) / 2 + 'px', top: (H - TH) / 2 - 6 + 'px', width: TW + 'px', height: TH + 'px', borderRadius: '999px', background: '#ddd' }, pg);
   const thumb = el('', { position: 'absolute', top: (TH - TD) / 2 + 'px', height: TD + 'px', width: TD + 'px', borderRadius: '999px', background: '#fff', boxShadow: '0 2px 5px #0004', pointerEvents: 'none' }, track);
-  el('', { position: 'absolute', left: 0, right: 0, top: '480px', textAlign: 'center', font: '14px system-ui', color: '#888' }, pg).textContent = 'Tap or drag the thumb';
+  el('', { position: 'absolute', left: 0, right: 0, bottom: '30px', textAlign: 'center', font: '12px system-ui', letterSpacing: '.08em', color: '#777' }, pg).textContent = 'TAP OR DRAG THE THUMB';
   let pressed = 0, p0 = 0;
   const mix = (a, b, t) => a.map((c, i) => Math.round(lerp(c, b[i], t)));
   track.addEventListener('pointerdown', () => { pressed = 1; });
@@ -196,13 +197,14 @@ scenes['09-toggle-switch'] = () => {
 
   // ---- CTL-02 Segmented Control · Sliding Pill ----
 scenes['10-segmented-control'] = () => {
-  const pg = page(phone); header(pg, 'Inbox', null, null);
-  const labels = ['All', 'Unread', 'Starred'], n = labels.length, SW = 357, S = SW / n;
-  const bar = el('', { position: 'absolute', left: '18px', top: '112px', width: SW + 'px', height: V.heightDp * 1.3 + 'px', borderRadius: V.trackCornerDp + 'px', background: V.trackColor }, pg);
-  const H2 = V.heightDp * 1.3, ins = V.pillInsetDp;
-  const pill = el('', { position: 'absolute', top: ins + 'px', left: 0, width: S - 2 * ins + 'px', height: H2 - 2 * ins + 'px', borderRadius: V.pillCornerDp + 'px', background: '#fff', boxShadow: '0 1px 4px #0003', pointerEvents: 'none' }, bar);
-  const tx = labels.map((t, i) => { const c = el('u', { position: 'absolute', left: i * S + 'px', width: S + 'px', top: 0, height: H2 + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '600 14px system-ui' }, bar); c.textContent = t; c.addEventListener('click', () => setTarget(i / (n - 1))); return c; });
-  rows(pg, 7, 190);
+  const pg = page(phone);
+  const labels = ['All', 'Unread', 'Starred'], n = labels.length, SW = 360, S = SW / n;
+  const H2 = V.heightDp * 1.7, ins = V.pillInsetDp * 1.4;
+  el('', { position: 'absolute', left: 0, right: 0, top: '40px', textAlign: 'center', font: '700 12px system-ui', letterSpacing: '.14em', color: '#555' }, pg).textContent = 'INBOX FILTER';
+  const bar = el('', { position: 'absolute', left: (W - SW) / 2 + 'px', top: (H - H2) / 2 - 4 + 'px', width: SW + 'px', height: H2 + 'px', borderRadius: V.trackCornerDp * 1.4 + 'px', background: V.trackColor }, pg);
+  const pill = el('', { position: 'absolute', top: ins + 'px', left: 0, width: S - 2 * ins + 'px', height: H2 - 2 * ins + 'px', borderRadius: V.pillCornerDp * 1.4 + 'px', background: '#fff', boxShadow: '0 1px 4px #0003', pointerEvents: 'none' }, bar);
+  const tx = labels.map((t, i) => { const c = el('u', { position: 'absolute', left: i * S + 'px', width: S + 'px', top: 0, height: H2 + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '600 17px system-ui' }, bar); c.textContent = t; c.addEventListener('click', () => setTarget(i / (n - 1))); return c; });
+  el('', { position: 'absolute', left: 0, right: 0, bottom: '40px', textAlign: 'center', font: '12px system-ui', letterSpacing: '.08em', color: '#777' }, pg).textContent = 'TAP A SEGMENT OR DRAG THE PILL';
   let pressed = 0, sc = 1, p0 = 0;
   bar.addEventListener('pointerdown', () => { pressed = 1; }); window.addEventListener('pointerup', () => { pressed = 0; });
   drag(bar, () => { p0 = sp.x; }, (dx) => { sp.manual = true; sp.x = clamp(p0 + dx / (S * (n - 1))); sp.v = 0; }, () => setTarget(Math.round(sp.x * (n - 1)) / (n - 1)));
@@ -353,11 +355,10 @@ scenes['19-sheet-detents'] = () => {
 
   // ---- CTL-03 Picker · Wheel ----
 scenes['20-picker-wheel'] = () => {
-  const N = 24, R = V.rowHeightDp, cy = 360;
+  const N = 24, R = V.rowHeightDp, cy = 150;
   const pg = page(phone);
-  header(pg, 'Reminder', null, null);
-  el('', { position: 'absolute', top: '120px', left: '16px', right: '16px', height: '40px', font: '15px system-ui', color: '#777' }, pg).textContent = 'Pick an hour';
-  const box = el('', { position: 'absolute', left: '40px', right: '40px', top: cy - R * V.visibleRows / 2 + 'px', height: R * V.visibleRows + 'px', overflow: 'hidden', perspective: V.cameraDistanceDp + 'px', background: '#fff', borderRadius: '20px' }, pg);
+  el('', { position: 'absolute', top: '16px', left: 0, right: 0, textAlign: 'center', font: '700 12px system-ui', letterSpacing: '.14em', color: '#555' }, pg).textContent = 'PICK AN HOUR';
+  const box = el('', { position: 'absolute', left: '110px', right: '110px', top: cy - R * V.visibleRows / 2 + 'px', height: R * V.visibleRows + 'px', overflow: 'hidden', perspective: V.cameraDistanceDp + 'px', background: '#fff', borderRadius: '20px' }, pg);
   el('', { position: 'absolute', left: '8px', right: '8px', top: R * Math.floor(V.visibleRows / 2) + 'px', height: R + 'px', borderRadius: V.selectionCornerDp + 'px', background: '#0001' }, box);
   const ang = V.rowAngleDeg * Math.PI / 180, radius = R / ang;
   const items = [];
@@ -367,7 +368,7 @@ scenes['20-picker-wheel'] = () => {
     r.addEventListener('click', () => setTarget(i / (N - 1)));
     items.push(r);
   }
-  const out = el('', { position: 'absolute', top: cy + R * V.visibleRows / 2 + 30 + 'px', left: 0, right: 0, textAlign: 'center', font: '600 17px system-ui', color: '#222' }, pg);
+  const out = el('', { position: 'absolute', top: cy + R * V.visibleRows / 2 + 12 + 'px', left: 0, right: 0, textAlign: 'center', font: '600 15px system-ui', color: '#222' }, pg);
   let p0 = 0; const span = R * (N - 1);
   drag(box, () => { p0 = sp.x; }, (dx, dy) => { sp.manual = true; sp.x = clamp(p0 - dy / span); sp.v = 0; },
     (vx, vy) => { const proj = sp.x * (N - 1) - vy / R * V.flingProjectionMs / 1000; const t = clamp(Math.round(proj) / (N - 1)); setTarget(t, -vy / span); });
@@ -454,8 +455,8 @@ scenes['17-banner-notification'] = () => {
 
   const update = scenes[SPEC.id]();
   // status bar + island on top
-  el('', { position: 'absolute', top: '14px', left: '50%', width: '118px', height: '34px', marginLeft: '-59px', borderRadius: '20px', background: '#000', zIndex: 50, pointerEvents: 'none' }, phone);
-  el('', { position: 'absolute', top: '20px', left: '34px', font: '600 15px system-ui', color: '#111', zIndex: 51, pointerEvents: 'none' }, phone).textContent = '9:41';
+  if (!BARE) el('', { position: 'absolute', top: '14px', left: '50%', width: '118px', height: '34px', marginLeft: '-59px', borderRadius: '20px', background: '#000', zIndex: 50, pointerEvents: 'none' }, phone);
+  if (!BARE) el('', { position: 'absolute', top: '20px', left: '34px', font: '600 15px system-ui', color: '#111', zIndex: 51, pointerEvents: 'none' }, phone).textContent = '9:41';
 
   // ---------- loop + controls ----------
   const scrub = $('#scrub'), out = $('#readout'); let last = performance.now(), scrubbing = false;

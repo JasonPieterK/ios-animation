@@ -4,28 +4,30 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 </head><body>
-<header class="top"><a class="logo" href="../index.html">iOS <b>Motion</b> Library</a><span class="sp"></span>
-<span class="pnav">%%NAV%%</span><a class="l" href="../index.html">All components</a><a class="l" href="%%REPO%%" target="_blank" rel="noopener">GitHub</a></header>
-<div class="wrap">
+<header class="top"><a class="logo" href="../index.html"><i><b></b><b></b><b></b></i>Motion Library</a><span class="sp"></span>
+<span class="pnav">%%NAV%%</span><a class="l" href="../index.html#%%GSLUG%%">All %%CAT%%</a><a class="l" href="%%REPO%%" target="_blank" rel="noopener">GitHub</a></header>
+<div class="wrap" id="wrap">
  <div class="stagecol"><div id="phone"></div>
-  <div class="ctl"><button class="btn" id="toggle">Open</button><button class="btn" id="replay">Replay</button><label><input type="checkbox" id="slow"> slow-mo</label><input type="range" id="scrub" min="0" max="1" step="0.001" value="0"><span id="readout" style="font-size:12px;color:#555"></span></div></div>
+  <div class="ctl"><button class="btn" id="toggle" type="button">Open</button><button class="btn" id="replay" type="button">Replay</button><label><input type="checkbox" id="slow"> slow-mo</label><input type="range" id="scrub" min="0" max="1" step="0.001" value="0" aria-label="Scrub"><span id="readout"></span></div></div>
  <div>
-  <div class="crumb"><a href="../index.html">Library</a> / %%CAT%% / %%CODE%%</div>
+  <div class="crumb"><a href="../index.html">Library</a><span>&rsaquo;</span>%%MARK%%<a href="../index.html#%%GSLUG%%">%%CAT%%</a><span>&rsaquo;</span><span>%%CODE%%</span></div>
+  <p class="big-code">%%CODE%%<small>formerly %%ALIAS%%</small></p>
   <h1 class="t">%%NAME%%</h1><p class="lede">%%SUMMARY%%</p>
-  <p>%%BADGE%% <span style="color:var(--mut);font-size:14px">Try it: %%TRIGGER%%</span></p>
+  <p>%%BADGE%% <span class="trig">Try it: %%TRIGGER%%</span></p>
   <div class="bar">
-   <button class="btn pri" id="copyCode">Copy code</button>
-   <button class="btn ai" id="copyAI">Copy for AI agents</button>
-   <button class="btn" id="copyAll">Copy all files</button>
-   <span class="sp"></span><a class="btn" id="gh" target="_blank" rel="noopener" href="#">View on GitHub</a>
+   <button class="btn pri" id="copyCode" type="button">Copy code</button>
+   <button class="btn ai" id="copyAI" type="button">Copy for AI agents</button>
+   <button class="btn" id="copyAll" type="button">Copy all files</button>
+   <a class="btn" id="gh" target="_blank" rel="noopener" href="#">View on GitHub</a>
   </div>
-  <div class="tabs" id="tabs"><button class="tab on" data-t="android">Android · Compose</button><button class="tab" data-t="expo">Expo · React Native</button><button class="tab" data-t="spec">Spec</button><button class="tab" data-t="tune">Tune &amp; prompt</button></div>
+  <div class="tabs" id="tabs" role="tablist"><button class="tab on" data-t="android" type="button">Android · Compose</button><button class="tab" data-t="expo" type="button">Expo · React Native</button><button class="tab" data-t="spec" type="button">Spec</button><button class="tab" data-t="tune" type="button">Tune &amp; prompt</button></div>
   <div class="panel on" id="p-code"><div class="files" id="files"></div><pre class="code"><code id="codeEl"></code></pre></div>
   <div class="panel" id="p-spec"><div class="md">%%SPECHTML%%</div></div>
   <div class="panel" id="p-tune">
-   <div class="box"><h4>Prompt for your agent</h4><pre id="prompt" style="white-space:pre-wrap;margin:0 0 8px">%%PROMPTLINE%%</pre><button class="btn" id="copyprompt">Copy prompt</button></div>
-   <div class="box"><h4>Tune values (live in the phone)</h4><div id="params"></div><button class="btn" id="copy" style="margin-top:8px">Copy values JSON</button></div>
+   <div class="box"><h4>Prompt for your agent</h4><pre id="prompt" style="white-space:pre-wrap;margin:0 0 10px;font-size:13px">%%PROMPTLINE%%</pre><button class="btn" id="copyprompt" type="button">Copy prompt</button></div>
+   <div class="box"><h4>Tune values (live in the preview)</h4><div id="params"></div><button class="btn" id="copy" type="button" style="margin-top:10px">Copy values JSON</button></div>
   </div>
+  <p class="keys"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> prev / next in %%CAT%% &nbsp; <kbd>/</kbd> search</p>
  </div>
 </div>
 <div class="foot">Motion only. No Apple code, SF Symbols, fonts or logos. <span id="estnote"></span></div>
@@ -52,6 +54,8 @@
  function setTab(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   $('#p-code').classList.toggle('on',t==='android'||t==='expo');$('#p-spec').classList.toggle('on',t==='spec');$('#p-tune').classList.toggle('on',t==='tune');
   if(t==='android'||t==='expo'){platform=t;idx=0;history.replaceState(null,'',t==='expo'?'#expo':'#android');renderCode()}}
+ document.getElementById('wrap').classList.toggle('bare',D.stage==='bare');
+ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='/'){e.preventDefault();location.href='../index.html#search'}else if(e.key==='ArrowLeft'&&D.prev)location.href=D.prev+'.html';else if(e.key==='ArrowRight'&&D.next)location.href=D.next+'.html'});
  $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)setTab(b.dataset.t)};
  $('#files').onclick=e=>{const b=e.target.closest('.file');if(b){idx=+b.dataset.i;renderCode()}};
  $('#copyCode').onclick=e=>copy(cur().code,e.currentTarget);
