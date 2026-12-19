@@ -1,5 +1,4 @@
 :root{--red:#E63222;--blue:#1F3FA8;--yellow:#F6C400;--black:#111111;--paper:#F2EDE1;--white:#FFFFFF;--mut:#4a463d;--shc:#111;--stage:#E7E0CF;--code:#0d0d0d;--acc-t:#fff;--f:"Futura","Century Gothic","Avenir Next","Helvetica Neue",Arial,sans-serif;--m:ui-monospace,Menlo,monospace;--sh:6px 6px 0 var(--shc);--ease:cubic-bezier(.2,.8,.2,1)}
-html[data-theme=dark]{--black:#EDE8DB;--paper:#121212;--white:#1d1d1d;--mut:#b4ae9f;--shc:#000;--stage:#101010;--code:#0a0a0a;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--black);font:16px/1.5 var(--f);font-weight:500}
 a{color:inherit;text-decoration:none}code,pre{font-family:var(--m)}
@@ -113,16 +112,6 @@ pre.code{margin:0;background:var(--code);color:#eee;border:3px solid var(--black
 
 .logo .mark{display:block;width:30px;height:30px}
 
-/* theme toggle + dark tweaks */
-.tt{display:inline-flex;align-items:center;justify-content:center;width:38px;height:34px;border:3px solid var(--black);background:var(--white);cursor:pointer;box-shadow:3px 3px 0 var(--shc);padding:0;color:var(--black)}
-.tt:hover{background:var(--yellow);color:#111}.tt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shc)}
-.tt svg{width:18px;height:18px}.tt .sun{display:none}html[data-theme=dark] .tt .sun{display:block}html[data-theme=dark] .tt .moon{display:none}
-html[data-theme=dark] .btn.pri,html[data-theme=dark] .btn.ai{color:#fff}
-html[data-theme=dark] .btn:hover,html[data-theme=dark] .cp,html[data-theme=dark] .sd.on,html[data-theme=dark] .chip.on{color:#111}
-html[data-theme=dark] .sd.on i,html[data-theme=dark] .rc b{color:#fff}
-html[data-theme=dark] .hero{background:var(--paper)}html[data-theme=dark] .hero h1 span{color:var(--red)}
-html[data-theme=dark] .stagecol{background:#1a1a1a}html[data-theme=dark] .wrap.bare .stagecol{background:#16224d}
-html[data-theme=dark] .md th{color:#111}
 .card .m b.nm{font-size:22px;line-height:1.1;margin:6px 0 4px;font-weight:800;letter-spacing:-.01em}
 .card .m p.ds{margin:0;font-size:13px;font-weight:500;color:var(--mut);line-height:1.35}
 html{background:var(--paper)}

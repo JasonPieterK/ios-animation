@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { BackHandler, Pressable, StyleSheet, View, type LayoutChangeEvent } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { calmTiming, useReducedMotion } from "../../reducedMotion";
 import { springFromRatio } from "../../springFromRatio";
@@ -34,7 +34,7 @@ export function DrawerItem({ index, children }: { index: number; children: React
     if (open) {
       const delay = index === 0 ? values.headerDelayMs : values.itemStartDelayMs + values.itemStaggerMs * (index - 1);
       v.value = reduced ? withTiming(1, calmTiming) : withDelay(delay, withSpring(1, itemSpring));
-    } else v.value = withTiming(0, { duration: values.closeItemFadeMs });
+    } else v.value = withTiming(0, { duration: values.closeItemFadeMs, easing: Easing.out(Easing.quad) });
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   const style = useAnimatedStyle(() => ({
     opacity: Math.min(1, Math.max(0, v.value)),

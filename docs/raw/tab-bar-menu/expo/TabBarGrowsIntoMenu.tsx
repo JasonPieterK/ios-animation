@@ -2,7 +2,7 @@
 import React, { useEffect } from "react";
 import { BackHandler, Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
-  interpolate, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming, type SharedValue,
+  Easing, interpolate, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming, type SharedValue,
 } from "react-native-reanimated";
 import { calmTiming, useReducedMotion } from "../../reducedMotion";
 import { springFromRatio } from "../../springFromRatio";
@@ -24,11 +24,11 @@ export function useTabBarGrowsIntoMenu(rowCount = 4) {
       return;
     }
     progress.value = withSpring(1, spring);
-    rows.forEach((r, i) => (r.value = withDelay(values.itemsStartMs + i * values.itemStaggerMs, withTiming(1, { duration: values.itemFadeMs }))));
+    rows.forEach((r, i) => (r.value = withDelay(values.itemsStartMs + i * values.itemStaggerMs, withTiming(1, { duration: values.itemFadeMs, easing: Easing.out(Easing.quad) }))));
   };
   const close = () => {
     setOpen(false);
-    rows.forEach((r) => (r.value = withTiming(0, { duration: 60 }))); // close timing not in the clip
+    rows.forEach((r) => (r.value = withTiming(0, { duration: 60, easing: Easing.out(Easing.quad) }))); // close timing not in the clip
     progress.value = reduced ? withTiming(0, calmTiming) : withSpring(0, spring);
   };
   useEffect(() => {

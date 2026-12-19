@@ -52,7 +52,7 @@ export function ContextMenuMorph({
     } else {
       p.value = withTiming(
         0,
-        reduced ? calmTiming : { duration: values.closeTweenMs, easing: Easing.in(Easing.quad) },
+        reduced ? calmTiming : { duration: values.closeTweenMs, easing: Easing.out(Easing.quad) },
         (done) => done && runOnJS(setMounted)(false),
       );
     }

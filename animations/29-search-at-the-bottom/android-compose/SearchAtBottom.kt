@@ -2,6 +2,7 @@ package com.example.ios.search // REPLACE_ME
 
 import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -157,7 +158,7 @@ private fun ResultRow(r: SearchResult, orderFromField: Int, color: Color, onClic
     val rise = remember { Animatable(1f) }       // 1 = 20 dp low, 0 = in place
     LaunchedEffect(Unit) {
         delay(orderFromField.toLong() * s.rowStaggerMs)
-        launch { alpha.animateTo(1f, tween(s.rowFadeMs)) }
+        launch { alpha.animateTo(1f, tween(s.rowFadeMs, easing = LinearOutSlowInEasing)) }
         rise.animateTo(0f, tween(s.rowRiseMs, easing = CubicBezierEasing(0f, 0f, 0.2f, 1f)))
     }
     val density = LocalDensity.current

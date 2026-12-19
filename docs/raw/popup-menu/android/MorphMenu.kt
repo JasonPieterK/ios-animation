@@ -1,5 +1,6 @@
 package com.example.ios.contextmenu // REPLACE_ME
 
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -37,7 +38,7 @@ fun MorphMenu(
     val p = remember { Animatable(0f) }
     LaunchedEffect(visible) {
         if (visible) p.animateTo(1f, spring(dampingRatio = 1f, stiffness = 520f))
-        else p.animateTo(0f, tween(180, easing = FastOutLinearInEasing))
+        else p.animateTo(0f, tween(180, easing = LinearOutSlowInEasing))
     }
     if (p.value <= 0.001f && !visible) return
 

@@ -2,6 +2,7 @@ package com.example.ios.tabbar // REPLACE_ME
 
 import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -69,7 +70,7 @@ class TabBarGrowsIntoMenuState(private val rows: Int = 4) {
         isOpen = true
         val s = TabBarGrowsIntoMenuSpec
         items.forEachIndexed { i, a ->
-            launch { delay(s.itemsStartMs + i * s.itemStaggerMs); if (isOpen) a.animateTo(1f, tween(s.itemFadeMs)) }
+            launch { delay(s.itemsStartMs + i * s.itemStaggerMs); if (isOpen) a.animateTo(1f, tween(s.itemFadeMs, easing = LinearOutSlowInEasing)) }
         }
         progress.animateTo(1f, spring(s.damping, s.stiffness))
     } }
@@ -77,7 +78,7 @@ class TabBarGrowsIntoMenuState(private val rows: Int = 4) {
     suspend fun close() { coroutineScope {
         if (!isOpen) return@coroutineScope
         isOpen = false
-        items.forEach { a -> launch { a.animateTo(0f, tween(60)) } }   // close timing not in the clip: rows leave fast
+        items.forEach { a -> launch { a.animateTo(0f, tween(60, easing = LinearOutSlowInEasing)) } }   // close timing not in the clip: rows leave fast
         progress.animateTo(0f, spring(TabBarGrowsIntoMenuSpec.damping, TabBarGrowsIntoMenuSpec.stiffness))
     } }
 }

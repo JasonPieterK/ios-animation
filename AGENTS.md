@@ -10,6 +10,7 @@ The user names an animation by **name**: "Floating sheet", "Sidebar", "Pop-up me
 4. Copy `animations/<folder>/android-compose/*.kt` into the app, fix the `// REPLACE_ME` package line, adapt to the app's theme.
 5. Copy MOTION only. Never copy colors, fonts, icons or text from `frames/`.
 6. One progress value drives all parts. Springs, not fixed tweens, except where the spec says tween.
+   **Ease-out only.** Timed tweens use ease-out (`LinearOutSlowInEasing`, `Easing.out`). No linear or ease-in, except a looping spinner.
    **No wiggle.** Every spring is critically damped (`dampingRatio >= 1`). No overshoot, bounce or settle. `python3 tools/check.py` fails the build otherwise.
 7. Must be interruptible, draggable where the spec says so, and respond to the back button.
 8. Animate with `graphicsLayer` (no recomposition or layout per frame).
