@@ -15,7 +15,7 @@
   // ---------- motion core ----------
   const sp = { x: 0, v: 0, t: 0, manual: false };
   let tween = null, slowOn = false;
-  const springOf = () => V.spring || V.openSpring || { dampingRatio: 1, stiffness: 400 };
+  const springOf = () => (sp.t === 0 && V.closeSpring) || V.spring || V.openSpring || { dampingRatio: 1, stiffness: 400 };
   function step(dt) {
     const s = springOf(), c = 2 * s.dampingRatio * Math.sqrt(s.stiffness), n = Math.max(1, Math.ceil(dt / 0.004)), h = dt / n;
     for (let i = 0; i < n; i++) { sp.v += (-s.stiffness * (sp.x - sp.t) - c * sp.v) * h; sp.x += sp.v * h; }

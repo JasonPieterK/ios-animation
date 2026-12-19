@@ -8,6 +8,7 @@ import { springFromRatio } from "../../springFromRatio";
 import { values } from "./values";
 
 const pageSpring = springFromRatio(values.spring.dampingRatio, values.spring.stiffness);
+const closeSpring = springFromRatio(values.closeSpring.dampingRatio, values.closeSpring.stiffness);
 const itemSpring = springFromRatio(values.itemSpring.dampingRatio, values.itemSpring.stiffness);
 
 export type PushOverDrawerProps = {
@@ -51,7 +52,7 @@ export function PushOverDrawer({ open, onOpenChange, drawer, children, drawerCol
 
   const animateTo = (to: number, velocity = 0) => {
     "worklet";
-    progress.value = reduced ? withTiming(to, calmTiming) : withSpring(to, { ...pageSpring, velocity });
+    progress.value = reduced ? withTiming(to, calmTiming) : withSpring(to, { ...(to === 0 ? closeSpring : pageSpring), velocity });
   };
   useEffect(() => { animateTo(open ? 1 : 0); }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {

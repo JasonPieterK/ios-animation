@@ -34,6 +34,8 @@ object PushOverDrawerSpec {
     const val shadowDp = 24f                 // elevation shadow (Compose shadows are weaker than the measured blur)
     const val damping = 0.62f                // visible overshoot of about 9%
     const val stiffness = 90f
+    const val closeDamping = 0.5f            // closing swings past rest: a visible wiggle
+    const val closeStiffness = 120f
     const val itemDamping = 0.7f
     const val itemStiffness = 500f
     const val itemSlideDp = 40f
@@ -72,12 +74,13 @@ fun PushOverDrawer(
     val releaseVelocity = remember { floatArrayOf(0f) } // progress per second handed from a drag release to the spring
     val density = LocalDensity.current
     val pageSpring = spring<Float>(dampingRatio = s.damping, stiffness = s.stiffness)
+    val closeSpring = spring<Float>(dampingRatio = s.closeDamping, stiffness = s.closeStiffness)
     val itemSpring = spring<Float>(dampingRatio = s.itemDamping, stiffness = s.itemStiffness)
 
     // Interruptible: a new target continues from the current value and velocity.
     LaunchedEffect(open) {
         coroutineScope {
-            launch { p.animateTo(if (open) 1f else 0f, pageSpring, initialVelocity = releaseVelocity[0]); releaseVelocity[0] = 0f }
+            launch { p.animateTo(if (open) 1f else 0f, if (open) pageSpring else closeSpring, initialVelocity = releaseVelocity[0]); releaseVelocity[0] = 0f }
             items.forEachIndexed { i, a ->
                 launch {
                     if (open) {
@@ -108,7 +111,7 @@ fun PushOverDrawer(
             val close = velocityPxPerSec < -flingDp || (p.value < s.dismissFraction && velocityPxPerSec < flingDp)
             val v = velocityPxPerSec / travel
             if (close == open) { releaseVelocity[0] = v; onOpenChange(!close) } // state flips: the effect above plays the spring
-            else scope.launch { p.animateTo(if (close) 0f else 1f, pageSpring, initialVelocity = v) } // snap back to the same state
+            else scope.launch { p.animateTo(if (close) 0f else 1f, if (close) closeSpring else pageSpring, initialVelocity = v) } // snap back to the same state
         }
         val drag = rememberDraggableState { dx -> scope.launch { p.snapTo((p.value + dx / travel).coerceIn(0f, 1.1f)) } }
 
