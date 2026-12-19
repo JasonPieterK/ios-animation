@@ -15,12 +15,20 @@ Tell your agent the **code**. Example: *"Build OVL-01 on the chat top bar."* Age
 | `NAV-04` | Large Title · Collapse | `12-large-title-collapse` | Inbox or mail list screen. |
 | `NAV-05` | Tab Bar · Selection | `18-tab-bar-selection` | Main app shell: Home, Search, Library, Profile. |
 | `NAV-06` | Navigation · Swipe Back Anywhere | `23-swipe-back-anywhere` | Any pushed detail screen: list to detail, feed to post, settings sub-pages. |
+| `NAV-07` | Navigation · Push-Over Drawer | `30-push-over-drawer` | Main navigation of a media, notes or mail app where the profile sits at the top of the menu. |
+| `NAV-08` | Navigation · Hero Title Collapse | `31-hero-title-collapse` | Place, trail or destination detail pages with a hero photo. |
 | `TAB-01` | Tab Bar · Shrinks On Scroll | `22-tab-bar-shrink-on-scroll` | Travel or listing app: Explore, Saved, Trips, You with a search button. |
+| `TAB-02` | Tab Bar · Floating Pill | `24-tab-bar-floating-pill` | Music or media app: Home, Search, Library, Radio. |
+| `TAB-03` | Tab Bar · Grows Into Menu | `25-tab-bar-grows-into-menu` | Recipe, notes or finance app: a create menu that comes out of the bottom bar. |
+| `TAB-04` | Tab Bar · Swipe Between Tabs | `26-tab-bar-swipe-between-tabs` | Coffee, plants or shop app: 4 sections, each a full page of cards. |
+| `TAB-05` | Tab Bar · Animated Icons | `27-tab-bar-animated-icons` | Plant, habit or weather app: each tab icon reacts in its own way (leaf grows, drop falls). |
+| `TAB-06` | Tab Bar · Hold For Shortcuts | `28-tab-bar-hold-for-shortcuts` | Smart-home or settings app: hold Scenes to pick a scene. |
 | `OVL-01` | Context Menu · Morph | `03-context-menu-morph` | Chat or session screen: the '...' button in the top bar (Pin, Rename, Share, Archive). |
 | `OVL-02` | Alert · Dialog | `15-alert-dialog` | Confirm delete of a chat or project. |
 | `OVL-03` | Action · Sheet | `16-action-sheet` | Message long-press options (Copy, Share, Delete). |
 | `OVL-04` | Banner · Notification | `17-banner-notification` | New message while in another screen. |
 | `SRC-01` | Search Bar · Expand | `07-search-bar-expand` | Sessions or chat list: search plus 'New session' pill at the bottom. |
+| `SRC-02` | Search · At The Bottom | `29-search-at-the-bottom` | Travel or stays app: search bar at the bottom of the home feed. |
 | `CTL-01` | Toggle Switch · Thumb Slide | `09-toggle-switch` | Settings rows: notifications, sync, dark mode. |
 | `CTL-02` | Segmented Control · Sliding Pill | `10-segmented-control` | Filter row above a list: All / Unread / Starred. |
 | `CTL-03` | Picker · Wheel | `20-picker-wheel` | Time or duration picker in a reminder sheet. |
@@ -249,6 +257,49 @@ SwipeBackAnywhere(open, onBack = { open = false },
     detail = { LessonDetail() })
 ```
 
+## NAV-07 · Navigation · Push-Over Drawer
+
+**Where to put it**
+- Main navigation of a media, notes or mail app where the profile sits at the top of the menu.
+- Account or workspace switcher that keeps a peek of the current screen.
+- Any hamburger menu that should feel like pushing the page away, not sliding over it.
+
+**Prompt to copy**
+> Build NAV-07 (Navigation · Push-Over Drawer) as the main menu of the Home screen. The hamburger button opens it, the visible strip of the page closes it.
+
+**Wiring**
+```kotlin
+var open by remember { mutableStateOf(false) }
+PushOverDrawer(open, onOpenChange = { open = it },
+    drawer = { item ->
+        ProfileHeader(Modifier.then(item(0)))
+        listOf("Home", "Library", "Downloads").forEachIndexed { i, t -> MenuRow(t, Modifier.then(item(i + 1))) }
+    }) {
+    HomeScreen(onMenuClick = { open = true })
+}
+```
+
+## NAV-08 · Navigation · Hero Title Collapse
+
+**Where to put it**
+- Place, trail or destination detail pages with a hero photo.
+- Playlist, album or profile pages with a cover block above a list.
+- Product category pages with a banner above the items.
+
+**Prompt to copy**
+> Build NAV-08 (Navigation · Hero Title Collapse) for the Trail Region screen: big title and subtitle over a hero image, list below. The title shrinks into the top bar while the list scrolls.
+
+**Wiring**
+```kotlin
+HeroTitleCollapse(
+    title = "Dolomites", subtitle = "ITALY · 24 TRAILS",
+    navigationIcon = { BackButton() }, actionIcon = { ShareButton() },
+    hero = { TrailHeroImage() },
+) {
+    trails.forEach { TrailCard(it) }
+}
+```
+
 ## TAB-01 · Tab Bar · Shrinks On Scroll
 
 **Where to put it**
@@ -272,6 +323,117 @@ Box(Modifier.fillMaxSize()) {
         selected = sel, onSelect = { sel = it }, state = state,
         modifier = Modifier.align(Alignment.BottomCenter),
     )
+}
+```
+
+## TAB-02 · Tab Bar · Floating Pill
+
+**Where to put it**
+- Music or media app: Home, Search, Library, Radio.
+- Any main screen with 3 to 5 bottom tabs over a scrolling list.
+- Retail or booking app where the tab bar floats over content.
+
+**Prompt to copy**
+> Build TAB-02 (Tab Bar · Floating Pill) as the main bottom navigation. When a tab is tapped the highlight lens stretches to it like elastic: the leading edge overshoots, the trailing edge follows 100 ms later.
+
+**Wiring**
+```kotlin
+var sel by remember { mutableIntStateOf(0) }
+Box(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize()) { /* items */ }
+    TabBarFloatingPill(
+        labels = listOf("Home", "Search", "Library", "Radio"),
+        selected = sel, onSelect = { sel = it },
+        modifier = Modifier.align(Alignment.BottomCenter),
+    )
+}
+```
+
+## TAB-03 · Tab Bar · Grows Into Menu
+
+**Where to put it**
+- Recipe, notes or finance app: a create menu that comes out of the bottom bar.
+- Any app whose bottom bar has one primary add button.
+- Quick-actions menu that should feel attached to the bar.
+
+**Prompt to copy**
+> Build TAB-03 (Tab Bar · Grows Into Menu) on the bottom bar. Tapping the round add button makes the bar grow upward into a menu panel with a springy overshoot; tabs fade out, the page blurs and dims, menu rows fade in one by one.
+
+**Wiring**
+```kotlin
+val state = rememberTabBarGrowsIntoMenuState()
+Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().menuBackdrop(state)) { /* page */ }
+    TabBarGrowsIntoMenu(
+        state = state,
+        tabs = { i -> /* icon i */ }, tabCount = 4,
+        items = listOf("New list", "Scan", "Add recipe", "Plan week"),
+        onItem = { /* ... */ state.close() },
+        modifier = Modifier.align(Alignment.BottomCenter),
+    )
+}
+```
+
+## TAB-04 · Tab Bar · Swipe Between Tabs
+
+**Where to put it**
+- Coffee, plants or shop app: 4 sections, each a full page of cards.
+- Media app: Songs, Albums, Artists, Playlists.
+- Any app with 3-5 peer sections where swiping feels natural.
+
+**Prompt to copy**
+> Build TAB-04 (Tab Bar · Swipe Between Tabs) as the main screen. Pages swipe sideways and the floating bar's capsule follows the swipe.
+
+**Wiring**
+```kotlin
+val pager = rememberPagerState { 4 }
+TabBarSwipeTabs(
+    labels = listOf("Beans", "Brew", "Cafes", "Bag"),
+    state = pager,
+) { index -> ScreenFor(index) }
+```
+
+## TAB-05 · Tab Bar · Animated Icons
+
+**Where to put it**
+- Plant, habit or weather app: each tab icon reacts in its own way (leaf grows, drop falls).
+- Playful consumer app with 4-5 tabs.
+- Any bottom bar where the tap needs a small reward.
+
+**Prompt to copy**
+> Build TAB-05 (Tab Bar · Animated Icons) as the bottom bar. Each tab icon plays a short one-shot animation when tapped.
+
+**Wiring**
+```kotlin
+var sel by remember { mutableIntStateOf(0) }
+TabBarAnimatedIcons(
+    labels = listOf("Plants", "Water", "Schedule", "Profile"),
+    selected = sel, onSelect = { sel = it },
+    modifier = Modifier.align(Alignment.BottomCenter),
+)
+```
+
+## TAB-06 · Tab Bar · Hold For Shortcuts
+
+**Where to put it**
+- Smart-home or settings app: hold Scenes to pick a scene.
+- Social or media app: hold Compose or Library for new post, upload, playlist shortcuts.
+- Shopping app: hold Orders or Cart for recent orders, track, reorder.
+- Any bottom tab bar where a tab has 3-5 quick actions.
+
+**Prompt to copy**
+> Build TAB-06 (Tab Bar · Hold For Shortcuts) on the main bottom tab bar. Long-pressing the Scenes tab fills a ring, blurs and dims the page and pops a shortcut card above the tab.
+
+**Wiring**
+```kotlin
+var sel by remember { mutableIntStateOf(0) }
+TabBarHoldShortcuts(
+    tabs = listOf("Home", "Rooms", "Scenes", "Climate"),
+    selected = sel, onSelect = { sel = it },
+    shortcuts = { tab -> if (tab == 2) listOf(ShortcutItem("Good morning", "Blinds up"), ShortcutItem("Movie night", "Dim lights")) else emptyList() },
+    onShortcut = { tab, index -> /* run it */ },
+) {
+    /* page content: blurred and dimmed while the card is open */
 }
 ```
 
@@ -370,6 +532,29 @@ Column(Modifier.fillMaxSize()) {
     ExpandingSearchBar(expanded, { expanded = it }, query, { query = it }) {
         Button(onClick = { /* new session */ }) { Text("New session") }
     }
+}
+```
+
+## SRC-02 · Search · At The Bottom
+
+**Where to put it**
+- Travel or stays app: search bar at the bottom of the home feed.
+- Maps or places app: place search within thumb reach.
+- Music or podcast app: quick find above the keyboard.
+- Any large-phone app where the top search bar is hard to reach.
+
+**Prompt to copy**
+> Build SRC-02 (Search · At The Bottom) as the home screen's search. The field floats near the bottom, rides on the keyboard, blurs the page, and shows up to three result rows above it as the user types.
+
+**Wiring**
+```kotlin
+var query by remember { mutableStateOf("") }
+SearchAtBottom(
+    query = query, onQueryChange = { query = it },
+    results = places.filter { it.name.contains(query, true) }.take(3).map { SearchResult(it.id, it.name, it.detail) },
+    onResult = { /* open it */ },
+) {
+    /* page content: blurred and dimmed while the keyboard is up */
 }
 ```
 

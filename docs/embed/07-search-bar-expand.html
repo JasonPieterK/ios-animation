@@ -37,7 +37,7 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="17-banner-notification.html">‹ OVL-04</a><span class=mid>SRC-01 · 17 of 23 · ← → keys</span><a class=next href="09-toggle-switch.html">CTL-01 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="17-banner-notification.html">‹ OVL-04</a><span class=mid>SRC-01 · 24 of 31 · ← → keys</span><a class=next href="29-search-at-the-bottom.html">SRC-02 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
 <div class=codeline><span class=mark id=mark></span><span class=chip>SRC-01</span></div><h1>Search Bar · Expand</h1><p>The bottom bar has a round search button and a pill action. Tapping search grows the button into a full-width field, adds an X button, pushes the pill out, and rides up on the keyboard. Close reverses.</p>
@@ -48,5 +48,5 @@ body.mini:not(.bare){padding:14px!important}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build SRC-01 (Search Bar · Expand) at the bottom of the Sessions list, with a &#x27;New session&#x27; pill as the action.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/07-search-bar-expand/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "SRC-01", "id": "07-search-bar-expand", "name": "Search Bar \u00b7 Expand", "stage": "phone", "values": {"circleDp": 44, "gapDp": 8, "spring": {"dampingRatio": 0.9, "stiffness": 420}, "pillSlideDp": 24, "fieldTextFadeStart": 0.3, "pillFadeStart": 0.3, "xStartScale": 0.6}}</script><script src=../preview.js?v=3ae2bac5></script>
+<script>window.SPEC={"code": "SRC-01", "id": "07-search-bar-expand", "name": "Search Bar \u00b7 Expand", "stage": "phone", "values": {"circleDp": 44, "gapDp": 8, "spring": {"dampingRatio": 0.9, "stiffness": 420}, "pillSlideDp": 24, "fieldTextFadeStart": 0.3, "pillFadeStart": 0.3, "xStartScale": 0.6}}</script><script src=../preview.js?v=e1b73f18></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

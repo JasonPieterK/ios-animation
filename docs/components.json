@@ -171,6 +171,36 @@
     "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/23-swipe-back-anywhere/spec.json",
     "android": "https://jasonpieterk.github.io/ios-animation/raw/23-swipe-back-anywhere/android/",
     "expo": "https://jasonpieterk.github.io/ios-animation/raw/23-swipe-back-anywhere/expo/"
+   },
+   {
+    "code": "NAV-07",
+    "alias": "NAV-07",
+    "group": "Navigation",
+    "stage": "phone",
+    "folder": "30-push-over-drawer",
+    "name": "Navigation \u00b7 Push-Over Drawer",
+    "summary": "Tap the menu button and the whole screen is pushed over to the right and turned slightly away, like a card seen in perspective. About 33% of it stays visible on the right, shrunk to 87%, with large rounded corners and a soft shadow. A drawer menu is revealed behind it. The card springs out with a visible overshoot (about 9% past its rest position) and settles in about 0.8 s. The drawer rows then fade in and slide in from the left one after another, about 53 ms apart. No dimming, no parallax on the drawer.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/30-push-over-drawer.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/30-push-over-drawer/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/30-push-over-drawer/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/30-push-over-drawer/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/30-push-over-drawer/expo/"
+   },
+   {
+    "code": "NAV-08",
+    "alias": "NAV-08",
+    "group": "Navigation",
+    "stage": "phone",
+    "folder": "31-hero-title-collapse",
+    "name": "Navigation \u00b7 Hero Title Collapse",
+    "summary": "A big left-aligned title sits above a rounded hero image at the top of a scrolling list. As the list scrolls up, the title does not just scroll away: it shrinks to 37% and glides into the centre of the top bar, where it stays pinned. Title size, position and the move are tied to the scroll distance (146 dp) with a smoothstep curve. The hero and the list scroll 1:1 and slide under a frosted top bar, so only a thin strip of the hero is left under the bar at the end. The subtitle scrolls away under the bar. Differs from NAV-04: a hero image sits under the title, the title moves to the bar instead of fading, and the bar is always frosted.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/31-hero-title-collapse.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/31-hero-title-collapse/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/31-hero-title-collapse/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/31-hero-title-collapse/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/31-hero-title-collapse/expo/"
    }
   ]
  },
@@ -191,6 +221,81 @@
     "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/22-tab-bar-shrink-on-scroll/spec.json",
     "android": "https://jasonpieterk.github.io/ios-animation/raw/22-tab-bar-shrink-on-scroll/android/",
     "expo": "https://jasonpieterk.github.io/ios-animation/raw/22-tab-bar-shrink-on-scroll/expo/"
+   },
+   {
+    "code": "TAB-02",
+    "alias": "TAB-02",
+    "group": "Tab Bars",
+    "stage": "phone",
+    "folder": "24-tab-bar-floating-pill",
+    "name": "Tab Bar \u00b7 Floating Pill",
+    "summary": "A wide floating pill holds 4 tabs. The selected tab sits in a round highlight lens. Tapping another tab stretches the lens like elastic: the edge facing the new tab runs ahead and overshoots a little, the other edge follows about 100 ms later, so the lens is longest in the middle of the move and then shrinks back to a circle on the new tab. The pill itself never moves.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/24-tab-bar-floating-pill.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/24-tab-bar-floating-pill/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/24-tab-bar-floating-pill/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/24-tab-bar-floating-pill/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/24-tab-bar-floating-pill/expo/"
+   },
+   {
+    "code": "TAB-03",
+    "alias": "TAB-03",
+    "group": "Tab Bars",
+    "stage": "phone",
+    "folder": "25-tab-bar-grows-into-menu",
+    "name": "Tab Bar \u00b7 Grows Into Menu",
+    "summary": "A floating bar holds 4 tabs and a round action button at its right end. Tapping the action button makes the bar itself grow upward into a menu panel (bottom edge fixed, a little wider, same corner radius) with a springy overshoot. The tabs fade out first, the page behind blurs and dims, the action button turns its plus into a cross, and the menu rows fade in one after another. Closing is the reverse (not shown in the clip).",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/25-tab-bar-grows-into-menu.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/25-tab-bar-grows-into-menu/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/25-tab-bar-grows-into-menu/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/25-tab-bar-grows-into-menu/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/25-tab-bar-grows-into-menu/expo/"
+   },
+   {
+    "code": "TAB-04",
+    "alias": "TAB-04",
+    "group": "Tab Bars",
+    "stage": "phone",
+    "folder": "26-tab-bar-swipe-between-tabs",
+    "name": "Tab Bar \u00b7 Swipe Between Tabs",
+    "summary": "Full-width pages sit side by side in a horizontal pager. Dragging sideways moves the pages 1:1 with the finger. A floating tab bar at the bottom holds 4 tabs; a dark capsule behind the selected tab is slid by the same offset, so it travels between tabs while the pages travel, and each label turns light as the capsule passes under it and dark as it leaves. On release the pages settle with a critically damped spring and the capsule settles with them.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/26-tab-bar-swipe-between-tabs.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/26-tab-bar-swipe-between-tabs/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/26-tab-bar-swipe-between-tabs/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/26-tab-bar-swipe-between-tabs/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/26-tab-bar-swipe-between-tabs/expo/"
+   },
+   {
+    "code": "TAB-05",
+    "alias": "TAB-05",
+    "group": "Tab Bars",
+    "stage": "phone",
+    "folder": "27-tab-bar-animated-icons",
+    "name": "Tab Bar \u00b7 Animated Icons",
+    "summary": "A plain floating bottom bar with 4 icon + label tabs. Tapping a tab makes its own icon play a short one-shot animation (about 0.8 s) and the label takes the tab's colour. In the clip, the drop icon lifts as an outline, fills from the bottom, falls back and bursts a ring and a fan of small dots; the leaf icon pops 25% bigger while turning solid and straightening, and two small specks float up and fade.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/27-tab-bar-animated-icons.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/27-tab-bar-animated-icons/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/27-tab-bar-animated-icons/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/27-tab-bar-animated-icons/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/27-tab-bar-animated-icons/expo/"
+   },
+   {
+    "code": "TAB-06",
+    "alias": "TAB-06",
+    "group": "Tab Bars",
+    "stage": "phone",
+    "folder": "28-tab-bar-hold-for-shortcuts",
+    "name": "Tab Bar \u00b7 Hold For Shortcuts",
+    "summary": "Press and hold one tab of a floating bottom bar. A thin ring fills around the pressed tab; at about 0.4 s the page behind blurs and dims and a rounded shortcut card pops out above the tab, growing from about 62% with a small overshoot while its rows fade in one after another. The tab bar itself stays sharp.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/28-tab-bar-hold-for-shortcuts.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/28-tab-bar-hold-for-shortcuts/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/28-tab-bar-hold-for-shortcuts/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/28-tab-bar-hold-for-shortcuts/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/28-tab-bar-hold-for-shortcuts/expo/"
    }
   ]
  },
@@ -276,6 +381,21 @@
     "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/07-search-bar-expand/spec.json",
     "android": "https://jasonpieterk.github.io/ios-animation/raw/07-search-bar-expand/android/",
     "expo": "https://jasonpieterk.github.io/ios-animation/raw/07-search-bar-expand/expo/"
+   },
+   {
+    "code": "SRC-02",
+    "alias": "SRC-02",
+    "group": "Search",
+    "stage": "phone",
+    "folder": "29-search-at-the-bottom",
+    "name": "Search \u00b7 At The Bottom",
+    "summary": "A search field floats near the bottom of the screen, within thumb reach. Tapping it raises the keyboard; the field rides on top of the keyboard while the page behind blurs and dims in step with it. As the user types, result rows stack upward from the field, nearest row first, each fading in while rising about 20 dp into place.",
+    "measured": true,
+    "page": "https://jasonpieterk.github.io/ios-animation/c/29-search-at-the-bottom.html",
+    "spec": "https://jasonpieterk.github.io/ios-animation/raw/29-search-at-the-bottom/SPEC.md",
+    "spec_json": "https://jasonpieterk.github.io/ios-animation/raw/29-search-at-the-bottom/spec.json",
+    "android": "https://jasonpieterk.github.io/ios-animation/raw/29-search-at-the-bottom/android/",
+    "expo": "https://jasonpieterk.github.io/ios-animation/raw/29-search-at-the-bottom/expo/"
    }
   ]
  },

@@ -37,7 +37,7 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="23-swipe-back-anywhere.html">‹ NAV-06</a><span class=mid>TAB-01 · 12 of 23 · ← → keys</span><a class=next href="03-context-menu-morph.html">OVL-01 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="31-hero-title-collapse.html">‹ NAV-08</a><span class=mid>TAB-01 · 14 of 31 · ← → keys</span><a class=next href="24-tab-bar-floating-pill.html">TAB-02 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
 <div class=codeline><span class=mark id=mark></span><span class=chip>TAB-01</span></div><h1>Tab Bar · Shrinks On Scroll</h1><p>A floating bar sits above the list: a wide pill with 4 tabs on the left and a round action button on the right. When the list is scrolled down, the pill quickly shrinks (left edge fixed) into a single circle that holds only the selected tab. Labels and the other tabs fade out first. Scrolling back up expands it again.</p>
@@ -48,5 +48,5 @@ body.mini:not(.bare){padding:14px!important}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build TAB-01 (Tab Bar · Shrinks On Scroll) as the floating bottom bar of the Explore list. It shrinks to one circle when the user scrolls down and expands when they scroll up.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/22-tab-bar-shrink-on-scroll/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "TAB-01", "id": "22-tab-bar-shrink-on-scroll", "name": "Tab Bar \u00b7 Shrinks On Scroll", "stage": "phone", "values": {"barHeightDp": 68, "searchCircleDp": 68, "sideInsetDp": 16, "gapDp": 10, "bottomInsetDp": 24, "iconDp": 22, "labelFadeEndFraction": 0.35, "othersFadeEndFraction": 0.45, "collapseDistanceDp": 24, "expandDistanceDp": 12, "spring": {"dampingRatio": 1.0, "stiffness": 500}}}</script><script src=../preview.js?v=3ae2bac5></script>
+<script>window.SPEC={"code": "TAB-01", "id": "22-tab-bar-shrink-on-scroll", "name": "Tab Bar \u00b7 Shrinks On Scroll", "stage": "phone", "values": {"barHeightDp": 68, "searchCircleDp": 68, "sideInsetDp": 16, "gapDp": 10, "bottomInsetDp": 24, "iconDp": 22, "labelFadeEndFraction": 0.35, "othersFadeEndFraction": 0.45, "collapseDistanceDp": 24, "expandDistanceDp": 12, "spring": {"dampingRatio": 1.0, "stiffness": 500}}}</script><script src=../preview.js?v=e1b73f18></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>
