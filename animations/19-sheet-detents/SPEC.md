@@ -1,4 +1,4 @@
-# SHT-04 · Sheet · Detents
+# SHT-04 · Resizable sheet
 
 - **Code:** `SHT-04`  **Folder:** `animations/19-sheet-detents/`
 - **Source video:** research: Apple HIG sheets; WWDC21 session 10063; third-party sheet library defaults (only motion is specified; ignore app visuals in `frames/`)
@@ -80,7 +80,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Comment thread sheet over a feed.
 
 ## Example prompt
-> Build SHT-04 (Sheet · Detents) for the order details panel, opening at medium and expandable to large.
+> Build the "Resizable sheet" motion for the order details panel, opening at medium and expandable to large.
 
 ## Example wiring (Compose)
 ```kotlin

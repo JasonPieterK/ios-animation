@@ -1,4 +1,4 @@
-# TAB-04 · Tab Bar · Swipe Between Tabs
+# TAB-04 · Swipe between tabs
 
 - **Code:** `TAB-04`  **Folder:** `animations/26-tab-bar-swipe-between-tabs/`
 - **Source video:** Video by arshan.adili (nav #4) (only motion is specified; ignore app visuals in `frames/`)
@@ -73,7 +73,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Any app with 3-5 peer sections where swiping feels natural.
 
 ## Example prompt
-> Build TAB-04 (Tab Bar · Swipe Between Tabs) as the main screen. Pages swipe sideways and the floating bar's capsule follows the swipe.
+> Build the "Swipe between tabs" motion as the main screen. Pages swipe sideways and the floating bar's capsule follows the swipe.
 
 ## Example wiring (Compose)
 ```kotlin

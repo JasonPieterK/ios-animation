@@ -1,7 +1,7 @@
 {
   "code": "OVL-04",
   "id": "17-banner-notification",
-  "name": "Banner \u00b7 Notification",
+  "name": "Top banner",
   "source_video": "research: community-measured banner behavior; no video",
   "android_entry": "android-compose/Banner.kt::BannerHost",
   "values": {
@@ -14,7 +14,7 @@
     "swipeFlingDpPerSec": 500,
     "pullDownResistance": 0.2,
     "spring": {
-      "dampingRatio": 0.75,
+      "dampingRatio": 1.0,
       "stiffness": 300
     },
     "exitSpring": {

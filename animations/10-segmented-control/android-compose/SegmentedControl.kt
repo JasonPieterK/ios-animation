@@ -30,9 +30,9 @@ object SegmentSpec {
     const val pillCornerDp = 7f
     const val pillPressedScale = 0.95f
     const val labelSp = 13f
-    const val damping = 0.85f
+    const val damping = 1f
     const val stiffness = 450f
-    const val pressDamping = 0.8f
+    const val pressDamping = 1f
     const val pressStiffness = 900f
     val trackColor = Color(0xFFEDEDED)
     val pillColor = Color.White

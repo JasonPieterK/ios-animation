@@ -1,7 +1,7 @@
 {
   "code": "LST-01",
   "id": "11-pull-to-refresh",
-  "name": "Pull To Refresh \u00b7 Rubber Band",
+  "name": "Pull to refresh",
   "source_video": "research: Apple UIRefreshControl docs, Stack Overflow/open-source thresholds (50-98 pt scaled with view height); no video",
   "android_entry": "android-compose/PullToRefresh.kt::PullToRefreshBox",
   "values": {

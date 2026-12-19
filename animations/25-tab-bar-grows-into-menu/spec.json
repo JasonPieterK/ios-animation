@@ -1,7 +1,7 @@
 {
   "code": "TAB-03",
   "id": "25-tab-bar-grows-into-menu",
-  "name": "Tab Bar \u00b7 Grows Into Menu",
+  "name": "Tab bar with menu",
   "source_video": "Video by arshan.adili (nav #3)",
   "android_entry": "android-compose/TabBarGrowsIntoMenu.kt::TabBarGrowsIntoMenu",
   "values": {
@@ -25,7 +25,7 @@
     "itemFadeMs": 70,
     "itemBlurDp": 4,
     "spring": {
-      "dampingRatio": 0.62,
+      "dampingRatio": 1.0,
       "stiffness": 86
     }
   },

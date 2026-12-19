@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>SHT-04 · Sheet · Detents</title>
+<!doctype html><meta charset=utf-8><title>SHT-04 · Resizable sheet</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}
 :root{--red:#E63222;--blue:#1F3FA8;--yellow:#F6C400;--black:#111;--paper:#F2EDE1;--white:#fff;--f:"Futura","Century Gothic","Avenir Next","Helvetica Neue",Arial,sans-serif}
@@ -36,17 +36,20 @@ body.mini{padding:0!important;background:transparent;display:flex;align-items:fl
 body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.mini.bare #stage{transform-origin:50% 50%}body.mini.bare #phone{box-shadow:none;border:0}
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
+
+html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
+body.mini{background:transparent}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="04-docked-sheet-full-height.html">‹ SHT-03</a><span class=mid>SHT-04 · 4 of 31 · ← → keys</span><a class=next href="21-page-sheet-scaled-back.html">SHT-05 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="04-docked-sheet-full-height.html">‹ SHT-03</a><span class=mid>SHT-04 · 3 of 26 · ← → keys</span><a class=next href="05-push-navigation-slide.html">NAV-01 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<div class=codeline><span class=mark id=mark></span><span class=chip>SHT-04</span></div><h1>Sheet · Detents</h1><p>A bottom sheet that rests at two heights: medium (half the screen) and large (almost full). Dragging the grabber or content moves it with the finger; on release it snaps to the nearest detent, biased by fling velocity. When it reaches large, the page behind scales back and dims. Builds on SHT-01/02/04 (open and dismiss); this spec covers only the in-sheet height change.</p>
+<div class=codeline><span class=mark id=mark></span><span class=chip>SHT-04</span></div><h1>Resizable sheet</h1><p>A bottom sheet that rests at two heights: medium (half the screen) and large (almost full). Dragging the grabber or content moves it with the finger; on release it snaps to the nearest detent, biased by fling velocity. When it reaches large, the page behind scales back and dims. Builds on SHT-01/02/04 (open and dismiss); this spec covers only the in-sheet height change.</p>
 <div class=hint><b>Try it</b>Drag the sheet up or down, or tap the grabber. Fling to jump a detent. You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> SLOW-MO 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build SHT-04 (Sheet · Detents) for the order details panel, opening at medium and expandable to large.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/19-sheet-detents/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Resizable sheet&quot; motion for the order details panel, opening at medium and expandable to large.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/19-sheet-detents/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "SHT-04", "id": "19-sheet-detents", "name": "Sheet \u00b7 Detents", "stage": "phone", "values": {"mediumFraction": 0.5, "largeTopGapDp": 54, "grabberWidthDp": 36, "grabberHeightDp": 5, "grabberTopDp": 5, "sheetCornerDp": 38, "backgroundScale": 0.92, "backgroundCornerDp": 12, "scrimAlpha": 0.2, "flingVelocityDpPerSec": 800, "projectionMs": 150, "spring": {"dampingRatio": 1.0, "stiffness": 400}}}</script><script src=preview.js></script>
+<script>window.SPEC={"code": "SHT-04", "id": "19-sheet-detents", "name": "Resizable sheet", "stage": "phone", "values": {"mediumFraction": 0.5, "largeTopGapDp": 54, "grabberWidthDp": 36, "grabberHeightDp": 5, "grabberTopDp": 5, "sheetCornerDp": 38, "backgroundScale": 0.92, "backgroundCornerDp": 12, "scrimAlpha": 0.2, "flingVelocityDpPerSec": 800, "projectionMs": 150, "spring": {"dampingRatio": 1.0, "stiffness": 400}}}</script><script src=preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

@@ -1,4 +1,4 @@
-# NAV-06 · Navigation · Swipe Back Anywhere
+# NAV-06 · Swipe back anywhere
 
 - **Code:** `NAV-06`  **Folder:** `animations/23-swipe-back-anywhere/`
 - **Source video:** Video by arshan.adili (nav #10) (only motion is specified; ignore app visuals in `frames/`)
@@ -65,7 +65,7 @@ Drag right anywhere on the top screen, or press the back button.
 - Screens with a fixed bottom tab bar that stays put during the swipe.
 
 ## Example prompt
-> Build NAV-06 (Navigation · Swipe Back Anywhere) for the Lessons list to Lesson detail screen. A right drag anywhere on the detail goes back, vertical scrolling still works.
+> Build the "Swipe back anywhere" motion for the Lessons list to Lesson detail screen. A right drag anywhere on the detail goes back, vertical scrolling still works.
 
 ## Example wiring (Compose)
 ```kotlin

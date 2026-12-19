@@ -28,7 +28,7 @@ object SwipeSpec {
     const val flingVelocityDpPerSec = 800
     const val fullSwipeCollapseMs = 250
     const val rowHeightDp = 64
-    const val damping = 0.9f
+    const val damping = 1f
     const val stiffness = 500f
 }
 

@@ -2,7 +2,7 @@
  {
   "code": "SHT-01",
   "folder": "01-floating-sheet-scaled",
-  "name": "Floating Sheet \u00b7 Scaled Page",
+  "name": "Floating sheet",
   "kt": "FloatingSheet.kt",
   "entry": "SheetStyle.Scaled",
   "video": "ScreenRecording 21-01-52 (4.0 s)",
@@ -18,8 +18,8 @@
    [
     "0",
     "Tap",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     ""
    ],
    [
@@ -67,7 +67,7 @@
    "backgroundCornerDp": 36,
    "scrimAlpha": 0.35,
    "spring": {
-    "dampingRatio": 0.86,
+    "dampingRatio": 1.0,
     "stiffness": 380
    },
    "dismiss": {
@@ -86,94 +86,19 @@
    "Share or export options after tapping a Share button.",
    "Any secondary screen that should keep the main page visible behind it."
   ],
-  "prompt": "Build SHT-01 (Floating Sheet \u00b7 Scaled Page) for the Settings screen. Open it when the user taps the Settings row in the profile menu.",
+  "prompt": "Build the \"Floating sheet\" motion for the Settings screen. Open it when the user taps the Settings row in the profile menu.",
   "snippet": "val state = rememberFloatingSheetState(SheetStyle.Scaled)\nval scope = rememberCoroutineScope()\nFloatingSheetHost(state, sheet = {\n    SheetHeader(\"Settings\", onClose = { scope.launch { state.hide() } })\n    SheetCard { Text(\"Accounts\") }\n}) {\n    ProfileScreen(onSettingsClick = { scope.launch { state.show() } })\n}",
   "alias": "ANIM-01",
   "group": "Sheets",
   "stage": "phone",
-  "measured": true
- },
- {
-  "code": "SHT-02",
-  "folder": "02-floating-sheet-inset",
-  "name": "Floating Sheet \u00b7 Inset",
-  "kt": "FloatingSheet.kt",
-  "entry": "SheetStyle.Inset",
-  "video": "ScreenRecording 21-06-13 (5.6 s)",
-  "summary": "A shorter floating card rises from the bottom over a page that only dims. The page does not move or scale. No keyboard is involved.",
-  "trigger": "Tap a button or row (e.g. Usage).",
-  "anatomy": [
-   "Page: static, only dimmed.",
-   "Scrim: black overlay.",
-   "Sheet: card inset 8 dp on the sides and 4 dp at the bottom, 36 dp corners, about half the screen tall, handle, header (X left, title center, actions right)."
-  ],
-  "timeline": [
-   [
-    "0",
-    "Tap",
-    "\u2014",
-    "\u2014",
-    ""
-   ],
-   [
-    "0-400",
-    "Sheet translateY",
-    "100%",
-    "0",
-    "spring d=0.88 k=420"
-   ],
-   [
-    "0-400",
-    "Scrim alpha",
-    "0",
-    "0.25",
-    "same spring"
-   ],
-   [
-    "close 0-350",
-    "reverse",
-    "",
-    "",
-    "drag-down, tap dim area, X or back"
-   ]
-  ],
-  "values": {
-   "sideInsetDp": 8,
-   "bottomInsetDp": 4,
-   "sheetCornerDp": 36,
-   "heightFraction": 0.5,
-   "backgroundScale": 1.0,
-   "backgroundCornerDp": 0,
-   "scrimAlpha": 0.25,
-   "spring": {
-    "dampingRatio": 0.88,
-    "stiffness": 420
-   },
-   "dismiss": {
-    "fractionThreshold": 0.4,
-    "velocityDpPerSec": 700
-   }
-  },
-  "gaps": [
-   "Single height only."
-  ],
-  "placements": [
-   "Usage or quota details from a header button.",
-   "Quick filters or sort options on a list screen.",
-   "Short info panels (status, details) that need half the screen.",
-   "Anywhere a small floating panel is enough and the page must stay still."
-  ],
-  "prompt": "Build SHT-02 (Floating Sheet \u00b7 Inset) as the Usage panel. Open it from the 'Usage' button in the top bar.",
-  "snippet": "val state = rememberFloatingSheetState(SheetStyle.Inset)\nFloatingSheetHost(state, sheet = {\n    SheetHeader(\"Usage\", onClose = { scope.launch { state.hide() } })\n    SheetCard { Text(\"41% used\") }\n}) {\n    HomeScreen(onUsageClick = { scope.launch { state.show() } })\n}",
-  "alias": "ANIM-02",
-  "group": "Sheets",
-  "stage": "phone",
-  "measured": true
+  "measured": true,
+  "slug": "floating-sheet",
+  "desc": "A card rises from the bottom with a gap on every side. The page behind shrinks a little."
  },
  {
   "code": "SHT-03",
   "folder": "04-docked-sheet-full-height",
-  "name": "Docked Sheet \u00b7 Full Height",
+  "name": "Tall sheet",
   "kt": "FloatingSheet.kt",
   "entry": "SheetStyle.Docked",
   "video": "ScreenRecording 21-08-47 (6.3 s)",
@@ -187,8 +112,8 @@
    [
     "0",
     "Tap",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     ""
    ],
    [
@@ -220,7 +145,7 @@
    "heightFraction": 0.92,
    "scrimAlpha": 0.25,
    "spring": {
-    "dampingRatio": 0.9,
+    "dampingRatio": 1.0,
     "stiffness": 450
    },
    "backgroundScale": 1.0,
@@ -237,17 +162,19 @@
    "Long forms or pickers that need nearly the full screen.",
    "Content that should feel like a second screen but keeps the page visible at the top."
   ],
-  "prompt": "Build SHT-03 (Docked Sheet \u00b7 Full Height) for the Activity screen. Open it from the clock button in the header.",
+  "prompt": "Build the \"Tall sheet\" motion for the Activity screen. Open it from the clock button in the header.",
   "snippet": "val state = rememberFloatingSheetState(SheetStyle.Docked)\nFloatingSheetHost(state, sheet = {\n    SheetHeader(\"Activity\", onClose = { scope.launch { state.hide() } })\n    SheetCard { Text(\"Environment\") }\n}) {\n    HomeScreen(onActivityClick = { scope.launch { state.show() } })\n}",
   "alias": "ANIM-04",
   "group": "Sheets",
   "stage": "phone",
-  "measured": true
+  "measured": true,
+  "slug": "tall-sheet",
+  "desc": "A sheet that touches the screen edges rises almost to the top."
  },
  {
   "code": "SHT-04",
   "folder": "19-sheet-detents",
-  "name": "Sheet \u00b7 Detents",
+  "name": "Resizable sheet",
   "kt": "DetentSheet.kt",
   "entry": "DetentSheet",
   "video": "research: Apple HIG sheets; WWDC21 session 10063; third-party sheet library defaults",
@@ -325,7 +252,7 @@
    "Playlist or order details over a content page.",
    "Comment thread sheet over a feed."
   ],
-  "prompt": "Build SHT-04 (Sheet \u00b7 Detents) for the order details panel, opening at medium and expandable to large.",
+  "prompt": "Build the \"Resizable sheet\" motion for the order details panel, opening at medium and expandable to large.",
   "snippet": "DetentSheet(\n    page = { Feed() },\n    sheet = { OrderDetails() },\n    initialDetent = Detent.Medium,\n)",
   "sources": [
    {
@@ -358,106 +285,14 @@
   "alias": "ANIM-19",
   "group": "Sheets",
   "stage": "phone",
-  "measured": false
- },
- {
-  "code": "SHT-05",
-  "folder": "21-page-sheet-scaled-back",
-  "name": "Page Sheet \u00b7 Scaled Back",
-  "kt": "FloatingSheet.kt",
-  "entry": "SheetStyle.Page",
-  "video": "WhatsApp Video 2026-12-17 18.03.39 (2.6 s, 60 fps)",
-  "summary": "A full-width sheet that touches left, right and bottom rises fast to about 6% below the top. The page behind scales back a little, rounds its top corners and dims. Critically damped: no bounce.",
-  "trigger": "Tap a list row (e.g. Subscriptions).",
-  "anatomy": [
-   "Page (behind): full screen, scales to 0.93 around its center, top corners round, dims.",
-   "Sheet: full width, flush with left, right and bottom, top corners 26 dp, top edge rests about 51 dp (6%) below the screen top.",
-   "Backdrop: black shows around the scaled page.",
-   "Sheet content may load after the motion ends (spinner first, then content); the motion does not wait for it."
-  ],
-  "timeline": [
-   [
-    "0",
-    "Tap",
-    "\u2014",
-    "\u2014",
-    ""
-   ],
-   [
-    "0-300",
-    "Sheet translateY",
-    "100%",
-    "0",
-    "spring d=1.0 k=900 (no overshoot); ~90% done at 180 ms"
-   ],
-   [
-    "0-300",
-    "Page scale",
-    "1.00",
-    "0.93",
-    "same spring"
-   ],
-   [
-    "0-300",
-    "Page corner radius",
-    "0 dp",
-    "20 dp",
-    "same spring"
-   ],
-   [
-    "0-300",
-    "Scrim alpha",
-    "0",
-    "0.4",
-    "same spring"
-   ],
-   [
-    "close 0-300",
-    "reverse",
-    "",
-    "",
-    "drag-down, tap dim area, X or back"
-   ]
-  ],
-  "values": {
-   "sideInsetDp": 0,
-   "bottomInsetDp": 0,
-   "sheetCornerDp": 26,
-   "heightFraction": 0.94,
-   "backgroundScale": 0.93,
-   "backgroundCornerDp": 20,
-   "scrimAlpha": 0.4,
-   "spring": {
-    "dampingRatio": 1.0,
-    "stiffness": 900
-   },
-   "dismiss": {
-    "fractionThreshold": 0.4,
-    "velocityDpPerSec": 700
-   },
-   "behindColor": "#000000"
-  },
-  "gaps": [
-   "Measured from one 2.6 s, 60 fps open only. Close and drag-dismiss were not recorded: they reuse SHT-01 values.",
-   "Spring fitted to sheet-top positions per frame; stiffness is \u00b125%. Scrim alpha is read from page brightness, so verify on device.",
-   "Gradient and content in the video are not part of the spec."
-  ],
-  "placements": [
-   "Detail or account screens opened from a list row (Subscriptions, Billing, Privacy).",
-   "Full-height forms and settings pages that should feel like a second screen above the page.",
-   "Use SHT-01 instead when the sheet should float with margins."
-  ],
-  "prompt": "Build SHT-05 (Page Sheet \u00b7 Scaled Back) for the Subscriptions row on the Settings screen. Tap the row to open the sheet.",
-  "snippet": "val state = rememberFloatingSheetState(SheetStyle.Page)\nFloatingSheetHost(state, sheet = {\n    SheetHeader(\"Subscriptions\", onClose = { scope.launch { state.hide() } })\n    SheetCard { Text(\"WhatsApp Plus\") }\n}) {\n    SettingsScreen(onSubscriptionsClick = { scope.launch { state.show() } })\n}",
-  "alias": "ANIM-21",
-  "group": "Sheets",
-  "stage": "phone",
-  "measured": true
+  "measured": false,
+  "slug": "resizable-sheet",
+  "desc": "A bottom sheet that rests at half height or full height. Drag to switch."
  },
  {
   "code": "NAV-01",
   "folder": "05-push-navigation-slide",
-  "name": "Push Navigation \u00b7 Slide",
+  "name": "Push screen",
   "kt": "PushNavigation.kt",
   "entry": "PushNavigation",
   "video": "ScreenRecording 21-09-06 (2.35 s)",
@@ -472,8 +307,8 @@
    [
     "0",
     "Tap",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     ""
    ],
    [
@@ -524,17 +359,19 @@
    "Home to Scheduled tasks or another full screen.",
    "Any drill-down inside the main navigation."
   ],
-  "prompt": "Build NAV-01 (Push Navigation \u00b7 Slide) for going from the Sessions list to the Session detail screen, with edge-swipe back.",
+  "prompt": "Build the \"Push screen\" motion for going from the Sessions list to the Session detail screen, with edge-swipe back.",
   "snippet": "var pushed by remember { mutableStateOf(false) }\nPushNavigation(pushed, onBack = { pushed = false },\n    root = { SessionsList(onItemClick = { pushed = true }) },\n    detail = { SessionDetail(onBack = { pushed = false }) })",
   "alias": "ANIM-05",
-  "group": "Navigation",
+  "group": "Screens",
   "stage": "phone",
-  "measured": true
+  "measured": true,
+  "slug": "push-screen",
+  "desc": "A new screen slides in from the right. The old one moves left."
  },
  {
   "code": "NAV-02",
   "folder": "06-sidebar-reveal",
-  "name": "Sidebar \u00b7 Reveal",
+  "name": "Sidebar",
   "kt": "Sidebar.kt",
   "entry": "SidebarHost",
   "video": "ScreenRecording 21-09-20 (3.0 s)",
@@ -549,8 +386,8 @@
    [
     "0",
     "Tap menu icon",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     ""
    ],
    [
@@ -601,17 +438,19 @@
    "Account or workspace switcher.",
    "Any top-level menu that replaces a bottom tab bar."
   ],
-  "prompt": "Build NAV-02 (Sidebar \u00b7 Reveal) as the main navigation. Open it from the hamburger icon in the home top bar.",
+  "prompt": "Build the \"Sidebar\" motion as the main navigation. Open it from the hamburger icon in the home top bar.",
   "snippet": "val state = rememberSidebarState()\nSidebarHost(state, sidebar = { MainNavigation(onItemClick = { scope.launch { state.close() } }) }) {\n    HomeScreen(onMenuClick = { scope.launch { state.open() } })\n}",
   "alias": "ANIM-06",
-  "group": "Navigation",
+  "group": "Screens",
   "stage": "phone",
-  "measured": true
+  "measured": true,
+  "slug": "sidebar",
+  "desc": "The page slides right and shows a sidebar behind it."
  },
  {
   "code": "NAV-03",
   "folder": "08-sidebar-scaled-card",
-  "name": "Sidebar \u00b7 Scaled Card",
+  "name": "Sidebar card",
   "kt": "SidebarCard.kt",
   "entry": "SidebarCardHost",
   "video": "1000051292 (5.6 s, iPad split view, dark theme)",
@@ -626,8 +465,8 @@
    [
     "0",
     "Tap menu icon",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     ""
    ],
    [
@@ -704,17 +543,19 @@
    "Main navigation on dark-themed apps where a flat slide would look heavy.",
    "Any sidebar where the page should feel like a card lifted off the background."
   ],
-  "prompt": "Build NAV-03 (Sidebar \u00b7 Scaled Card) as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.",
+  "prompt": "Build the \"Sidebar card\" motion as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.",
   "snippet": "val state = rememberSidebarCardState()\nSidebarCardHost(\n    state,\n    sidebarHeader = { WorkspaceTitle() },\n    sidebarContent = { ChannelList(onChannelClick = { scope.launch { state.close() } }) },\n) {\n    ChatScreen(onMenuClick = { scope.launch { state.open() } })\n}",
   "alias": "ANIM-08",
-  "group": "Navigation",
+  "group": "Screens",
   "stage": "phone",
-  "measured": true
+  "measured": true,
+  "slug": "sidebar-card",
+  "desc": "The page becomes a small rounded card and slides right to show a sidebar."
  },
  {
   "code": "NAV-04",
   "folder": "12-large-title-collapse",
-  "name": "Large Title \u00b7 Collapse",
+  "name": "Big title",
   "kt": "LargeTitle.kt",
   "entry": "LargeTitleScaffold",
   "video": "research: Apple HIG Navigation bars; WWDC17 session 810; community measurements (no video)",
@@ -731,8 +572,8 @@
    [
     "0",
     "Scroll at top",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "large title fully shown, blur 0, hairline 0"
    ],
    [
@@ -814,7 +655,7 @@
    "Files or documents library.",
    "Search results with a long list."
   ],
-  "prompt": "Build NAV-04 (Large Title \u00b7 Collapse) on the Settings screen so the big title shrinks into the top bar as the list scrolls.",
+  "prompt": "Build the \"Big title\" motion on the Settings screen so the big title shrinks into the top bar as the list scrolls.",
   "snippet": "LargeTitleScaffold(title = \"Settings\") { listState ->\n    LazyColumn(state = listState) { items(40) { Text(\"Row $it\") } }\n}",
   "sources": [
    {
@@ -827,14 +668,16 @@
    }
   ],
   "alias": "ANIM-12",
-  "group": "Navigation",
+  "group": "Screens",
   "stage": "phone",
-  "measured": false
+  "measured": false,
+  "slug": "big-title",
+  "desc": "A large title above a list. It shrinks into the bar as you scroll."
  },
  {
   "code": "NAV-05",
   "folder": "18-tab-bar-selection",
-  "name": "Tab Bar \u00b7 Selection",
+  "name": "Tab highlight",
   "kt": "TabBar.kt",
   "entry": "SelectionTabBar",
   "video": "research: Apple HIG tab bars; third-party design wiki (49 pt); estimated springs",
@@ -897,19 +740,19 @@
    "indicatorHeightDp": 32,
    "unselectedAlpha": 0.45,
    "pressScale": 0.9,
-   "bounceScale": 1.18,
    "spring": {
-    "dampingRatio": 0.6,
+    "dampingRatio": 1.0,
     "stiffness": 600
    },
    "bounceSpring": {
-    "dampingRatio": 0.35,
+    "dampingRatio": 1.0,
     "stiffness": 500
    },
    "pressSpring": {
     "dampingRatio": 1.0,
     "stiffness": 900
-   }
+   },
+   "bounceScale": 1.0
   },
   "gaps": [
    "Floating tab bar sizes (inset, corner, height) were not found in a reliable source.",
@@ -921,7 +764,7 @@
    "Chat app: Chats, Projects, Code, Settings.",
    "Shop app: Browse, Cart, Orders, Account."
   ],
-  "prompt": "Build NAV-05 (Tab Bar \u00b7 Selection) as the bottom navigation of the app with four tabs.",
+  "prompt": "Build the \"Tab highlight\" motion as the bottom navigation of the app with four tabs.",
   "snippet": "var sel by remember { mutableIntStateOf(0) }\nSelectionTabBar(\n    labels = listOf(\"Home\", \"Search\", \"Library\", \"Profile\"),\n    selected = sel,\n    onSelect = { sel = it },\n)",
   "sources": [
    {
@@ -946,17 +789,19 @@
    "pressSpring": "estimated"
   },
   "alias": "ANIM-18",
-  "group": "Navigation",
+  "group": "Screens",
   "stage": "phone",
-  "measured": false
+  "measured": false,
+  "slug": "tab-highlight",
+  "desc": "A soft pill slides to the tab you tap."
  },
  {
   "code": "NAV-06",
-  "group": "Navigation",
+  "group": "Screens",
   "stage": "phone",
   "measured": true,
   "folder": "23-swipe-back-anywhere",
-  "name": "Navigation \u00b7 Swipe Back Anywhere",
+  "name": "Swipe back anywhere",
   "kt": "SwipeBackAnywhere.kt",
   "entry": "SwipeBackAnywhere",
   "video": "Video by arshan.adili (nav #10)",
@@ -975,8 +820,8 @@
    [
     "0",
     "Touch down in the middle of the screen",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "no change until the slop is passed"
    ],
    [
@@ -1003,15 +848,15 @@
    [
     "370-520",
     "Finger pauses (hold)",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "screen stays under the finger"
    ],
    [
     "520",
     "Release with a fling",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "about 1200-1500 dp/s to the right"
    ],
    [
@@ -1067,172 +912,19 @@
    "Full-screen stacks where an edge strip is too small to hit one-handed.",
    "Screens with a fixed bottom tab bar that stays put during the swipe."
   ],
-  "prompt": "Build NAV-06 (Navigation \u00b7 Swipe Back Anywhere) for the Lessons list to Lesson detail screen. A right drag anywhere on the detail goes back, vertical scrolling still works.",
+  "prompt": "Build the \"Swipe back anywhere\" motion for the Lessons list to Lesson detail screen. A right drag anywhere on the detail goes back, vertical scrolling still works.",
   "snippet": "var open by remember { mutableStateOf(false) }\nSwipeBackAnywhere(open, onBack = { open = false },\n    root = { LessonList(onItemClick = { open = true }) },\n    detail = { LessonDetail() })",
-  "alias": "NAV-06"
- },
- {
-  "code": "NAV-07",
-  "group": "Navigation",
-  "stage": "phone",
-  "measured": true,
-  "folder": "30-push-over-drawer",
-  "name": "Navigation \u00b7 Push-Over Drawer",
-  "kt": "PushOverDrawer.kt",
-  "entry": "PushOverDrawer",
-  "video": "Video by arshan.adili (nav #7)",
-  "summary": "Tap the menu button and the whole screen is pushed over to the right and turned slightly away, like a card seen in perspective. About 33% of it stays visible on the right, shrunk to 87%, with large rounded corners and a soft shadow. A drawer menu is revealed behind it. The card springs out with a visible overshoot (about 9% past its rest position) and settles in about 0.8 s. The drawer rows then fade in and slide in from the left one after another, about 53 ms apart. No dimming, no parallax on the drawer.",
-  "trigger": "Tap the menu button top-left. Closing is not shown in the clip: assumed tap on the visible card, drag left, or back.",
-  "anatomy": [
-   "Drawer layer: fixed full-screen solid colour behind the page. It never moves, scales or dims. Holds a profile header (avatar, name, plan line) and 6 rows (icon + label), 57 dp pitch, 30 dp from the left edge.",
-   "Page card: the whole previous screen. Pivot at its centre. Moves by 56.6% of the width, scales to 0.87 and rotates about the vertical axis by 17.5 degrees so the right edge is nearer the viewer than the left edge (left edge about 83% of full height, right edge about 86%). Camera distance about 1125 dp.",
-   "Resting position: card left edge at 67% of the screen width. The rest of the card runs off-screen to the right.",
-   "Card corners: 0 at rest, about 50 dp (before scaling) when open, all four corners.",
-   "Card shadow: soft, about 40 dp blur, about 40% black, darkens the drawer next to the left edge. The card itself is not dimmed.",
-   "Drawer items: header first, then rows. Each one fades 0 to 1 and slides in from 40 dp to the left with a small overshoot. Start delays: header 145 ms, row i at 200 + 53 x i ms after the tap.",
-   "One progress value p (0 closed, 1 open, overshoots to about 1.09) drives the card. The item stagger is a separate time-based clock started when the drawer opens."
-  ],
-  "timeline": [
-   [
-    "0",
-    "Tap menu button",
-    "\u2014",
-    "\u2014",
-    "touch ring on the button; no press scale seen"
-   ],
-   [
-    "0-15",
-    "Nothing moves yet",
-    "\u2014",
-    "\u2014",
-    "first frame of motion is at about 20 ms"
-   ],
-   [
-    "20-260",
-    "Card translate, scale, rotate, corner radius",
-    "p 0",
-    "p 0.97",
-    "one spring, speed rises to about 1050 px/s (video) in 3 frames, then eases"
-   ],
-   [
-    "390",
-    "Card reaches its peak",
-    "p 1.0",
-    "p 1.09",
-    "overshoot about 9%; card is slightly smaller and further right than rest"
-   ],
-   [
-    "390-780",
-    "Card settles",
-    "p 1.09",
-    "p 1.0",
-    "spring d=0.62 k=90, rest by about 780 ms"
-   ],
-   [
-    "145",
-    "Header (avatar, name, plan) starts",
-    "alpha 0, x -40 dp",
-    "alpha 1, x 0",
-    "spring d=0.7 k=500, fade done in about 150 ms"
-   ],
-   [
-    "200",
-    "Row 1 starts",
-    "alpha 0, x -40 dp",
-    "alpha 1, x 0",
-    "each next row +53 ms"
-   ],
-   [
-    "465",
-    "Row 6 starts (last)",
-    "alpha 0, x -40 dp",
-    "alpha 1, x 0",
-    "all rows in place at about 650 ms"
-   ],
-   [
-    "item end",
-    "Slight overshoot on x",
-    "x 0",
-    "+3 dp then 0",
-    "about 7% overshoot"
-   ],
-   [
-    "780+",
-    "Hold",
-    "\u2014",
-    "\u2014",
-    "clip cuts to the next screen about 1.4 s after the tap; no close shown"
-   ],
-   [
-    "close",
-    "Card swings back with a wiggle",
-    "p 1",
-    "p 0 (dips to about -0.16, then rests)",
-    "closeSpring d=0.50 k=120; rows fade out in about 120 ms, no stagger. Assumed: not shown in the clip"
-   ]
-  ],
-  "values": {
-   "cardTranslateFraction": 0.566,
-   "cardLeftFraction": 0.67,
-   "cardScale": 0.87,
-   "cardRotateYDeg": 17.5,
-   "cameraDistanceDp": 1125,
-   "cardCornerDp": 50,
-   "shadowDp": 40,
-   "shadowAlpha": 0.4,
-   "spring": {
-    "dampingRatio": 0.62,
-    "stiffness": 90
-   },
-   "itemSpring": {
-    "dampingRatio": 0.7,
-    "stiffness": 500
-   },
-   "itemSlideDp": 40,
-   "headerDelayMs": 145,
-   "itemStartDelayMs": 200,
-   "itemStaggerMs": 53,
-   "closeItemFadeMs": 120,
-   "drawerPadStartDp": 30,
-   "avatarDp": 63,
-   "headerCenterYDp": 127,
-   "itemFirstCenterDp": 270,
-   "itemPitchDp": 57,
-   "edgeOpenZoneDp": 24,
-   "dismiss": {
-    "fractionThreshold": 0.5,
-    "velocityDpPerSec": 1200
-   },
-   "closeSpring": {
-    "dampingRatio": 0.5,
-    "stiffness": 120
-   }
-  },
-  "gaps": [
-   "Closing is never shown: the next demo wipes over the open drawer. The close spring (livelier than opening, so the card visibly wiggles past the left edge), the close triggers and the item fade-out are assumed.",
-   "Dragging the card (follow the finger, fling thresholds, edge swipe to open) is not shown. The numbers 0.5 and 1200 dp/s and the 24 dp edge zone are guesses copied from the other drawers in this library.",
-   "Angle and camera distance trade off: the clip gives two edge heights only. 10 degrees at 600 dp, 17.5 at 1125 dp and 22 at 1700 dp all fit within 1 px. The pair 17.5 and 1125 was picked. The sign of rotationY differs between platforms (see the code comments); check the right edge looks bigger than the left edge.",
-   "The card right edge is off-screen, so its width after rotation is not measured. Only the left edge position (67%) and the heights at two columns are.",
-   "Item slide distance (40 dp) is estimated from low-contrast frames; the fade and stagger timings are good to about 1 frame.",
-   "Corner radius is measured on screen (about 40 px) and divided by the scale; the start radius is assumed 0 because the screen's own corners are clipped by the device.",
-   "Spring starts with a small initial speed in the best fit (about 0.4 widths/s). Starting from rest fits within about 2 px as well."
-  ],
-  "placements": [
-   "Main navigation of a media, notes or mail app where the profile sits at the top of the menu.",
-   "Account or workspace switcher that keeps a peek of the current screen.",
-   "Any hamburger menu that should feel like pushing the page away, not sliding over it."
-  ],
-  "prompt": "Build NAV-07 (Navigation \u00b7 Push-Over Drawer) as the main menu of the Home screen. The hamburger button opens it, the visible strip of the page closes it.",
-  "snippet": "var open by remember { mutableStateOf(false) }\nPushOverDrawer(open, onOpenChange = { open = it },\n    drawer = { item ->\n        ProfileHeader(Modifier.then(item(0)))\n        listOf(\"Home\", \"Library\", \"Downloads\").forEachIndexed { i, t -> MenuRow(t, Modifier.then(item(i + 1))) }\n    }) {\n    HomeScreen(onMenuClick = { open = true })\n}",
-  "alias": "NAV-07"
+  "alias": "NAV-06",
+  "slug": "swipe-back",
+  "desc": "Drag right from anywhere on the screen to go back."
  },
  {
   "code": "NAV-08",
-  "group": "Navigation",
+  "group": "Screens",
   "stage": "phone",
   "measured": true,
   "folder": "31-hero-title-collapse",
-  "name": "Navigation \u00b7 Hero Title Collapse",
+  "name": "Hero title",
   "kt": "HeroTitleCollapse.kt",
   "entry": "HeroTitleCollapse",
   "video": "Video by arshan.adili (nav #9)",
@@ -1314,8 +1006,8 @@
    [
     "reverse",
     "Scroll down",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "same curve backwards (assumed)"
    ]
   ],
@@ -1350,17 +1042,19 @@
    "Playlist, album or profile pages with a cover block above a list.",
    "Product category pages with a banner above the items."
   ],
-  "prompt": "Build NAV-08 (Navigation \u00b7 Hero Title Collapse) for the Trail Region screen: big title and subtitle over a hero image, list below. The title shrinks into the top bar while the list scrolls.",
-  "snippet": "HeroTitleCollapse(\n    title = \"Dolomites\", subtitle = \"ITALY \u00b7 24 TRAILS\",\n    navigationIcon = { BackButton() }, actionIcon = { ShareButton() },\n    hero = { TrailHeroImage() },\n) {\n    trails.forEach { TrailCard(it) }\n}",
-  "alias": "NAV-08"
+  "prompt": "Build the \"Hero title\" motion for the Trail Region screen: big title and subtitle over a hero image, list below. The title shrinks into the top bar while the list scrolls.",
+  "snippet": "HeroTitleCollapse(\n    title = \"Dolomites\", subtitle = \"ITALY · 24 TRAILS\",\n    navigationIcon = { BackButton() }, actionIcon = { ShareButton() },\n    hero = { TrailHeroImage() },\n) {\n    trails.forEach { TrailCard(it) }\n}",
+  "alias": "NAV-08",
+  "slug": "hero-title",
+  "desc": "A big title over an image. Both fold away smoothly as you scroll."
  },
  {
   "code": "TAB-01",
-  "group": "Tab Bars",
+  "group": "Tab bars",
   "stage": "phone",
   "measured": true,
   "folder": "22-tab-bar-shrink-on-scroll",
-  "name": "Tab Bar \u00b7 Shrinks On Scroll",
+  "name": "Shrinking tab bar",
   "kt": "TabBarShrink.kt",
   "entry": "TabBarShrink",
   "video": "Video by arshan.adili (nav #1)",
@@ -1377,15 +1071,15 @@
    [
     "0",
     "Scroll down starts",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "finger drag, content moves up"
    ],
    [
     "~0",
     "Scroll distance passes the threshold",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "trigger, not scroll-linked"
    ],
    [
@@ -1433,7 +1127,7 @@
    [
     "0-270",
     "Action button",
-    "\u2014",
+    "—",
     "unchanged",
     "does not animate"
    ],
@@ -1474,7 +1168,7 @@
    "Music or media app: Home, Search, Library, Radio over a long track list.",
    "Any main list with a floating bottom bar."
   ],
-  "prompt": "Build TAB-01 (Tab Bar \u00b7 Shrinks On Scroll) as the floating bottom bar of the Explore list. It shrinks to one circle when the user scrolls down and expands when they scroll up.",
+  "prompt": "Build the \"Shrinking tab bar\" motion as the floating bottom bar of the Explore list. It shrinks to one circle when the user scrolls down and expands when they scroll up.",
   "snippet": "val state = rememberTabBarShrinkState()\nval scroll = rememberTabBarShrinkScroll(state, isAtTop = { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 })\nvar sel by remember { mutableIntStateOf(0) }\nBox(Modifier.fillMaxSize()) {\n    LazyColumn(state = listState, modifier = Modifier.nestedScroll(scroll)) { /* items */ }\n    TabBarShrink(\n        labels = listOf(\"Explore\", \"Saved\", \"Trips\", \"You\"),\n        selected = sel, onSelect = { sel = it }, state = state,\n        modifier = Modifier.align(Alignment.BottomCenter),\n    )\n}",
   "confidence": {
    "barHeightDp": "measured",
@@ -1489,132 +1183,17 @@
    "expandDistanceDp": "estimated",
    "spring": "measured"
   },
-  "alias": "TAB-01"
- },
- {
-  "code": "TAB-02",
-  "group": "Tab Bars",
-  "stage": "phone",
-  "measured": true,
-  "folder": "24-tab-bar-floating-pill",
-  "name": "Tab Bar \u00b7 Floating Pill",
-  "kt": "TabBarFloatingPill.kt",
-  "entry": "TabBarFloatingPill",
-  "video": "Video by arshan.adili (nav #2)",
-  "summary": "A wide floating pill holds 4 tabs. The selected tab sits in a round highlight lens. Tapping another tab stretches the lens like elastic: the edge facing the new tab runs ahead and overshoots a little, the other edge follows about 100 ms later, so the lens is longest in the middle of the move and then shrinks back to a circle on the new tab. The pill itself never moves.",
-  "trigger": "Tap a tab. Selection changes at once; the lens animation is time-based (two springs), not finger-linked. Tapping again mid-flight retargets from the current edge positions.",
-  "anatomy": [
-   "Pill: floating capsule, 70 dp tall, 308 dp wide (inset about 41 dp left and right on a 390 dp screen), 30 dp above the bottom edge. Translucent dark glass in the clip (colour not copied).",
-   "Tabs: 4 equal cells of 75 dp (4 dp padding left and right), icon over a short label.",
-   "Lens: 53 dp circle-ended highlight behind the selected tab, vertically centred (about 8 dp above and below). At rest it is a circle on the cell centre.",
-   "Lens edges: left edge and right edge are two separate animated values. The edge toward the destination is the leading edge.",
-   "Selected tab icon and label take the accent tint; the others stay neutral (tint timing not measured)."
-  ],
-  "timeline": [
-   [
-    "0",
-    "Tap a tab",
-    "\u2014",
-    "\u2014",
-    "selection changes immediately; this starts both springs"
-   ],
-   [
-    "0-450",
-    "Lens leading edge (the edge on the destination side)",
-    "old tab edge",
-    "new tab edge, overshooting about 14% of the travel at about 215 ms",
-    "spring d=0.55 k=215, mass 1"
-   ],
-   [
-    "100-550",
-    "Lens trailing edge",
-    "old tab edge",
-    "new tab edge",
-    "starts 100 ms after the leading edge, spring d=0.8 k=250, almost no overshoot"
-   ],
-   [
-    "100-450",
-    "Lens width (result of the two edges)",
-    "53 dp",
-    "up to about 158 dp (move of 2 tabs) or 108 dp (move of 1 tab), then back to 53 dp",
-    "no separate animation"
-   ],
-   [
-    "0-150",
-    "Selected icon and label tint",
-    "neutral",
-    "accent",
-    "not measured, 150 ms tween assumed"
-   ],
-   [
-    "0-550",
-    "Pill",
-    "unchanged",
-    "unchanged",
-    "no scale, no movement"
-   ],
-   [
-    "retarget",
-    "Tap during a move",
-    "current edge values",
-    "new tab edges",
-    "springs keep their velocity, delay applies again to the trailing edge"
-   ]
-  ],
-  "values": {
-   "barHeightDp": 70,
-   "sideInsetDp": 41,
-   "bottomInsetDp": 30,
-   "cellPaddingDp": 4,
-   "lensDp": 53,
-   "iconDp": 22,
-   "tabCount": 4,
-   "trailDelayMs": 100,
-   "spring": {
-    "dampingRatio": 0.55,
-    "stiffness": 215
-   },
-   "trailSpring": {
-    "dampingRatio": 0.8,
-    "stiffness": 250
-   }
-  },
-  "gaps": [
-   "Both taps in the clip were short taps (a touch dot sits on the bar for about 170 ms, the motion starts at release). Dragging the lens with a finger is not shown; if you want a finger-following lens, that is a guess.",
-   "Only two moves are shown: Home to Library (2 tabs right) and Library to Search (1 tab left). Moving a different distance uses the same springs; the trailing delay may scale with distance (100 ms in both clips, so it is kept constant).",
-   "The clip ends about 100 ms before the second move has settled; the last 100 ms of that move are extrapolated.",
-   "Fit quality: edge positions read to about 1 px (1.1 dp) on 60 fps frames. Overshoot of the leading edge is 14-17% in both moves. The trailing spring of the one-tab move fits a slightly softer value (d=0.65, k=196); one value for both moves is used.",
-   "Tint change of icon and label, label weight change, and any press feedback on the pill are not measured. The pill shows an entry transition at the start of the clip that belongs to the clip cut, not to this animation.",
-   "Glass blur / translucency of the pill is visible but not specified."
-  ],
-  "placements": [
-   "Music or media app: Home, Search, Library, Radio.",
-   "Any main screen with 3 to 5 bottom tabs over a scrolling list.",
-   "Retail or booking app where the tab bar floats over content."
-  ],
-  "prompt": "Build TAB-02 (Tab Bar \u00b7 Floating Pill) as the main bottom navigation. When a tab is tapped the highlight lens stretches to it like elastic: the leading edge overshoots, the trailing edge follows 100 ms later.",
-  "snippet": "var sel by remember { mutableIntStateOf(0) }\nBox(Modifier.fillMaxSize()) {\n    LazyColumn(Modifier.fillMaxSize()) { /* items */ }\n    TabBarFloatingPill(\n        labels = listOf(\"Home\", \"Search\", \"Library\", \"Radio\"),\n        selected = sel, onSelect = { sel = it },\n        modifier = Modifier.align(Alignment.BottomCenter),\n    )\n}",
-  "confidence": {
-   "barHeightDp": "measured",
-   "sideInsetDp": "measured",
-   "bottomInsetDp": "measured",
-   "cellPaddingDp": "estimated",
-   "lensDp": "measured",
-   "iconDp": "estimated",
-   "tabCount": "measured",
-   "trailDelayMs": "measured",
-   "spring": "measured",
-   "trailSpring": "measured"
-  },
-  "alias": "TAB-02"
+  "alias": "TAB-01",
+  "slug": "shrinking-tab-bar",
+  "desc": "A floating tab bar shrinks to a small pill when you scroll down."
  },
  {
   "code": "TAB-03",
-  "group": "Tab Bars",
+  "group": "Tab bars",
   "stage": "phone",
   "measured": true,
   "folder": "25-tab-bar-grows-into-menu",
-  "name": "Tab Bar \u00b7 Grows Into Menu",
+  "name": "Tab bar with menu",
   "kt": "TabBarGrowsIntoMenu.kt",
   "entry": "TabBarGrowsIntoMenu",
   "video": "Video by arshan.adili (nav #3)",
@@ -1631,8 +1210,8 @@
    [
     "0",
     "Tap the action button",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "trigger; the first visible movement is 1 frame later"
    ],
    [
@@ -1727,7 +1306,7 @@
    "itemFadeMs": 70,
    "itemBlurDp": 4,
    "spring": {
-    "dampingRatio": 0.62,
+    "dampingRatio": 1.0,
     "stiffness": 86
    }
   },
@@ -1743,7 +1322,7 @@
    "Any app whose bottom bar has one primary add button.",
    "Quick-actions menu that should feel attached to the bar."
   ],
-  "prompt": "Build TAB-03 (Tab Bar \u00b7 Grows Into Menu) on the bottom bar. Tapping the round add button makes the bar grow upward into a menu panel with a springy overshoot; tabs fade out, the page blurs and dims, menu rows fade in one by one.",
+  "prompt": "Build the \"Tab bar with menu\" motion on the bottom bar. Tapping the round add button makes the bar grow upward into a menu panel with a springy overshoot; tabs fade out, the page blurs and dims, menu rows fade in one by one.",
   "snippet": "val state = rememberTabBarGrowsIntoMenuState()\nBox(Modifier.fillMaxSize()) {\n    Box(Modifier.fillMaxSize().menuBackdrop(state)) { /* page */ }\n    TabBarGrowsIntoMenu(\n        state = state,\n        tabs = { i -> /* icon i */ }, tabCount = 4,\n        items = listOf(\"New list\", \"Scan\", \"Add recipe\", \"Plan week\"),\n        onItem = { /* ... */ state.close() },\n        modifier = Modifier.align(Alignment.BottomCenter),\n    )\n}",
   "confidence": {
    "barHeightDp": "measured",
@@ -1767,15 +1346,17 @@
    "itemBlurDp": "estimated",
    "spring": "measured"
   },
-  "alias": "TAB-03"
+  "alias": "TAB-03",
+  "slug": "tab-bar-menu",
+  "desc": "A round button at the end of the tab bar grows into a menu."
  },
  {
   "code": "TAB-04",
-  "group": "Tab Bars",
+  "group": "Tab bars",
   "stage": "phone",
   "measured": true,
   "folder": "26-tab-bar-swipe-between-tabs",
-  "name": "Tab Bar \u00b7 Swipe Between Tabs",
+  "name": "Swipe between tabs",
   "kt": "TabBarSwipeTabs.kt",
   "entry": "TabBarSwipeTabs",
   "video": "Video by arshan.adili (nav #4)",
@@ -1819,8 +1400,8 @@
    [
     "release + 250",
     "Settled (within 1 px)",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "about 0.25 s after release"
    ],
    [
@@ -1860,7 +1441,7 @@
    "Media app: Songs, Albums, Artists, Playlists.",
    "Any app with 3-5 peer sections where swiping feels natural."
   ],
-  "prompt": "Build TAB-04 (Tab Bar \u00b7 Swipe Between Tabs) as the main screen. Pages swipe sideways and the floating bar's capsule follows the swipe.",
+  "prompt": "Build the \"Swipe between tabs\" motion as the main screen. Pages swipe sideways and the floating bar's capsule follows the swipe.",
   "snippet": "val pager = rememberPagerState { 4 }\nTabBarSwipeTabs(\n    labels = listOf(\"Beans\", \"Brew\", \"Cafes\", \"Bag\"),\n    state = pager,\n) { index -> ScreenFor(index) }",
   "confidence": {
    "barHeightDp": "measured",
@@ -1874,15 +1455,17 @@
    "flingVelocityDpPerSec": "estimated",
    "spring": "measured"
   },
-  "alias": "TAB-04"
+  "alias": "TAB-04",
+  "slug": "swipe-tabs",
+  "desc": "Swipe sideways to change tabs. The highlight follows your finger."
  },
  {
   "code": "TAB-05",
-  "group": "Tab Bars",
+  "group": "Tab bars",
   "stage": "phone",
   "measured": true,
   "folder": "27-tab-bar-animated-icons",
-  "name": "Tab Bar \u00b7 Animated Icons",
+  "name": "Animated tab icons",
   "kt": "TabBarAnimatedIcons.kt",
   "entry": "TabBarAnimatedIcons",
   "video": "Video by arshan.adili (nav #5)",
@@ -1899,7 +1482,7 @@
     "0",
     "Tap (release)",
     "idle outline",
-    "\u2014",
+    "—",
     "trigger"
    ],
    [
@@ -2017,7 +1600,7 @@
    "Playful consumer app with 4-5 tabs.",
    "Any bottom bar where the tap needs a small reward."
   ],
-  "prompt": "Build TAB-05 (Tab Bar \u00b7 Animated Icons) as the bottom bar. Each tab icon plays a short one-shot animation when tapped.",
+  "prompt": "Build the \"Animated tab icons\" motion as the bottom bar. Each tab icon plays a short one-shot animation when tapped.",
   "snippet": "var sel by remember { mutableIntStateOf(0) }\nTabBarAnimatedIcons(\n    labels = listOf(\"Plants\", \"Water\", \"Schedule\", \"Profile\"),\n    selected = sel, onSelect = { sel = it },\n    modifier = Modifier.align(Alignment.BottomCenter),\n)",
   "confidence": {
    "barHeightDp": "measured",
@@ -2036,15 +1619,17 @@
    "leafSpeckRiseDp": "estimated",
    "labelFadeMs": "estimated"
   },
-  "alias": "TAB-05"
+  "alias": "TAB-05",
+  "slug": "animated-tab-icons",
+  "desc": "Tab icons move a little when you tap them."
  },
  {
   "code": "TAB-06",
-  "group": "Tab Bars",
+  "group": "Tab bars",
   "stage": "phone",
   "measured": true,
   "folder": "28-tab-bar-hold-for-shortcuts",
-  "name": "Tab Bar \u00b7 Hold For Shortcuts",
+  "name": "Hold for shortcuts",
   "kt": "TabBarHoldShortcuts.kt",
   "entry": "TabBarHoldShortcuts",
   "video": "Video by arshan.adili (nav #8)",
@@ -2061,8 +1646,8 @@
    [
     "0",
     "Finger down on a tab",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "long-press timer starts"
    ],
    [
@@ -2089,8 +1674,8 @@
    [
     "390",
     "Long press fires (trigger)",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "hold time about 0.39 s after down"
    ],
    [
@@ -2165,7 +1750,7 @@
    "rowFadeProgress": 0.25,
    "closeTweenMs": 180,
    "spring": {
-    "dampingRatio": 0.58,
+    "dampingRatio": 1.0,
     "stiffness": 190
    }
   },
@@ -2213,14 +1798,16 @@
    "Shopping app: hold Orders or Cart for recent orders, track, reorder.",
    "Any bottom tab bar where a tab has 3-5 quick actions."
   ],
-  "prompt": "Build TAB-06 (Tab Bar \u00b7 Hold For Shortcuts) on the main bottom tab bar. Long-pressing the Scenes tab fills a ring, blurs and dims the page and pops a shortcut card above the tab.",
+  "prompt": "Build the \"Hold for shortcuts\" motion on the main bottom tab bar. Long-pressing the Scenes tab fills a ring, blurs and dims the page and pops a shortcut card above the tab.",
   "snippet": "var sel by remember { mutableIntStateOf(0) }\nTabBarHoldShortcuts(\n    tabs = listOf(\"Home\", \"Rooms\", \"Scenes\", \"Climate\"),\n    selected = sel, onSelect = { sel = it },\n    shortcuts = { tab -> if (tab == 2) listOf(ShortcutItem(\"Good morning\", \"Blinds up\"), ShortcutItem(\"Movie night\", \"Dim lights\")) else emptyList() },\n    onShortcut = { tab, index -> /* run it */ },\n) {\n    /* page content: blurred and dimmed while the card is open */\n}",
-  "alias": "TAB-06"
+  "alias": "TAB-06",
+  "slug": "hold-shortcuts",
+  "desc": "Press and hold a tab to show quick shortcuts."
  },
  {
   "code": "OVL-01",
   "folder": "03-context-menu-morph",
-  "name": "Context Menu \u00b7 Morph",
+  "name": "Pop-up menu",
   "kt": "MorphMenu.kt",
   "entry": "MorphMenu",
   "video": "ScreenRecording 21-08-36 (3.3 s)",
@@ -2236,8 +1823,8 @@
    [
     "0",
     "Tap the button",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     ""
    ],
    [
@@ -2286,7 +1873,7 @@
    "contentStartScale": 1.5,
    "blurStartDp": 14,
    "openSpring": {
-    "dampingRatio": 0.78,
+    "dampingRatio": 1.0,
     "stiffness": 520
    },
    "closeTweenMs": 180,
@@ -2301,17 +1888,19 @@
    "List row overflow: the '...' on a card.",
    "Any toolbar button that opens 4 to 8 quick actions."
   ],
-  "prompt": "Build OVL-01 (Context Menu \u00b7 Morph) on the '...' button in the chat screen top bar with items Pin, Rename, Share, Archive, Send feedback.",
+  "prompt": "Build the \"Pop-up menu\" motion on the '...' button in the chat screen top bar with items Pin, Rename, Share, Archive, Send feedback.",
   "snippet": "var open by remember { mutableStateOf(false) }\nBox(Modifier.fillMaxSize()) {\n    ChatScreen(onMoreClick = { open = true })\n    MorphMenu(open, { open = false }, Modifier.align(Alignment.TopEnd).padding(top = 56.dp, end = 16.dp)) {\n        MenuItem(\"Pin\", Icons.Default.Add) { open = false }\n        MenuItem(\"Rename\", Icons.Default.Edit) { open = false }\n        MenuDivider()\n        MenuItem(\"Archive\", Icons.Default.Delete) { open = false }\n    }\n}",
   "alias": "ANIM-03",
-  "group": "Overlays",
+  "group": "Pop-ups",
   "stage": "phone",
-  "measured": true
+  "measured": true,
+  "slug": "popup-menu",
+  "desc": "A menu grows out of the button you tapped."
  },
  {
   "code": "OVL-02",
   "folder": "15-alert-dialog",
-  "name": "Alert \u00b7 Dialog",
+  "name": "Alert",
   "kt": "AlertDialog.kt",
   "entry": "AlertDialogHost",
   "video": "research: Apple HIG alerts (behavior); community-measured sizes; no video",
@@ -2329,8 +1918,8 @@
    [
     "0",
     "Tap trigger",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     ""
    ],
    [
@@ -2371,7 +1960,7 @@
    "pressedFillAlpha": 0.1,
    "paddingDp": 20,
    "spring": {
-    "dampingRatio": 0.9,
+    "dampingRatio": 1.0,
     "stiffness": 500
    }
   },
@@ -2385,7 +1974,7 @@
    "Discard unsaved draft.",
    "Permission rationale before a system prompt."
   ],
-  "prompt": "Build OVL-02 (Alert \u00b7 Dialog) as the delete-chat confirmation, shown from the chat menu Delete item.",
+  "prompt": "Build the \"Alert\" motion as the delete-chat confirmation, shown from the chat menu Delete item.",
   "snippet": "var show by remember { mutableStateOf(false) }\nAlertDialogHost(visible = show, title = \"Delete chat?\", message = \"This cannot be undone.\", buttons = listOf(AlertButton(\"Cancel\") { show = false }, AlertButton(\"Delete\", destructive = true) { show = false; vm.delete() }), onDismissRequest = { show = false })",
   "sources": [
    {
@@ -2412,14 +2001,16 @@
    "spring": "estimated"
   },
   "alias": "ANIM-15",
-  "group": "Overlays",
+  "group": "Pop-ups",
   "stage": "phone",
-  "measured": false
+  "measured": false,
+  "slug": "alert",
+  "desc": "A small centered card scales in over a dimmed page."
  },
  {
   "code": "OVL-03",
   "folder": "16-action-sheet",
-  "name": "Action \u00b7 Sheet",
+  "name": "Action sheet",
   "kt": "ActionSheet.kt",
   "entry": "ActionSheetHost",
   "video": "research: Apple HIG action sheets (behavior); community-measured sizes; no video",
@@ -2437,8 +2028,8 @@
    [
     "0",
     "Tap trigger",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     ""
    ],
    [
@@ -2487,7 +2078,7 @@
    "Profile photo change.",
    "Share/export choices from a document."
   ],
-  "prompt": "Build OVL-03 (Action \u00b7 Sheet) for the attach button in the chat composer with Photos, Camera, File and a Cancel group.",
+  "prompt": "Build the \"Action sheet\" motion for the attach button in the chat composer with Photos, Camera, File and a Cancel group.",
   "snippet": "var show by remember { mutableStateOf(false) }\nActionSheetHost(visible = show, actions = listOf(SheetAction(\"Photos\") { pick() }, SheetAction(\"Delete\", destructive = true) { del() }), onDismissRequest = { show = false })",
   "sources": [
    {
@@ -2515,14 +2106,16 @@
    "dismissFlingDpPerSec": "estimated"
   },
   "alias": "ANIM-16",
-  "group": "Overlays",
+  "group": "Pop-ups",
   "stage": "phone",
-  "measured": false
+  "measured": false,
+  "slug": "action-sheet",
+  "desc": "Two rounded groups of choices rise from the bottom over a dimmed page."
  },
  {
   "code": "OVL-04",
   "folder": "17-banner-notification",
-  "name": "Banner \u00b7 Notification",
+  "name": "Top banner",
   "kt": "Banner.kt",
   "entry": "BannerHost",
   "video": "research: community-measured banner behavior; no video",
@@ -2538,8 +2131,8 @@
    [
     "0",
     "Event arrives",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     ""
    ],
    [
@@ -2588,7 +2181,7 @@
    "swipeFlingDpPerSec": 500,
    "pullDownResistance": 0.2,
    "spring": {
-    "dampingRatio": 0.75,
+    "dampingRatio": 1.0,
     "stiffness": 300
    },
    "exitSpring": {
@@ -2606,7 +2199,7 @@
    "Offline/online status change.",
    "Timer or reminder fired."
   ],
-  "prompt": "Build OVL-04 (Banner \u00b7 Notification) to show an in-app message-received banner over any screen.",
+  "prompt": "Build the \"Top banner\" motion to show an in-app message-received banner over any screen.",
   "snippet": "val state = rememberBannerState()\nBannerHost(state) { AppNav() }\nLaunchedEffect(event) { state.show(BannerData(\"Alex\", \"Lunch at 1?\")) }",
   "sources": [
    {
@@ -2627,14 +2220,16 @@
    "exitSpring": "estimated"
   },
   "alias": "ANIM-17",
-  "group": "Overlays",
+  "group": "Pop-ups",
   "stage": "phone",
-  "measured": false
+  "measured": false,
+  "slug": "top-banner",
+  "desc": "A card drops in from the top of the screen and slides back out."
  },
  {
   "code": "SRC-01",
   "folder": "07-search-bar-expand",
-  "name": "Search Bar \u00b7 Expand",
+  "name": "Expanding search",
   "kt": "ExpandingSearchBar.kt",
   "entry": "ExpandingSearchBar",
   "video": "ScreenRecording 21-14-29 (3.8 s)",
@@ -2649,8 +2244,8 @@
    [
     "0",
     "Tap search",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     ""
    ],
    [
@@ -2700,7 +2295,7 @@
    "circleDp": 44,
    "gapDp": 8,
    "spring": {
-    "dampingRatio": 0.9,
+    "dampingRatio": 1.0,
     "stiffness": 420
    },
    "pillSlideDp": 24,
@@ -2716,12 +2311,14 @@
    "Any list screen with a bottom action bar.",
    "Filter fields that should sit just above the keyboard."
   ],
-  "prompt": "Build SRC-01 (Search Bar \u00b7 Expand) at the bottom of the Sessions list, with a 'New session' pill as the action.",
+  "prompt": "Build the \"Expanding search\" motion at the bottom of the Sessions list, with a 'New session' pill as the action.",
   "snippet": "var expanded by remember { mutableStateOf(false) }\nvar query by remember { mutableStateOf(\"\") }\nColumn(Modifier.fillMaxSize()) {\n    SessionsList(query, Modifier.weight(1f))\n    ExpandingSearchBar(expanded, { expanded = it }, query, { query = it }) {\n        Button(onClick = { /* new session */ }) { Text(\"New session\") }\n    }\n}",
   "alias": "ANIM-07",
   "group": "Search",
   "stage": "phone",
-  "measured": true
+  "measured": true,
+  "slug": "expanding-search",
+  "desc": "A search button grows into a full search field."
  },
  {
   "code": "SRC-02",
@@ -2729,7 +2326,7 @@
   "stage": "phone",
   "measured": true,
   "folder": "29-search-at-the-bottom",
-  "name": "Search \u00b7 At The Bottom",
+  "name": "Bottom search",
   "kt": "SearchAtBottom.kt",
   "entry": "SearchAtBottom",
   "video": "Video by arshan.adili (nav #6)",
@@ -2745,8 +2342,8 @@
    [
     "0",
     "Tap the field",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "focus"
    ],
    [
@@ -2826,7 +2423,7 @@
    "rowStaggerMs": 90,
    "closeTweenMs": 220,
    "spring": {
-    "dampingRatio": 0.95,
+    "dampingRatio": 1.0,
     "stiffness": 290
    }
   },
@@ -2865,14 +2462,16 @@
    "Music or podcast app: quick find above the keyboard.",
    "Any large-phone app where the top search bar is hard to reach."
   ],
-  "prompt": "Build SRC-02 (Search \u00b7 At The Bottom) as the home screen's search. The field floats near the bottom, rides on the keyboard, blurs the page, and shows up to three result rows above it as the user types.",
+  "prompt": "Build the \"Bottom search\" motion as the home screen's search. The field floats near the bottom, rides on the keyboard, blurs the page, and shows up to three result rows above it as the user types.",
   "snippet": "var query by remember { mutableStateOf(\"\") }\nSearchAtBottom(\n    query = query, onQueryChange = { query = it },\n    results = places.filter { it.name.contains(query, true) }.take(3).map { SearchResult(it.id, it.name, it.detail) },\n    onResult = { /* open it */ },\n) {\n    /* page content: blurred and dimmed while the keyboard is up */\n}",
-  "alias": "SRC-02"
+  "alias": "SRC-02",
+  "slug": "bottom-search",
+  "desc": "A search field floats near the bottom, in thumb reach."
  },
  {
   "code": "CTL-01",
   "folder": "09-toggle-switch",
-  "name": "Toggle Switch \u00b7 Thumb Slide",
+  "name": "Toggle",
   "kt": "ToggleSwitch.kt",
   "entry": "ToggleSwitch",
   "video": "research: Apple UISwitch docs (fixed-size control), public measurements 51x31 pt, community write-ups; no video",
@@ -2888,8 +2487,8 @@
    [
     "0",
     "Finger down on switch",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "starts press stretch"
    ],
    [
@@ -2939,11 +2538,11 @@
    "trackOffColor": "#E3E3E3",
    "trackOnColor": "#34B058",
    "spring": {
-    "dampingRatio": 0.75,
+    "dampingRatio": 1.0,
     "stiffness": 500
    },
    "pressSpring": {
-    "dampingRatio": 0.8,
+    "dampingRatio": 1.0,
     "stiffness": 900
    }
   },
@@ -2958,7 +2557,7 @@
    "Permission toggles in onboarding.",
    "Per-item enable switch in a list."
   ],
-  "prompt": "Build CTL-01 (Toggle Switch \u00b7 Thumb Slide) as the notifications toggle in the settings list, with thumb stretch on press.",
+  "prompt": "Build the \"Toggle\" motion as the notifications toggle in the settings list, with thumb stretch on press.",
   "snippet": "var on by remember { mutableStateOf(false) }\nToggleSwitch(checked = on, onCheckedChange = { on = it })",
   "sources": [
    {
@@ -2990,12 +2589,14 @@
   "alias": "ANIM-09",
   "group": "Controls",
   "stage": "bare",
-  "measured": false
+  "measured": false,
+  "slug": "toggle",
+  "desc": "A switch. The round thumb slides from off to on."
  },
  {
   "code": "CTL-02",
   "folder": "10-segmented-control",
-  "name": "Segmented Control \u00b7 Sliding Pill",
+  "name": "Segmented control",
   "kt": "SegmentedControl.kt",
   "entry": "SegmentedControl",
   "video": "research: Apple HIG segmented controls, UISegmentedControl docs, community measurements; no video",
@@ -3011,8 +2612,8 @@
    [
     "0",
     "Finger down on segment",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "pill press scale starts"
    ],
    [
@@ -3056,11 +2657,11 @@
    "pillColor": "#FFFFFF",
    "dragSnapOnRelease": true,
    "spring": {
-    "dampingRatio": 0.85,
+    "dampingRatio": 1.0,
     "stiffness": 450
    },
    "pressSpring": {
-    "dampingRatio": 0.8,
+    "dampingRatio": 1.0,
     "stiffness": 900
    }
   },
@@ -3075,7 +2676,7 @@
    "Chat settings: Model A / Model B / Model C.",
    "Map/list view mode switch."
   ],
-  "prompt": "Build CTL-02 (Segmented Control \u00b7 Sliding Pill) as the All/Unread/Starred filter above the inbox list.",
+  "prompt": "Build the \"Segmented control\" motion as the All/Unread/Starred filter above the inbox list.",
   "snippet": "var sel by remember { mutableIntStateOf(0) }\nSegmentedControl(listOf(\"All\", \"Unread\", \"Starred\"), sel, onSelect = { sel = it })",
   "sources": [
    {
@@ -3103,12 +2704,14 @@
   "alias": "ANIM-10",
   "group": "Controls",
   "stage": "bare",
-  "measured": false
+  "measured": false,
+  "slug": "segmented-control",
+  "desc": "A row of options. A pill slides to the chosen one."
  },
  {
   "code": "CTL-03",
   "folder": "20-picker-wheel",
-  "name": "Picker \u00b7 Wheel",
+  "name": "Wheel picker",
   "kt": "WheelPicker.kt",
   "entry": "WheelPicker",
   "video": "research: Apple HIG pickers; no published row metrics, values measured by convention/estimated",
@@ -3182,7 +2785,7 @@
    "Single-choice list such as unit or country code.",
    "Sort or filter option inside a SHT-04 detent sheet."
   ],
-  "prompt": "Build CTL-03 (Picker \u00b7 Wheel) for choosing the reminder hour in the schedule form.",
+  "prompt": "Build the \"Wheel picker\" motion for choosing the reminder hour in the schedule form.",
   "snippet": "var idx by remember { mutableIntStateOf(8) }\nWheelPicker(items = (0..23).map { \"%02d\".format(it) }, selectedIndex = idx, onSelected = { idx = it })",
   "sources": [
    {
@@ -3207,12 +2810,14 @@
   "alias": "ANIM-20",
   "group": "Controls",
   "stage": "bare",
-  "measured": false
+  "measured": false,
+  "slug": "wheel-picker",
+  "desc": "A vertical wheel. Rows fade and shrink away from the center."
  },
  {
   "code": "LST-01",
   "folder": "11-pull-to-refresh",
-  "name": "Pull To Refresh \u00b7 Rubber Band",
+  "name": "Pull to refresh",
   "kt": "PullToRefresh.kt",
   "entry": "PullToRefreshBox",
   "video": "research: Apple UIRefreshControl docs, Stack Overflow/open-source thresholds (50-98 pt scaled with view height); no video",
@@ -3295,7 +2900,7 @@
    "Orders / history screen.",
    "Any LazyColumn that mirrors server state."
   ],
-  "prompt": "Build LST-01 (Pull To Refresh \u00b7 Rubber Band) on the sessions list, calling reload() when released past the threshold.",
+  "prompt": "Build the \"Pull to refresh\" motion on the sessions list, calling reload() when released past the threshold.",
   "snippet": "var refreshing by remember { mutableStateOf(false) }\nPullToRefreshBox(refreshing, onRefresh = { scope.launch { refreshing = true; reload(); refreshing = false } }) {\n    LazyColumn { items(rows) { RowItem(it) } }\n}",
   "sources": [
    {
@@ -3325,12 +2930,14 @@
   "alias": "ANIM-11",
   "group": "Lists",
   "stage": "phone",
-  "measured": false
+  "measured": false,
+  "slug": "pull-to-refresh",
+  "desc": "Pull a list down to refresh. It eases back when you let go."
  },
  {
   "code": "LST-02",
   "folder": "13-swipe-actions",
-  "name": "Row \u00b7 Swipe Actions",
+  "name": "Swipe row",
   "kt": "SwipeActions.kt",
   "entry": "SwipeActionRow",
   "video": "research: Apple UIKit docs UISwipeActionsConfiguration (performsFirstActionWithFullSwipe); community measurements (no video)",
@@ -3346,8 +2953,8 @@
    [
     "0",
     "Touch down",
-    "\u2014",
-    "\u2014",
+    "—",
+    "—",
     "direction lock after 8 dp"
    ],
    [
@@ -3397,7 +3004,7 @@
    "fullSwipeCollapseMs": 250,
    "rowHeightDp": 64,
    "spring": {
-    "dampingRatio": 0.9,
+    "dampingRatio": 1.0,
     "stiffness": 500
    }
   },
@@ -3423,7 +3030,7 @@
    "Chat list: mute and delete.",
    "Notes list: pin and delete."
   ],
-  "prompt": "Build LST-02 (Row \u00b7 Swipe Actions) on the chat list with Mute and Delete, full swipe deletes.",
+  "prompt": "Build the \"Swipe row\" motion on the chat list with Mute and Delete, full swipe deletes.",
   "snippet": "SwipeActionRow(\n    actions = listOf(SwipeAction(\"Mute\", Color.Gray) { }, SwipeAction(\"Delete\", Color.Red) { onDelete() }),\n) { Text(\"Row\") }",
   "sources": [
    {
@@ -3442,102 +3049,8 @@
   "alias": "ANIM-13",
   "group": "Lists",
   "stage": "phone",
-  "measured": false
- },
- {
-  "code": "LST-03",
-  "folder": "14-rubber-band-overscroll",
-  "name": "Scroll \u00b7 Rubber Band",
-  "kt": "RubberBand.kt",
-  "entry": "RubberBandScroll",
-  "video": "research: community reverse engineering of UIScrollView (gist 6961057, medium articles); Apple DecelerationRate constants (no video)",
-  "summary": "Dragging a scroll view past its top or bottom edge moves the content with growing resistance, never beyond the view size. On release it springs back to the edge. A fling that hits the edge overshoots a little, then returns.",
-  "trigger": "Drag or fling a scroll view beyond its first or last item.",
-  "anatomy": [
-   "Content: any scrolling column.",
-   "Overscroll offset: derived from raw finger distance via the rubber-band curve.",
-   "Spring-back: animates offset to 0 on release, carrying finger velocity.",
-   "Fling: exponential decay; at an edge the leftover velocity feeds the overscroll."
-  ],
-  "timeline": [
-   [
-    "drag past edge",
-    "Offset",
-    "0",
-    "< view size",
-    "b = (1 - 1/(x*0.55/d + 1)) * d, x raw distance, d view length"
-   ],
-   [
-    "release",
-    "Spring-back",
-    "offset",
-    "0",
-    "spring d=0.9 k=250 with release velocity"
-   ],
-   [
-    "fling",
-    "Decay",
-    "v0",
-    "0",
-    "velocity *= 0.998^ms (normal), 0.99^ms (fast)"
-   ],
-   [
-    "fling hits edge",
-    "Overshoot",
-    "0",
-    "small",
-    "leftover velocity continues through the same curve, then spring-back"
-   ]
-  ],
-  "values": {
-   "rubberCoefficient": 0.55,
-   "decelerationNormal": 0.998,
-   "decelerationFast": 0.99,
-   "maxOverscrollFractionOfView": 1.0,
-   "stopVelocityDpPerSec": 10,
-   "spring": {
-    "dampingRatio": 0.9,
-    "stiffness": 250
-   }
-  },
-  "confidence": {
-   "rubberCoefficient": "measured",
-   "decelerationNormal": "documented",
-   "decelerationFast": "documented",
-   "maxOverscrollFractionOfView": "measured",
-   "stopVelocityDpPerSec": "estimated",
-   "spring": "estimated"
-  },
-  "gaps": [
-   "0.55 comes from community reverse engineering; two algebraic forms exist and are equivalent.",
-   "Spring-back values estimated; the system uses its own critically-damped-like curve.",
-   "0.998/0.99 per-millisecond rates were not re-verified on a page this session."
-  ],
-  "placements": [
-   "Any long feed or list.",
-   "Settings screen.",
-   "Chat message history.",
-   "Photo grid."
-  ],
-  "prompt": "Build LST-03 (Scroll \u00b7 Rubber Band) so the feed stretches past top and bottom and springs back.",
-  "snippet": "RubberBandScroll {\n    Column { repeat(30) { Text(\"Row $it\") } }\n}",
-  "sources": [
-   {
-    "url": "https://gist.github.com/originell/6961057",
-    "what": "rubber band formula, constant 0.55"
-   },
-   {
-    "url": "https://medium.com/@esskeetit/scrolling-mechanics-of-uiscrollview-142adee1142c",
-    "what": "deceleration mechanics"
-   },
-   {
-    "url": "https://www.holko.pl/2014/07/06/inertia-bouncing-rubber-banding-uikit-dynamics/",
-    "what": "inertia and bounce write-up"
-   }
-  ],
-  "alias": "ANIM-14",
-  "group": "Lists",
-  "stage": "phone",
-  "measured": false
+  "measured": false,
+  "slug": "swipe-row",
+  "desc": "Drag a row left to reveal action buttons."
  }
 ]

@@ -1,7 +1,7 @@
 {
   "code": "SRC-02",
   "id": "29-search-at-the-bottom",
-  "name": "Search \u00b7 At The Bottom",
+  "name": "Bottom search",
   "source_video": "Video by arshan.adili (nav #6)",
   "android_entry": "android-compose/SearchAtBottom.kt::SearchAtBottom",
   "values": {
@@ -24,7 +24,7 @@
     "rowStaggerMs": 90,
     "closeTweenMs": 220,
     "spring": {
-      "dampingRatio": 0.95,
+      "dampingRatio": 1.0,
       "stiffness": 290
     }
   },

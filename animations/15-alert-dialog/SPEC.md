@@ -1,4 +1,4 @@
-# OVL-02 · Alert · Dialog
+# OVL-02 · Alert
 
 - **Code:** `OVL-02`  **Folder:** `animations/15-alert-dialog/`
 - **Source video:** research: Apple HIG alerts (behavior); community-measured sizes; no video (only motion is specified; ignore app visuals in `frames/`)
@@ -42,7 +42,7 @@ Tap a destructive or confirm action (for example Delete) on the page.
   "pressedFillAlpha": 0.1,
   "paddingDp": 20,
   "spring": {
-    "dampingRatio": 0.9,
+    "dampingRatio": 1.0,
     "stiffness": 500
   }
 }
@@ -73,7 +73,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Permission rationale before a system prompt.
 
 ## Example prompt
-> Build OVL-02 (Alert · Dialog) as the delete-chat confirmation, shown from the chat menu Delete item.
+> Build the "Alert" motion as the delete-chat confirmation, shown from the chat menu Delete item.
 
 ## Example wiring (Compose)
 ```kotlin

@@ -1,7 +1,7 @@
 {
   "code": "NAV-06",
   "id": "23-swipe-back-anywhere",
-  "name": "Navigation \u00b7 Swipe Back Anywhere",
+  "name": "Swipe back anywhere",
   "source_video": "Video by arshan.adili (nav #10)",
   "android_entry": "android-compose/SwipeBackAnywhere.kt::SwipeBackAnywhere",
   "values": {

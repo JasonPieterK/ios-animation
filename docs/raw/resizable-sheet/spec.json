@@ -1,0 +1,38 @@
+{
+  "code": "SHT-04",
+  "id": "19-sheet-detents",
+  "name": "Resizable sheet",
+  "source_video": "research: Apple HIG sheets; WWDC21 session 10063; third-party sheet library defaults",
+  "android_entry": "android-compose/DetentSheet.kt::DetentSheet",
+  "values": {
+    "mediumFraction": 0.5,
+    "largeTopGapDp": 54,
+    "grabberWidthDp": 36,
+    "grabberHeightDp": 5,
+    "grabberTopDp": 5,
+    "sheetCornerDp": 38,
+    "backgroundScale": 0.92,
+    "backgroundCornerDp": 12,
+    "scrimAlpha": 0.2,
+    "flingVelocityDpPerSec": 800,
+    "projectionMs": 150,
+    "spring": {
+      "dampingRatio": 1.0,
+      "stiffness": 400
+    }
+  },
+  "confidence": {
+    "mediumFraction": "documented",
+    "largeTopGapDp": "estimated",
+    "grabberWidthDp": "measured",
+    "grabberHeightDp": "measured",
+    "grabberTopDp": "measured",
+    "sheetCornerDp": "estimated",
+    "backgroundScale": "estimated",
+    "backgroundCornerDp": "estimated",
+    "scrimAlpha": "estimated",
+    "flingVelocityDpPerSec": "estimated",
+    "projectionMs": "estimated",
+    "spring": "estimated"
+  }
+}

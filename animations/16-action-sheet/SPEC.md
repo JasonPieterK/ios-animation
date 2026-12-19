@@ -1,4 +1,4 @@
-# OVL-03 · Action · Sheet
+# OVL-03 · Action sheet
 
 - **Code:** `OVL-03`  **Folder:** `animations/16-action-sheet/`
 - **Source video:** research: Apple HIG action sheets (behavior); community-measured sizes; no video (only motion is specified; ignore app visuals in `frames/`)
@@ -74,7 +74,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Share/export choices from a document.
 
 ## Example prompt
-> Build OVL-03 (Action · Sheet) for the attach button in the chat composer with Photos, Camera, File and a Cancel group.
+> Build the "Action sheet" motion for the attach button in the chat composer with Photos, Camera, File and a Cancel group.
 
 ## Example wiring (Compose)
 ```kotlin

@@ -40,7 +40,7 @@ fun ExpandingSearchBar(
     placeholder: String = "Filter sessions",
     action: @Composable () -> Unit,
 ) {
-    val p by animateFloatAsState(if (expanded) 1f else 0f, spring(dampingRatio = 0.9f, stiffness = 420f), label = "search")
+    val p by animateFloatAsState(if (expanded) 1f else 0f, spring(dampingRatio = 1f, stiffness = 420f), label = "search")
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     val requester = remember { FocusRequester() }

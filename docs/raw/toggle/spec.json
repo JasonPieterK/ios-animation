@@ -1,0 +1,39 @@
+{
+  "code": "CTL-01",
+  "id": "09-toggle-switch",
+  "name": "Toggle",
+  "source_video": "research: Apple UISwitch docs (fixed-size control), public measurements 51x31 pt, community write-ups; no video",
+  "android_entry": "android-compose/ToggleSwitch.kt::ToggleSwitch",
+  "values": {
+    "trackWidthDp": 51,
+    "trackHeightDp": 31,
+    "thumbDp": 27,
+    "thumbInsetDp": 2,
+    "thumbPressedWidthDp": 34,
+    "thumbShadowDp": 3,
+    "commitFraction": 0.5,
+    "trackOffColor": "#E3E3E3",
+    "trackOnColor": "#34B058",
+    "spring": {
+      "dampingRatio": 1.0,
+      "stiffness": 500
+    },
+    "pressSpring": {
+      "dampingRatio": 1.0,
+      "stiffness": 900
+    }
+  },
+  "confidence": {
+    "trackWidthDp": "documented",
+    "trackHeightDp": "documented",
+    "thumbDp": "measured",
+    "thumbInsetDp": "measured",
+    "thumbPressedWidthDp": "estimated",
+    "thumbShadowDp": "estimated",
+    "commitFraction": "estimated",
+    "trackOffColor": "estimated",
+    "trackOnColor": "estimated",
+    "spring": "estimated",
+    "pressSpring": "estimated"
+  }
+}

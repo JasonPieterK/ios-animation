@@ -1,7 +1,7 @@
 {
   "code": "CTL-02",
   "id": "10-segmented-control",
-  "name": "Segmented Control \u00b7 Sliding Pill",
+  "name": "Segmented control",
   "source_video": "research: Apple HIG segmented controls, UISegmentedControl docs, community measurements; no video",
   "android_entry": "android-compose/SegmentedControl.kt::SegmentedControl",
   "values": {
@@ -16,11 +16,11 @@
     "pillColor": "#FFFFFF",
     "dragSnapOnRelease": true,
     "spring": {
-      "dampingRatio": 0.85,
+      "dampingRatio": 1.0,
       "stiffness": 450
     },
     "pressSpring": {
-      "dampingRatio": 0.8,
+      "dampingRatio": 1.0,
       "stiffness": 900
     }
   },

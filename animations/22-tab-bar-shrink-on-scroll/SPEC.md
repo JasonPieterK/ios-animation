@@ -1,4 +1,4 @@
-# TAB-01 · Tab Bar · Shrinks On Scroll
+# TAB-01 · Shrinking tab bar
 
 - **Code:** `TAB-01`  **Folder:** `animations/22-tab-bar-shrink-on-scroll/`
 - **Source video:** Video by arshan.adili (nav #1) (only motion is specified; ignore app visuals in `frames/`)
@@ -80,7 +80,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Any main list with a floating bottom bar.
 
 ## Example prompt
-> Build TAB-01 (Tab Bar · Shrinks On Scroll) as the floating bottom bar of the Explore list. It shrinks to one circle when the user scrolls down and expands when they scroll up.
+> Build the "Shrinking tab bar" motion as the floating bottom bar of the Explore list. It shrinks to one circle when the user scrolls down and expands when they scroll up.
 
 ## Example wiring (Compose)
 ```kotlin

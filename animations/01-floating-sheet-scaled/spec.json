@@ -1,7 +1,7 @@
 {
   "code": "SHT-01",
   "id": "01-floating-sheet-scaled",
-  "name": "Floating Sheet \u00b7 Scaled Page",
+  "name": "Floating sheet",
   "source_video": "ScreenRecording 21-01-52 (4.0 s)",
   "android_entry": "android-compose/FloatingSheet.kt::SheetStyle.Scaled",
   "values": {
@@ -13,7 +13,7 @@
     "backgroundCornerDp": 36,
     "scrimAlpha": 0.35,
     "spring": {
-      "dampingRatio": 0.86,
+      "dampingRatio": 1.0,
       "stiffness": 380
     },
     "dismiss": {

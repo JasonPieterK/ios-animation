@@ -4,39 +4,34 @@ Tell your agent the **code**. Example: *"Build OVL-01 on the chat top bar."* Age
 
 | Code | Name | Folder | Good for |
 |---|---|---|---|
-| `SHT-01` | Floating Sheet · Scaled Page | `01-floating-sheet-scaled` | Settings: tap 'Settings' in the profile menu or tab bar. |
-| `SHT-02` | Floating Sheet · Inset | `02-floating-sheet-inset` | Usage or quota details from a header button. |
-| `SHT-03` | Docked Sheet · Full Height | `04-docked-sheet-full-height` | Activity or history list opened from a header button. |
-| `SHT-04` | Sheet · Detents | `19-sheet-detents` | Maps-style place card: peek at medium, expand to read details. |
-| `SHT-05` | Page Sheet · Scaled Back | `21-page-sheet-scaled-back` | Detail or account screens opened from a list row (Subscriptions, Billing, Privacy). |
-| `NAV-01` | Push Navigation · Slide | `05-push-navigation-slide` | List to detail (a session, a task, a message). |
-| `NAV-02` | Sidebar · Reveal | `06-sidebar-reveal` | Main navigation: Projects, Code, Artifacts, Recents. |
-| `NAV-03` | Sidebar · Scaled Card | `08-sidebar-scaled-card` | Workspace or channel switcher (Everything, channels, folders, New channel). |
-| `NAV-04` | Large Title · Collapse | `12-large-title-collapse` | Inbox or mail list screen. |
-| `NAV-05` | Tab Bar · Selection | `18-tab-bar-selection` | Main app shell: Home, Search, Library, Profile. |
-| `NAV-06` | Navigation · Swipe Back Anywhere | `23-swipe-back-anywhere` | Any pushed detail screen: list to detail, feed to post, settings sub-pages. |
-| `NAV-07` | Navigation · Push-Over Drawer | `30-push-over-drawer` | Main navigation of a media, notes or mail app where the profile sits at the top of the menu. |
-| `NAV-08` | Navigation · Hero Title Collapse | `31-hero-title-collapse` | Place, trail or destination detail pages with a hero photo. |
-| `TAB-01` | Tab Bar · Shrinks On Scroll | `22-tab-bar-shrink-on-scroll` | Travel or listing app: Explore, Saved, Trips, You with a search button. |
-| `TAB-02` | Tab Bar · Floating Pill | `24-tab-bar-floating-pill` | Music or media app: Home, Search, Library, Radio. |
-| `TAB-03` | Tab Bar · Grows Into Menu | `25-tab-bar-grows-into-menu` | Recipe, notes or finance app: a create menu that comes out of the bottom bar. |
-| `TAB-04` | Tab Bar · Swipe Between Tabs | `26-tab-bar-swipe-between-tabs` | Coffee, plants or shop app: 4 sections, each a full page of cards. |
-| `TAB-05` | Tab Bar · Animated Icons | `27-tab-bar-animated-icons` | Plant, habit or weather app: each tab icon reacts in its own way (leaf grows, drop falls). |
-| `TAB-06` | Tab Bar · Hold For Shortcuts | `28-tab-bar-hold-for-shortcuts` | Smart-home or settings app: hold Scenes to pick a scene. |
-| `OVL-01` | Context Menu · Morph | `03-context-menu-morph` | Chat or session screen: the '...' button in the top bar (Pin, Rename, Share, Archive). |
-| `OVL-02` | Alert · Dialog | `15-alert-dialog` | Confirm delete of a chat or project. |
-| `OVL-03` | Action · Sheet | `16-action-sheet` | Message long-press options (Copy, Share, Delete). |
-| `OVL-04` | Banner · Notification | `17-banner-notification` | New message while in another screen. |
-| `SRC-01` | Search Bar · Expand | `07-search-bar-expand` | Sessions or chat list: search plus 'New session' pill at the bottom. |
-| `SRC-02` | Search · At The Bottom | `29-search-at-the-bottom` | Travel or stays app: search bar at the bottom of the home feed. |
-| `CTL-01` | Toggle Switch · Thumb Slide | `09-toggle-switch` | Settings rows: notifications, sync, dark mode. |
-| `CTL-02` | Segmented Control · Sliding Pill | `10-segmented-control` | Filter row above a list: All / Unread / Starred. |
-| `CTL-03` | Picker · Wheel | `20-picker-wheel` | Time or duration picker in a reminder sheet. |
-| `LST-01` | Pull To Refresh · Rubber Band | `11-pull-to-refresh` | Chat or session list: refresh recents. |
-| `LST-02` | Row · Swipe Actions | `13-swipe-actions` | Mail-style inbox: archive and delete. |
-| `LST-03` | Scroll · Rubber Band | `14-rubber-band-overscroll` | Any long feed or list. |
+| `SHT-01` | Floating sheet | `01-floating-sheet-scaled` | Settings: tap 'Settings' in the profile menu or tab bar. |
+| `SHT-03` | Tall sheet | `04-docked-sheet-full-height` | Activity or history list opened from a header button. |
+| `SHT-04` | Resizable sheet | `19-sheet-detents` | Maps-style place card: peek at medium, expand to read details. |
+| `NAV-01` | Push screen | `05-push-navigation-slide` | List to detail (a session, a task, a message). |
+| `NAV-02` | Sidebar | `06-sidebar-reveal` | Main navigation: Projects, Code, Artifacts, Recents. |
+| `NAV-03` | Sidebar card | `08-sidebar-scaled-card` | Workspace or channel switcher (Everything, channels, folders, New channel). |
+| `NAV-04` | Big title | `12-large-title-collapse` | Inbox or mail list screen. |
+| `NAV-05` | Tab highlight | `18-tab-bar-selection` | Main app shell: Home, Search, Library, Profile. |
+| `NAV-06` | Swipe back anywhere | `23-swipe-back-anywhere` | Any pushed detail screen: list to detail, feed to post, settings sub-pages. |
+| `NAV-08` | Hero title | `31-hero-title-collapse` | Place, trail or destination detail pages with a hero photo. |
+| `TAB-01` | Shrinking tab bar | `22-tab-bar-shrink-on-scroll` | Travel or listing app: Explore, Saved, Trips, You with a search button. |
+| `TAB-03` | Tab bar with menu | `25-tab-bar-grows-into-menu` | Recipe, notes or finance app: a create menu that comes out of the bottom bar. |
+| `TAB-04` | Swipe between tabs | `26-tab-bar-swipe-between-tabs` | Coffee, plants or shop app: 4 sections, each a full page of cards. |
+| `TAB-05` | Animated tab icons | `27-tab-bar-animated-icons` | Plant, habit or weather app: each tab icon reacts in its own way (leaf grows, drop falls). |
+| `TAB-06` | Hold for shortcuts | `28-tab-bar-hold-for-shortcuts` | Smart-home or settings app: hold Scenes to pick a scene. |
+| `OVL-01` | Pop-up menu | `03-context-menu-morph` | Chat or session screen: the '...' button in the top bar (Pin, Rename, Share, Archive). |
+| `OVL-02` | Alert | `15-alert-dialog` | Confirm delete of a chat or project. |
+| `OVL-03` | Action sheet | `16-action-sheet` | Message long-press options (Copy, Share, Delete). |
+| `OVL-04` | Top banner | `17-banner-notification` | New message while in another screen. |
+| `SRC-01` | Expanding search | `07-search-bar-expand` | Sessions or chat list: search plus 'New session' pill at the bottom. |
+| `SRC-02` | Bottom search | `29-search-at-the-bottom` | Travel or stays app: search bar at the bottom of the home feed. |
+| `CTL-01` | Toggle | `09-toggle-switch` | Settings rows: notifications, sync, dark mode. |
+| `CTL-02` | Segmented control | `10-segmented-control` | Filter row above a list: All / Unread / Starred. |
+| `CTL-03` | Wheel picker | `20-picker-wheel` | Time or duration picker in a reminder sheet. |
+| `LST-01` | Pull to refresh | `11-pull-to-refresh` | Chat or session list: refresh recents. |
+| `LST-02` | Swipe row | `13-swipe-actions` | Mail-style inbox: archive and delete. |
 
-## SHT-01 · Floating Sheet · Scaled Page
+## SHT-01 · Floating sheet
 
 **Where to put it**
 - Settings: tap 'Settings' in the profile menu or tab bar.
@@ -45,7 +40,7 @@ Tell your agent the **code**. Example: *"Build OVL-01 on the chat top bar."* Age
 - Any secondary screen that should keep the main page visible behind it.
 
 **Prompt to copy**
-> Build SHT-01 (Floating Sheet · Scaled Page) for the Settings screen. Open it when the user taps the Settings row in the profile menu.
+> Build the "Floating sheet" motion for the Settings screen. Open it when the user taps the Settings row in the profile menu.
 
 **Wiring**
 ```kotlin
@@ -59,29 +54,7 @@ FloatingSheetHost(state, sheet = {
 }
 ```
 
-## SHT-02 · Floating Sheet · Inset
-
-**Where to put it**
-- Usage or quota details from a header button.
-- Quick filters or sort options on a list screen.
-- Short info panels (status, details) that need half the screen.
-- Anywhere a small floating panel is enough and the page must stay still.
-
-**Prompt to copy**
-> Build SHT-02 (Floating Sheet · Inset) as the Usage panel. Open it from the 'Usage' button in the top bar.
-
-**Wiring**
-```kotlin
-val state = rememberFloatingSheetState(SheetStyle.Inset)
-FloatingSheetHost(state, sheet = {
-    SheetHeader("Usage", onClose = { scope.launch { state.hide() } })
-    SheetCard { Text("41% used") }
-}) {
-    HomeScreen(onUsageClick = { scope.launch { state.show() } })
-}
-```
-
-## SHT-03 · Docked Sheet · Full Height
+## SHT-03 · Tall sheet
 
 **Where to put it**
 - Activity or history list opened from a header button.
@@ -89,7 +62,7 @@ FloatingSheetHost(state, sheet = {
 - Content that should feel like a second screen but keeps the page visible at the top.
 
 **Prompt to copy**
-> Build SHT-03 (Docked Sheet · Full Height) for the Activity screen. Open it from the clock button in the header.
+> Build the "Tall sheet" motion for the Activity screen. Open it from the clock button in the header.
 
 **Wiring**
 ```kotlin
@@ -102,7 +75,7 @@ FloatingSheetHost(state, sheet = {
 }
 ```
 
-## SHT-04 · Sheet · Detents
+## SHT-04 · Resizable sheet
 
 **Where to put it**
 - Maps-style place card: peek at medium, expand to read details.
@@ -111,7 +84,7 @@ FloatingSheetHost(state, sheet = {
 - Comment thread sheet over a feed.
 
 **Prompt to copy**
-> Build SHT-04 (Sheet · Detents) for the order details panel, opening at medium and expandable to large.
+> Build the "Resizable sheet" motion for the order details panel, opening at medium and expandable to large.
 
 **Wiring**
 ```kotlin
@@ -122,28 +95,7 @@ DetentSheet(
 )
 ```
 
-## SHT-05 · Page Sheet · Scaled Back
-
-**Where to put it**
-- Detail or account screens opened from a list row (Subscriptions, Billing, Privacy).
-- Full-height forms and settings pages that should feel like a second screen above the page.
-- Use SHT-01 instead when the sheet should float with margins.
-
-**Prompt to copy**
-> Build SHT-05 (Page Sheet · Scaled Back) for the Subscriptions row on the Settings screen. Tap the row to open the sheet.
-
-**Wiring**
-```kotlin
-val state = rememberFloatingSheetState(SheetStyle.Page)
-FloatingSheetHost(state, sheet = {
-    SheetHeader("Subscriptions", onClose = { scope.launch { state.hide() } })
-    SheetCard { Text("WhatsApp Plus") }
-}) {
-    SettingsScreen(onSubscriptionsClick = { scope.launch { state.show() } })
-}
-```
-
-## NAV-01 · Push Navigation · Slide
+## NAV-01 · Push screen
 
 **Where to put it**
 - List to detail (a session, a task, a message).
@@ -151,7 +103,7 @@ FloatingSheetHost(state, sheet = {
 - Any drill-down inside the main navigation.
 
 **Prompt to copy**
-> Build NAV-01 (Push Navigation · Slide) for going from the Sessions list to the Session detail screen, with edge-swipe back.
+> Build the "Push screen" motion for going from the Sessions list to the Session detail screen, with edge-swipe back.
 
 **Wiring**
 ```kotlin
@@ -161,7 +113,7 @@ PushNavigation(pushed, onBack = { pushed = false },
     detail = { SessionDetail(onBack = { pushed = false }) })
 ```
 
-## NAV-02 · Sidebar · Reveal
+## NAV-02 · Sidebar
 
 **Where to put it**
 - Main navigation: Projects, Code, Artifacts, Recents.
@@ -169,7 +121,7 @@ PushNavigation(pushed, onBack = { pushed = false },
 - Any top-level menu that replaces a bottom tab bar.
 
 **Prompt to copy**
-> Build NAV-02 (Sidebar · Reveal) as the main navigation. Open it from the hamburger icon in the home top bar.
+> Build the "Sidebar" motion as the main navigation. Open it from the hamburger icon in the home top bar.
 
 **Wiring**
 ```kotlin
@@ -179,7 +131,7 @@ SidebarHost(state, sidebar = { MainNavigation(onItemClick = { scope.launch { sta
 }
 ```
 
-## NAV-03 · Sidebar · Scaled Card
+## NAV-03 · Sidebar card
 
 **Where to put it**
 - Workspace or channel switcher (Everything, channels, folders, New channel).
@@ -187,7 +139,7 @@ SidebarHost(state, sidebar = { MainNavigation(onItemClick = { scope.launch { sta
 - Any sidebar where the page should feel like a card lifted off the background.
 
 **Prompt to copy**
-> Build NAV-03 (Sidebar · Scaled Card) as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.
+> Build the "Sidebar card" motion as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.
 
 **Wiring**
 ```kotlin
@@ -201,7 +153,7 @@ SidebarCardHost(
 }
 ```
 
-## NAV-04 · Large Title · Collapse
+## NAV-04 · Big title
 
 **Where to put it**
 - Inbox or mail list screen.
@@ -210,7 +162,7 @@ SidebarCardHost(
 - Search results with a long list.
 
 **Prompt to copy**
-> Build NAV-04 (Large Title · Collapse) on the Settings screen so the big title shrinks into the top bar as the list scrolls.
+> Build the "Big title" motion on the Settings screen so the big title shrinks into the top bar as the list scrolls.
 
 **Wiring**
 ```kotlin
@@ -219,7 +171,7 @@ LargeTitleScaffold(title = "Settings") { listState ->
 }
 ```
 
-## NAV-05 · Tab Bar · Selection
+## NAV-05 · Tab highlight
 
 **Where to put it**
 - Main app shell: Home, Search, Library, Profile.
@@ -227,7 +179,7 @@ LargeTitleScaffold(title = "Settings") { listState ->
 - Shop app: Browse, Cart, Orders, Account.
 
 **Prompt to copy**
-> Build NAV-05 (Tab Bar · Selection) as the bottom navigation of the app with four tabs.
+> Build the "Tab highlight" motion as the bottom navigation of the app with four tabs.
 
 **Wiring**
 ```kotlin
@@ -239,7 +191,7 @@ SelectionTabBar(
 )
 ```
 
-## NAV-06 · Navigation · Swipe Back Anywhere
+## NAV-06 · Swipe back anywhere
 
 **Where to put it**
 - Any pushed detail screen: list to detail, feed to post, settings sub-pages.
@@ -247,7 +199,7 @@ SelectionTabBar(
 - Screens with a fixed bottom tab bar that stays put during the swipe.
 
 **Prompt to copy**
-> Build NAV-06 (Navigation · Swipe Back Anywhere) for the Lessons list to Lesson detail screen. A right drag anywhere on the detail goes back, vertical scrolling still works.
+> Build the "Swipe back anywhere" motion for the Lessons list to Lesson detail screen. A right drag anywhere on the detail goes back, vertical scrolling still works.
 
 **Wiring**
 ```kotlin
@@ -257,29 +209,7 @@ SwipeBackAnywhere(open, onBack = { open = false },
     detail = { LessonDetail() })
 ```
 
-## NAV-07 · Navigation · Push-Over Drawer
-
-**Where to put it**
-- Main navigation of a media, notes or mail app where the profile sits at the top of the menu.
-- Account or workspace switcher that keeps a peek of the current screen.
-- Any hamburger menu that should feel like pushing the page away, not sliding over it.
-
-**Prompt to copy**
-> Build NAV-07 (Navigation · Push-Over Drawer) as the main menu of the Home screen. The hamburger button opens it, the visible strip of the page closes it.
-
-**Wiring**
-```kotlin
-var open by remember { mutableStateOf(false) }
-PushOverDrawer(open, onOpenChange = { open = it },
-    drawer = { item ->
-        ProfileHeader(Modifier.then(item(0)))
-        listOf("Home", "Library", "Downloads").forEachIndexed { i, t -> MenuRow(t, Modifier.then(item(i + 1))) }
-    }) {
-    HomeScreen(onMenuClick = { open = true })
-}
-```
-
-## NAV-08 · Navigation · Hero Title Collapse
+## NAV-08 · Hero title
 
 **Where to put it**
 - Place, trail or destination detail pages with a hero photo.
@@ -287,7 +217,7 @@ PushOverDrawer(open, onOpenChange = { open = it },
 - Product category pages with a banner above the items.
 
 **Prompt to copy**
-> Build NAV-08 (Navigation · Hero Title Collapse) for the Trail Region screen: big title and subtitle over a hero image, list below. The title shrinks into the top bar while the list scrolls.
+> Build the "Hero title" motion for the Trail Region screen: big title and subtitle over a hero image, list below. The title shrinks into the top bar while the list scrolls.
 
 **Wiring**
 ```kotlin
@@ -300,7 +230,7 @@ HeroTitleCollapse(
 }
 ```
 
-## TAB-01 · Tab Bar · Shrinks On Scroll
+## TAB-01 · Shrinking tab bar
 
 **Where to put it**
 - Travel or listing app: Explore, Saved, Trips, You with a search button.
@@ -309,7 +239,7 @@ HeroTitleCollapse(
 - Any main list with a floating bottom bar.
 
 **Prompt to copy**
-> Build TAB-01 (Tab Bar · Shrinks On Scroll) as the floating bottom bar of the Explore list. It shrinks to one circle when the user scrolls down and expands when they scroll up.
+> Build the "Shrinking tab bar" motion as the floating bottom bar of the Explore list. It shrinks to one circle when the user scrolls down and expands when they scroll up.
 
 **Wiring**
 ```kotlin
@@ -326,30 +256,7 @@ Box(Modifier.fillMaxSize()) {
 }
 ```
 
-## TAB-02 · Tab Bar · Floating Pill
-
-**Where to put it**
-- Music or media app: Home, Search, Library, Radio.
-- Any main screen with 3 to 5 bottom tabs over a scrolling list.
-- Retail or booking app where the tab bar floats over content.
-
-**Prompt to copy**
-> Build TAB-02 (Tab Bar · Floating Pill) as the main bottom navigation. When a tab is tapped the highlight lens stretches to it like elastic: the leading edge overshoots, the trailing edge follows 100 ms later.
-
-**Wiring**
-```kotlin
-var sel by remember { mutableIntStateOf(0) }
-Box(Modifier.fillMaxSize()) {
-    LazyColumn(Modifier.fillMaxSize()) { /* items */ }
-    TabBarFloatingPill(
-        labels = listOf("Home", "Search", "Library", "Radio"),
-        selected = sel, onSelect = { sel = it },
-        modifier = Modifier.align(Alignment.BottomCenter),
-    )
-}
-```
-
-## TAB-03 · Tab Bar · Grows Into Menu
+## TAB-03 · Tab bar with menu
 
 **Where to put it**
 - Recipe, notes or finance app: a create menu that comes out of the bottom bar.
@@ -357,7 +264,7 @@ Box(Modifier.fillMaxSize()) {
 - Quick-actions menu that should feel attached to the bar.
 
 **Prompt to copy**
-> Build TAB-03 (Tab Bar · Grows Into Menu) on the bottom bar. Tapping the round add button makes the bar grow upward into a menu panel with a springy overshoot; tabs fade out, the page blurs and dims, menu rows fade in one by one.
+> Build the "Tab bar with menu" motion on the bottom bar. Tapping the round add button makes the bar grow upward into a menu panel with a springy overshoot; tabs fade out, the page blurs and dims, menu rows fade in one by one.
 
 **Wiring**
 ```kotlin
@@ -374,7 +281,7 @@ Box(Modifier.fillMaxSize()) {
 }
 ```
 
-## TAB-04 · Tab Bar · Swipe Between Tabs
+## TAB-04 · Swipe between tabs
 
 **Where to put it**
 - Coffee, plants or shop app: 4 sections, each a full page of cards.
@@ -382,7 +289,7 @@ Box(Modifier.fillMaxSize()) {
 - Any app with 3-5 peer sections where swiping feels natural.
 
 **Prompt to copy**
-> Build TAB-04 (Tab Bar · Swipe Between Tabs) as the main screen. Pages swipe sideways and the floating bar's capsule follows the swipe.
+> Build the "Swipe between tabs" motion as the main screen. Pages swipe sideways and the floating bar's capsule follows the swipe.
 
 **Wiring**
 ```kotlin
@@ -393,7 +300,7 @@ TabBarSwipeTabs(
 ) { index -> ScreenFor(index) }
 ```
 
-## TAB-05 · Tab Bar · Animated Icons
+## TAB-05 · Animated tab icons
 
 **Where to put it**
 - Plant, habit or weather app: each tab icon reacts in its own way (leaf grows, drop falls).
@@ -401,7 +308,7 @@ TabBarSwipeTabs(
 - Any bottom bar where the tap needs a small reward.
 
 **Prompt to copy**
-> Build TAB-05 (Tab Bar · Animated Icons) as the bottom bar. Each tab icon plays a short one-shot animation when tapped.
+> Build the "Animated tab icons" motion as the bottom bar. Each tab icon plays a short one-shot animation when tapped.
 
 **Wiring**
 ```kotlin
@@ -413,7 +320,7 @@ TabBarAnimatedIcons(
 )
 ```
 
-## TAB-06 · Tab Bar · Hold For Shortcuts
+## TAB-06 · Hold for shortcuts
 
 **Where to put it**
 - Smart-home or settings app: hold Scenes to pick a scene.
@@ -422,7 +329,7 @@ TabBarAnimatedIcons(
 - Any bottom tab bar where a tab has 3-5 quick actions.
 
 **Prompt to copy**
-> Build TAB-06 (Tab Bar · Hold For Shortcuts) on the main bottom tab bar. Long-pressing the Scenes tab fills a ring, blurs and dims the page and pops a shortcut card above the tab.
+> Build the "Hold for shortcuts" motion on the main bottom tab bar. Long-pressing the Scenes tab fills a ring, blurs and dims the page and pops a shortcut card above the tab.
 
 **Wiring**
 ```kotlin
@@ -437,7 +344,7 @@ TabBarHoldShortcuts(
 }
 ```
 
-## OVL-01 · Context Menu · Morph
+## OVL-01 · Pop-up menu
 
 **Where to put it**
 - Chat or session screen: the '...' button in the top bar (Pin, Rename, Share, Archive).
@@ -445,7 +352,7 @@ TabBarHoldShortcuts(
 - Any toolbar button that opens 4 to 8 quick actions.
 
 **Prompt to copy**
-> Build OVL-01 (Context Menu · Morph) on the '...' button in the chat screen top bar with items Pin, Rename, Share, Archive, Send feedback.
+> Build the "Pop-up menu" motion on the '...' button in the chat screen top bar with items Pin, Rename, Share, Archive, Send feedback.
 
 **Wiring**
 ```kotlin
@@ -461,7 +368,7 @@ Box(Modifier.fillMaxSize()) {
 }
 ```
 
-## OVL-02 · Alert · Dialog
+## OVL-02 · Alert
 
 **Where to put it**
 - Confirm delete of a chat or project.
@@ -470,7 +377,7 @@ Box(Modifier.fillMaxSize()) {
 - Permission rationale before a system prompt.
 
 **Prompt to copy**
-> Build OVL-02 (Alert · Dialog) as the delete-chat confirmation, shown from the chat menu Delete item.
+> Build the "Alert" motion as the delete-chat confirmation, shown from the chat menu Delete item.
 
 **Wiring**
 ```kotlin
@@ -478,7 +385,7 @@ var show by remember { mutableStateOf(false) }
 AlertDialogHost(visible = show, title = "Delete chat?", message = "This cannot be undone.", buttons = listOf(AlertButton("Cancel") { show = false }, AlertButton("Delete", destructive = true) { show = false; vm.delete() }), onDismissRequest = { show = false })
 ```
 
-## OVL-03 · Action · Sheet
+## OVL-03 · Action sheet
 
 **Where to put it**
 - Message long-press options (Copy, Share, Delete).
@@ -487,7 +394,7 @@ AlertDialogHost(visible = show, title = "Delete chat?", message = "This cannot b
 - Share/export choices from a document.
 
 **Prompt to copy**
-> Build OVL-03 (Action · Sheet) for the attach button in the chat composer with Photos, Camera, File and a Cancel group.
+> Build the "Action sheet" motion for the attach button in the chat composer with Photos, Camera, File and a Cancel group.
 
 **Wiring**
 ```kotlin
@@ -495,7 +402,7 @@ var show by remember { mutableStateOf(false) }
 ActionSheetHost(visible = show, actions = listOf(SheetAction("Photos") { pick() }, SheetAction("Delete", destructive = true) { del() }), onDismissRequest = { show = false })
 ```
 
-## OVL-04 · Banner · Notification
+## OVL-04 · Top banner
 
 **Where to put it**
 - New message while in another screen.
@@ -504,7 +411,7 @@ ActionSheetHost(visible = show, actions = listOf(SheetAction("Photos") { pick() 
 - Timer or reminder fired.
 
 **Prompt to copy**
-> Build OVL-04 (Banner · Notification) to show an in-app message-received banner over any screen.
+> Build the "Top banner" motion to show an in-app message-received banner over any screen.
 
 **Wiring**
 ```kotlin
@@ -513,7 +420,7 @@ BannerHost(state) { AppNav() }
 LaunchedEffect(event) { state.show(BannerData("Alex", "Lunch at 1?")) }
 ```
 
-## SRC-01 · Search Bar · Expand
+## SRC-01 · Expanding search
 
 **Where to put it**
 - Sessions or chat list: search plus 'New session' pill at the bottom.
@@ -521,7 +428,7 @@ LaunchedEffect(event) { state.show(BannerData("Alex", "Lunch at 1?")) }
 - Filter fields that should sit just above the keyboard.
 
 **Prompt to copy**
-> Build SRC-01 (Search Bar · Expand) at the bottom of the Sessions list, with a 'New session' pill as the action.
+> Build the "Expanding search" motion at the bottom of the Sessions list, with a 'New session' pill as the action.
 
 **Wiring**
 ```kotlin
@@ -535,7 +442,7 @@ Column(Modifier.fillMaxSize()) {
 }
 ```
 
-## SRC-02 · Search · At The Bottom
+## SRC-02 · Bottom search
 
 **Where to put it**
 - Travel or stays app: search bar at the bottom of the home feed.
@@ -544,7 +451,7 @@ Column(Modifier.fillMaxSize()) {
 - Any large-phone app where the top search bar is hard to reach.
 
 **Prompt to copy**
-> Build SRC-02 (Search · At The Bottom) as the home screen's search. The field floats near the bottom, rides on the keyboard, blurs the page, and shows up to three result rows above it as the user types.
+> Build the "Bottom search" motion as the home screen's search. The field floats near the bottom, rides on the keyboard, blurs the page, and shows up to three result rows above it as the user types.
 
 **Wiring**
 ```kotlin
@@ -558,7 +465,7 @@ SearchAtBottom(
 }
 ```
 
-## CTL-01 · Toggle Switch · Thumb Slide
+## CTL-01 · Toggle
 
 **Where to put it**
 - Settings rows: notifications, sync, dark mode.
@@ -567,7 +474,7 @@ SearchAtBottom(
 - Per-item enable switch in a list.
 
 **Prompt to copy**
-> Build CTL-01 (Toggle Switch · Thumb Slide) as the notifications toggle in the settings list, with thumb stretch on press.
+> Build the "Toggle" motion as the notifications toggle in the settings list, with thumb stretch on press.
 
 **Wiring**
 ```kotlin
@@ -575,7 +482,7 @@ var on by remember { mutableStateOf(false) }
 ToggleSwitch(checked = on, onCheckedChange = { on = it })
 ```
 
-## CTL-02 · Segmented Control · Sliding Pill
+## CTL-02 · Segmented control
 
 **Where to put it**
 - Filter row above a list: All / Unread / Starred.
@@ -584,7 +491,7 @@ ToggleSwitch(checked = on, onCheckedChange = { on = it })
 - Map/list view mode switch.
 
 **Prompt to copy**
-> Build CTL-02 (Segmented Control · Sliding Pill) as the All/Unread/Starred filter above the inbox list.
+> Build the "Segmented control" motion as the All/Unread/Starred filter above the inbox list.
 
 **Wiring**
 ```kotlin
@@ -592,7 +499,7 @@ var sel by remember { mutableIntStateOf(0) }
 SegmentedControl(listOf("All", "Unread", "Starred"), sel, onSelect = { sel = it })
 ```
 
-## CTL-03 · Picker · Wheel
+## CTL-03 · Wheel picker
 
 **Where to put it**
 - Time or duration picker in a reminder sheet.
@@ -601,7 +508,7 @@ SegmentedControl(listOf("All", "Unread", "Starred"), sel, onSelect = { sel = it 
 - Sort or filter option inside a SHT-04 detent sheet.
 
 **Prompt to copy**
-> Build CTL-03 (Picker · Wheel) for choosing the reminder hour in the schedule form.
+> Build the "Wheel picker" motion for choosing the reminder hour in the schedule form.
 
 **Wiring**
 ```kotlin
@@ -609,7 +516,7 @@ var idx by remember { mutableIntStateOf(8) }
 WheelPicker(items = (0..23).map { "%02d".format(it) }, selectedIndex = idx, onSelected = { idx = it })
 ```
 
-## LST-01 · Pull To Refresh · Rubber Band
+## LST-01 · Pull to refresh
 
 **Where to put it**
 - Chat or session list: refresh recents.
@@ -618,7 +525,7 @@ WheelPicker(items = (0..23).map { "%02d".format(it) }, selectedIndex = idx, onSe
 - Any LazyColumn that mirrors server state.
 
 **Prompt to copy**
-> Build LST-01 (Pull To Refresh · Rubber Band) on the sessions list, calling reload() when released past the threshold.
+> Build the "Pull to refresh" motion on the sessions list, calling reload() when released past the threshold.
 
 **Wiring**
 ```kotlin
@@ -628,7 +535,7 @@ PullToRefreshBox(refreshing, onRefresh = { scope.launch { refreshing = true; rel
 }
 ```
 
-## LST-02 · Row · Swipe Actions
+## LST-02 · Swipe row
 
 **Where to put it**
 - Mail-style inbox: archive and delete.
@@ -637,31 +544,13 @@ PullToRefreshBox(refreshing, onRefresh = { scope.launch { refreshing = true; rel
 - Notes list: pin and delete.
 
 **Prompt to copy**
-> Build LST-02 (Row · Swipe Actions) on the chat list with Mute and Delete, full swipe deletes.
+> Build the "Swipe row" motion on the chat list with Mute and Delete, full swipe deletes.
 
 **Wiring**
 ```kotlin
 SwipeActionRow(
     actions = listOf(SwipeAction("Mute", Color.Gray) { }, SwipeAction("Delete", Color.Red) { onDelete() }),
 ) { Text("Row") }
-```
-
-## LST-03 · Scroll · Rubber Band
-
-**Where to put it**
-- Any long feed or list.
-- Settings screen.
-- Chat message history.
-- Photo grid.
-
-**Prompt to copy**
-> Build LST-03 (Scroll · Rubber Band) so the feed stretches past top and bottom and springs back.
-
-**Wiring**
-```kotlin
-RubberBandScroll {
-    Column { repeat(30) { Text("Row $it") } }
-}
 ```
 
 ## Combining

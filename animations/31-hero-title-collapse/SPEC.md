@@ -1,4 +1,4 @@
-# NAV-08 · Navigation · Hero Title Collapse
+# NAV-08 · Hero title
 
 - **Code:** `NAV-08`  **Folder:** `animations/31-hero-title-collapse/`
 - **Source video:** Video by arshan.adili (nav #9) (only motion is specified; ignore app visuals in `frames/`)
@@ -65,7 +65,7 @@ Scroll the list up and down. Everything is linked to the scroll offset, so scrol
 - Product category pages with a banner above the items.
 
 ## Example prompt
-> Build NAV-08 (Navigation · Hero Title Collapse) for the Trail Region screen: big title and subtitle over a hero image, list below. The title shrinks into the top bar while the list scrolls.
+> Build the "Hero title" motion for the Trail Region screen: big title and subtitle over a hero image, list below. The title shrinks into the top bar while the list scrolls.
 
 ## Example wiring (Compose)
 ```kotlin

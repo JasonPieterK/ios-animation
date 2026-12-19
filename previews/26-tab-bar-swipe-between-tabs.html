@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>TAB-04 · Tab Bar · Swipe Between Tabs</title>
+<!doctype html><meta charset=utf-8><title>TAB-04 · Swipe between tabs</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}
 :root{--red:#E63222;--blue:#1F3FA8;--yellow:#F6C400;--black:#111;--paper:#F2EDE1;--white:#fff;--f:"Futura","Century Gothic","Avenir Next","Helvetica Neue",Arial,sans-serif}
@@ -36,17 +36,20 @@ body.mini{padding:0!important;background:transparent;display:flex;align-items:fl
 body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.mini.bare #stage{transform-origin:50% 50%}body.mini.bare #phone{box-shadow:none;border:0}
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
+
+html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
+body.mini{background:transparent}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="25-tab-bar-grows-into-menu.html">‹ TAB-03</a><span class=mid>TAB-04 · 17 of 31 · ← → keys</span><a class=next href="27-tab-bar-animated-icons.html">TAB-05 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="25-tab-bar-grows-into-menu.html">‹ TAB-03</a><span class=mid>TAB-04 · 13 of 26 · ← → keys</span><a class=next href="27-tab-bar-animated-icons.html">TAB-05 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<div class=codeline><span class=mark id=mark></span><span class=chip>TAB-04</span></div><h1>Tab Bar · Swipe Between Tabs</h1><p>Full-width pages sit side by side in a horizontal pager. Dragging sideways moves the pages 1:1 with the finger. A floating tab bar at the bottom holds 4 tabs; a dark capsule behind the selected tab is slid by the same offset, so it travels between tabs while the pages travel, and each label turns light as the capsule passes under it and dark as it leaves. On release the pages settle with a critically damped spring and the capsule settles with them.</p>
+<div class=codeline><span class=mark id=mark></span><span class=chip>TAB-04</span></div><h1>Swipe between tabs</h1><p>Full-width pages sit side by side in a horizontal pager. Dragging sideways moves the pages 1:1 with the finger. A floating tab bar at the bottom holds 4 tabs; a dark capsule behind the selected tab is slid by the same offset, so it travels between tabs while the pages travel, and each label turns light as the capsule passes under it and dark as it leaves. On release the pages settle with a critically damped spring and the capsule settles with them.</p>
 <div class=hint><b>Try it</b>Horizontal drag on the page area (or a tap on a tab). Scroll-linked while the finger is down; spring after release. You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> SLOW-MO 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build TAB-04 (Tab Bar · Swipe Between Tabs) as the main screen. Pages swipe sideways and the floating bar&#x27;s capsule follows the swipe.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/26-tab-bar-swipe-between-tabs/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Swipe between tabs&quot; motion as the main screen. Pages swipe sideways and the floating bar&#x27;s capsule follows the swipe.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/26-tab-bar-swipe-between-tabs/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "TAB-04", "id": "26-tab-bar-swipe-between-tabs", "name": "Tab Bar \u00b7 Swipe Between Tabs", "stage": "phone", "values": {"pages": 4, "barHeightDp": 64, "barInsetDp": 24, "barBottomDp": 25, "capsuleWidthDp": 72, "capsuleHeightDp": 56, "pageInsetDp": 20, "iconDp": 20, "snapFraction": 0.5, "flingVelocityDpPerSec": 400, "spring": {"dampingRatio": 1.0, "stiffness": 400}}}</script><script src=preview.js></script>
+<script>window.SPEC={"code": "TAB-04", "id": "26-tab-bar-swipe-between-tabs", "name": "Swipe between tabs", "stage": "phone", "values": {"pages": 4, "barHeightDp": 64, "barInsetDp": 24, "barBottomDp": 25, "capsuleWidthDp": 72, "capsuleHeightDp": 56, "pageInsetDp": 20, "iconDp": 20, "snapFraction": 0.5, "flingVelocityDpPerSec": 400, "spring": {"dampingRatio": 1.0, "stiffness": 400}}}</script><script src=preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

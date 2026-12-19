@@ -1,4 +1,4 @@
-# SRC-02 · Search · At The Bottom
+# SRC-02 · Bottom search
 
 - **Code:** `SRC-02`  **Folder:** `animations/29-search-at-the-bottom/`
 - **Source video:** Video by arshan.adili (nav #6) (only motion is specified; ignore app visuals in `frames/`)
@@ -55,7 +55,7 @@ Tap the field (focus) opens the keyboard. Each typed character updates the resul
   "rowStaggerMs": 90,
   "closeTweenMs": 220,
   "spring": {
-    "dampingRatio": 0.95,
+    "dampingRatio": 1.0,
     "stiffness": 290
   }
 }
@@ -94,7 +94,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Any large-phone app where the top search bar is hard to reach.
 
 ## Example prompt
-> Build SRC-02 (Search · At The Bottom) as the home screen's search. The field floats near the bottom, rides on the keyboard, blurs the page, and shows up to three result rows above it as the user types.
+> Build the "Bottom search" motion as the home screen's search. The field floats near the bottom, rides on the keyboard, blurs the page, and shows up to three result rows above it as the user types.
 
 ## Example wiring (Compose)
 ```kotlin

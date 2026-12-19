@@ -32,7 +32,7 @@ object BannerSpec {
     const val swipeDismissDp = 24
     const val swipeFlingDpPerSec = 500f
     const val pullDownResistance = 0.2f
-    const val damping = 0.75f
+    const val damping = 1f
     const val stiffness = 300f
     const val exitDamping = 1f
     const val exitStiffness = 500f

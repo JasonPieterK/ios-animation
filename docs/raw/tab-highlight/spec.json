@@ -1,0 +1,40 @@
+{
+  "code": "NAV-05",
+  "id": "18-tab-bar-selection",
+  "name": "Tab highlight",
+  "source_video": "research: Apple HIG tab bars; third-party design wiki (49 pt); estimated springs",
+  "android_entry": "android-compose/TabBar.kt::SelectionTabBar",
+  "values": {
+    "barHeightDp": 49,
+    "iconDp": 25,
+    "indicatorWidthDp": 64,
+    "indicatorHeightDp": 32,
+    "unselectedAlpha": 0.45,
+    "pressScale": 0.9,
+    "spring": {
+      "dampingRatio": 1.0,
+      "stiffness": 600
+    },
+    "bounceSpring": {
+      "dampingRatio": 1.0,
+      "stiffness": 500
+    },
+    "pressSpring": {
+      "dampingRatio": 1.0,
+      "stiffness": 900
+    },
+    "bounceScale": 1.0
+  },
+  "confidence": {
+    "barHeightDp": "measured",
+    "iconDp": "documented",
+    "indicatorWidthDp": "estimated",
+    "indicatorHeightDp": "estimated",
+    "unselectedAlpha": "estimated",
+    "pressScale": "estimated",
+    "bounceScale": "estimated",
+    "spring": "estimated",
+    "bounceSpring": "estimated",
+    "pressSpring": "estimated"
+  }
+}

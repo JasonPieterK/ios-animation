@@ -1,4 +1,4 @@
-# NAV-05 · Tab Bar · Selection
+# NAV-05 · Tab highlight
 
 - **Code:** `NAV-05`  **Folder:** `animations/18-tab-bar-selection/`
 - **Source video:** research: Apple HIG tab bars; third-party design wiki (49 pt); estimated springs (only motion is specified; ignore app visuals in `frames/`)
@@ -39,19 +39,19 @@ Tap a tab. Tap the already selected tab does nothing (or scrolls to top, app dec
   "indicatorHeightDp": 32,
   "unselectedAlpha": 0.45,
   "pressScale": 0.9,
-  "bounceScale": 1.18,
   "spring": {
-    "dampingRatio": 0.6,
+    "dampingRatio": 1.0,
     "stiffness": 600
   },
   "bounceSpring": {
-    "dampingRatio": 0.35,
+    "dampingRatio": 1.0,
     "stiffness": 500
   },
   "pressSpring": {
     "dampingRatio": 1.0,
     "stiffness": 900
-  }
+  },
+  "bounceScale": 1.0
 }
 ```
 
@@ -80,7 +80,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Shop app: Browse, Cart, Orders, Account.
 
 ## Example prompt
-> Build NAV-05 (Tab Bar · Selection) as the bottom navigation of the app with four tabs.
+> Build the "Tab highlight" motion as the bottom navigation of the app with four tabs.
 
 ## Example wiring (Compose)
 ```kotlin

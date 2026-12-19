@@ -1,4 +1,4 @@
-# TAB-06 · Tab Bar · Hold For Shortcuts
+# TAB-06 · Hold for shortcuts
 
 - **Code:** `TAB-06`  **Folder:** `animations/28-tab-bar-hold-for-shortcuts/`
 - **Source video:** Video by arshan.adili (nav #8) (only motion is specified; ignore app visuals in `frames/`)
@@ -67,7 +67,7 @@ Press and hold a tab for about 390 ms without moving (long press). A quick tap s
   "rowFadeProgress": 0.25,
   "closeTweenMs": 180,
   "spring": {
-    "dampingRatio": 0.58,
+    "dampingRatio": 1.0,
     "stiffness": 190
   }
 }
@@ -115,7 +115,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Any bottom tab bar where a tab has 3-5 quick actions.
 
 ## Example prompt
-> Build TAB-06 (Tab Bar · Hold For Shortcuts) on the main bottom tab bar. Long-pressing the Scenes tab fills a ring, blurs and dims the page and pops a shortcut card above the tab.
+> Build the "Hold for shortcuts" motion on the main bottom tab bar. Long-pressing the Scenes tab fills a ring, blurs and dims the page and pops a shortcut card above the tab.
 
 ## Example wiring (Compose)
 ```kotlin

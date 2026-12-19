@@ -1,7 +1,7 @@
 {
   "code": "TAB-06",
   "id": "28-tab-bar-hold-for-shortcuts",
-  "name": "Tab Bar \u00b7 Hold For Shortcuts",
+  "name": "Hold for shortcuts",
   "source_video": "Video by arshan.adili (nav #8)",
   "android_entry": "android-compose/TabBarHoldShortcuts.kt::TabBarHoldShortcuts",
   "values": {
@@ -33,7 +33,7 @@
     "rowFadeProgress": 0.25,
     "closeTweenMs": 180,
     "spring": {
-      "dampingRatio": 0.58,
+      "dampingRatio": 1.0,
       "stiffness": 190
     }
   },

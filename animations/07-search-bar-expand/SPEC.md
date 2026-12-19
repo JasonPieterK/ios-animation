@@ -1,4 +1,4 @@
-# SRC-01 · Search Bar · Expand
+# SRC-01 · Expanding search
 
 - **Code:** `SRC-01`  **Folder:** `animations/07-search-bar-expand/`
 - **Source video:** ScreenRecording 21-14-29 (3.8 s) (only motion is specified; ignore app visuals in `frames/`)
@@ -36,7 +36,7 @@ Tap the round search button.
   "circleDp": 44,
   "gapDp": 8,
   "spring": {
-    "dampingRatio": 0.9,
+    "dampingRatio": 1.0,
     "stiffness": 420
   },
   "pillSlideDp": 24,
@@ -52,7 +52,7 @@ Tap the round search button.
 - Filter fields that should sit just above the keyboard.
 
 ## Example prompt
-> Build SRC-01 (Search Bar · Expand) at the bottom of the Sessions list, with a 'New session' pill as the action.
+> Build the "Expanding search" motion at the bottom of the Sessions list, with a 'New session' pill as the action.
 
 ## Example wiring (Compose)
 ```kotlin

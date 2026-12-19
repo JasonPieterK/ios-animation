@@ -12,6 +12,7 @@ jobs:
         with: { python-version: "3.x" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: python3 tools/check.py
       # No drift: generated Expo files must match catalog.json.
       - run: python3 tools/build_expo.py
       - run: git diff --exit-code

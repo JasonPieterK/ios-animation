@@ -1,4 +1,4 @@
-# TAB-05 · Tab Bar · Animated Icons
+# TAB-05 · Animated tab icons
 
 - **Code:** `TAB-05`  **Folder:** `animations/27-tab-bar-animated-icons/`
 - **Source video:** Video by arshan.adili (nav #5) (only motion is specified; ignore app visuals in `frames/`)
@@ -98,7 +98,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Any bottom bar where the tap needs a small reward.
 
 ## Example prompt
-> Build TAB-05 (Tab Bar · Animated Icons) as the bottom bar. Each tab icon plays a short one-shot animation when tapped.
+> Build the "Animated tab icons" motion as the bottom bar. Each tab icon plays a short one-shot animation when tapped.
 
 ## Example wiring (Compose)
 ```kotlin

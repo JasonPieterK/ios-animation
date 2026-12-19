@@ -36,7 +36,7 @@ fun MorphMenu(
 ) {
     val p = remember { Animatable(0f) }
     LaunchedEffect(visible) {
-        if (visible) p.animateTo(1f, spring(dampingRatio = 0.78f, stiffness = 520f))
+        if (visible) p.animateTo(1f, spring(dampingRatio = 1f, stiffness = 520f))
         else p.animateTo(0f, tween(180, easing = FastOutLinearInEasing))
     }
     if (p.value <= 0.001f && !visible) return

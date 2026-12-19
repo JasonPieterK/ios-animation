@@ -1,4 +1,4 @@
-# NAV-03 · Sidebar · Scaled Card
+# NAV-03 · Sidebar card
 
 - **Code:** `NAV-03`  **Folder:** `animations/08-sidebar-scaled-card/`
 - **Source video:** 1000051292 (5.6 s, iPad split view, dark theme) (only motion is specified; ignore app visuals in `frames/`)
@@ -56,7 +56,7 @@ Tap the menu icon top-left, or swipe right. Tap the visible card, swipe left, or
 - Any sidebar where the page should feel like a card lifted off the background.
 
 ## Example prompt
-> Build NAV-03 (Sidebar · Scaled Card) as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.
+> Build the "Sidebar card" motion as the channel sidebar. Open it from the menu icon in the chat top bar; keep the 'Claude Duet' title fixed and fade in the channel list.
 
 ## Example wiring (Compose)
 ```kotlin

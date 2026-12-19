@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>TAB-05 · Tab Bar · Animated Icons</title>
+<!doctype html><meta charset=utf-8><title>TAB-05 · Animated tab icons</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}
 :root{--red:#E63222;--blue:#1F3FA8;--yellow:#F6C400;--black:#111;--paper:#F2EDE1;--white:#fff;--f:"Futura","Century Gothic","Avenir Next","Helvetica Neue",Arial,sans-serif}
@@ -36,17 +36,20 @@ body.mini{padding:0!important;background:transparent;display:flex;align-items:fl
 body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.mini.bare #stage{transform-origin:50% 50%}body.mini.bare #phone{box-shadow:none;border:0}
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
+
+html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
+body.mini{background:transparent}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="26-tab-bar-swipe-between-tabs.html">‹ TAB-04</a><span class=mid>TAB-05 · 18 of 31 · ← → keys</span><a class=next href="28-tab-bar-hold-for-shortcuts.html">TAB-06 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="26-tab-bar-swipe-between-tabs.html">‹ TAB-04</a><span class=mid>TAB-05 · 14 of 26 · ← → keys</span><a class=next href="28-tab-bar-hold-for-shortcuts.html">TAB-06 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<div class=codeline><span class=mark id=mark></span><span class=chip>TAB-05</span></div><h1>Tab Bar · Animated Icons</h1><p>A plain floating bottom bar with 4 icon + label tabs. Tapping a tab makes its own icon play a short one-shot animation (about 0.8 s) and the label takes the tab&#x27;s colour. In the clip, the drop icon lifts as an outline, fills from the bottom, falls back and bursts a ring and a fan of small dots; the leaf icon pops 25% bigger while turning solid and straightening, and two small specks float up and fade.</p>
+<div class=codeline><span class=mark id=mark></span><span class=chip>TAB-05</span></div><h1>Animated tab icons</h1><p>A plain floating bottom bar with 4 icon + label tabs. Tapping a tab makes its own icon play a short one-shot animation (about 0.8 s) and the label takes the tab&#x27;s colour. In the clip, the drop icon lifts as an outline, fills from the bottom, falls back and bursts a ring and a fan of small dots; the leaf icon pops 25% bigger while turning solid and straightening, and two small specks float up and fade.</p>
 <div class=hint><b>Try it</b>Tap a tab. Time-based tween (no spring), plays once, restarts from 0 on every tap. You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> SLOW-MO 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build TAB-05 (Tab Bar · Animated Icons) as the bottom bar. Each tab icon plays a short one-shot animation when tapped.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/27-tab-bar-animated-icons/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Animated tab icons&quot; motion as the bottom bar. Each tab icon plays a short one-shot animation when tapped.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/27-tab-bar-animated-icons/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "TAB-05", "id": "27-tab-bar-animated-icons", "name": "Tab Bar \u00b7 Animated Icons", "stage": "phone", "values": {"barHeightDp": 82, "barInsetDp": 16, "barBottomDp": 27, "iconDp": 30, "labelFadeMs": 150, "liftDp": 24, "liftMs": 100, "fillStartMs": 80, "fillMs": 140, "fallStartMs": 180, "fallMs": 80, "ringStartMs": 210, "ringMs": 440, "ringStartRadiusDp": 14, "ringEndRadiusDp": 68, "dotCount": 7, "dotsMs": 590, "dotStartRadiusDp": 24, "dotEndRadiusDp": 60, "dotSizeDp": 8, "leafFillMs": 150, "leafScalePeak": 1.25, "leafPopMs": 140, "leafSettleMs": 160, "leafRotateDeg": 25, "leafSpecks": 2, "leafSpeckRiseDp": 28, "leafSpeckMs": 600, "totalMs": 800}}</script><script src=preview.js></script>
+<script>window.SPEC={"code": "TAB-05", "id": "27-tab-bar-animated-icons", "name": "Animated tab icons", "stage": "phone", "values": {"barHeightDp": 82, "barInsetDp": 16, "barBottomDp": 27, "iconDp": 30, "labelFadeMs": 150, "liftDp": 24, "liftMs": 100, "fillStartMs": 80, "fillMs": 140, "fallStartMs": 180, "fallMs": 80, "ringStartMs": 210, "ringMs": 440, "ringStartRadiusDp": 14, "ringEndRadiusDp": 68, "dotCount": 7, "dotsMs": 590, "dotStartRadiusDp": 24, "dotEndRadiusDp": 60, "dotSizeDp": 8, "leafFillMs": 150, "leafScalePeak": 1.25, "leafPopMs": 140, "leafSettleMs": 160, "leafRotateDeg": 25, "leafSpecks": 2, "leafSpeckRiseDp": 28, "leafSpeckMs": 600, "totalMs": 800}}</script><script src=preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>
