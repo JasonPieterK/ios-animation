@@ -32,5 +32,9 @@ export const values = {
   "dismiss": {
     "fractionThreshold": 0.5,
     "velocityDpPerSec": 1200
+  },
+  "closeSpring": {
+    "dampingRatio": 0.5,
+    "stiffness": 120
   }
 } as const;

@@ -1165,10 +1165,10 @@
    ],
    [
     "close",
-    "Reverse (not shown)",
+    "Card swings back with a wiggle",
     "p 1",
-    "p 0",
-    "assumed same spring; rows fade out in about 120 ms with no stagger"
+    "p 0 (dips to about -0.16, then rests)",
+    "closeSpring d=0.50 k=120; rows fade out in about 120 ms, no stagger. Assumed: not shown in the clip"
    ]
   ],
   "values": {
@@ -1202,10 +1202,14 @@
    "dismiss": {
     "fractionThreshold": 0.5,
     "velocityDpPerSec": 1200
+   },
+   "closeSpring": {
+    "dampingRatio": 0.5,
+    "stiffness": 120
    }
   },
   "gaps": [
-   "Closing is never shown: the next demo wipes over the open drawer. The reverse spring, the close triggers and the item fade-out are assumed.",
+   "Closing is never shown: the next demo wipes over the open drawer. The close spring (livelier than opening, so the card visibly wiggles past the left edge), the close triggers and the item fade-out are assumed.",
    "Dragging the card (follow the finger, fling thresholds, edge swipe to open) is not shown. The numbers 0.5 and 1200 dp/s and the 24 dp edge zone are guesses copied from the other drawers in this library.",
    "Angle and camera distance trade off: the clip gives two edge heights only. 10 degrees at 600 dp, 17.5 at 1125 dp and 22 at 1700 dp all fit within 1 px. The pair 17.5 and 1125 was picked. The sign of rotationY differs between platforms (see the code comments); check the right edge looks bigger than the left edge.",
    "The card right edge is off-screen, so its width after rotation is not measured. Only the left edge position (67%) and the heights at two columns are.",
