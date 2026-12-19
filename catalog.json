@@ -1072,6 +1072,285 @@
   "alias": "NAV-06"
  },
  {
+  "code": "NAV-07",
+  "group": "Navigation",
+  "stage": "phone",
+  "measured": true,
+  "folder": "30-push-over-drawer",
+  "name": "Navigation \u00b7 Push-Over Drawer",
+  "kt": "PushOverDrawer.kt",
+  "entry": "PushOverDrawer",
+  "video": "Video by arshan.adili (nav #7)",
+  "summary": "Tap the menu button and the whole screen is pushed over to the right and turned slightly away, like a card seen in perspective. About 33% of it stays visible on the right, shrunk to 87%, with large rounded corners and a soft shadow. A drawer menu is revealed behind it. The card springs out with a visible overshoot (about 9% past its rest position) and settles in about 0.8 s. The drawer rows then fade in and slide in from the left one after another, about 53 ms apart. No dimming, no parallax on the drawer.",
+  "trigger": "Tap the menu button top-left. Closing is not shown in the clip: assumed tap on the visible card, drag left, or back.",
+  "anatomy": [
+   "Drawer layer: fixed full-screen solid colour behind the page. It never moves, scales or dims. Holds a profile header (avatar, name, plan line) and 6 rows (icon + label), 57 dp pitch, 30 dp from the left edge.",
+   "Page card: the whole previous screen. Pivot at its centre. Moves by 56.6% of the width, scales to 0.87 and rotates about the vertical axis by 17.5 degrees so the right edge is nearer the viewer than the left edge (left edge about 83% of full height, right edge about 86%). Camera distance about 1125 dp.",
+   "Resting position: card left edge at 67% of the screen width. The rest of the card runs off-screen to the right.",
+   "Card corners: 0 at rest, about 50 dp (before scaling) when open, all four corners.",
+   "Card shadow: soft, about 40 dp blur, about 40% black, darkens the drawer next to the left edge. The card itself is not dimmed.",
+   "Drawer items: header first, then rows. Each one fades 0 to 1 and slides in from 40 dp to the left with a small overshoot. Start delays: header 145 ms, row i at 200 + 53 x i ms after the tap.",
+   "One progress value p (0 closed, 1 open, overshoots to about 1.09) drives the card. The item stagger is a separate time-based clock started when the drawer opens."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap menu button",
+    "\u2014",
+    "\u2014",
+    "touch ring on the button; no press scale seen"
+   ],
+   [
+    "0-15",
+    "Nothing moves yet",
+    "\u2014",
+    "\u2014",
+    "first frame of motion is at about 20 ms"
+   ],
+   [
+    "20-260",
+    "Card translate, scale, rotate, corner radius",
+    "p 0",
+    "p 0.97",
+    "one spring, speed rises to about 1050 px/s (video) in 3 frames, then eases"
+   ],
+   [
+    "390",
+    "Card reaches its peak",
+    "p 1.0",
+    "p 1.09",
+    "overshoot about 9%; card is slightly smaller and further right than rest"
+   ],
+   [
+    "390-780",
+    "Card settles",
+    "p 1.09",
+    "p 1.0",
+    "spring d=0.62 k=90, rest by about 780 ms"
+   ],
+   [
+    "145",
+    "Header (avatar, name, plan) starts",
+    "alpha 0, x -40 dp",
+    "alpha 1, x 0",
+    "spring d=0.7 k=500, fade done in about 150 ms"
+   ],
+   [
+    "200",
+    "Row 1 starts",
+    "alpha 0, x -40 dp",
+    "alpha 1, x 0",
+    "each next row +53 ms"
+   ],
+   [
+    "465",
+    "Row 6 starts (last)",
+    "alpha 0, x -40 dp",
+    "alpha 1, x 0",
+    "all rows in place at about 650 ms"
+   ],
+   [
+    "item end",
+    "Slight overshoot on x",
+    "x 0",
+    "+3 dp then 0",
+    "about 7% overshoot"
+   ],
+   [
+    "780+",
+    "Hold",
+    "\u2014",
+    "\u2014",
+    "clip cuts to the next screen about 1.4 s after the tap; no close shown"
+   ],
+   [
+    "close",
+    "Reverse (not shown)",
+    "p 1",
+    "p 0",
+    "assumed same spring; rows fade out in about 120 ms with no stagger"
+   ]
+  ],
+  "values": {
+   "cardTranslateFraction": 0.566,
+   "cardLeftFraction": 0.67,
+   "cardScale": 0.87,
+   "cardRotateYDeg": 17.5,
+   "cameraDistanceDp": 1125,
+   "cardCornerDp": 50,
+   "shadowDp": 40,
+   "shadowAlpha": 0.4,
+   "spring": {
+    "dampingRatio": 0.62,
+    "stiffness": 90
+   },
+   "itemSpring": {
+    "dampingRatio": 0.7,
+    "stiffness": 500
+   },
+   "itemSlideDp": 40,
+   "headerDelayMs": 145,
+   "itemStartDelayMs": 200,
+   "itemStaggerMs": 53,
+   "closeItemFadeMs": 120,
+   "drawerPadStartDp": 30,
+   "avatarDp": 63,
+   "headerCenterYDp": 127,
+   "itemFirstCenterDp": 270,
+   "itemPitchDp": 57,
+   "edgeOpenZoneDp": 24,
+   "dismiss": {
+    "fractionThreshold": 0.5,
+    "velocityDpPerSec": 1200
+   }
+  },
+  "gaps": [
+   "Closing is never shown: the next demo wipes over the open drawer. The reverse spring, the close triggers and the item fade-out are assumed.",
+   "Dragging the card (follow the finger, fling thresholds, edge swipe to open) is not shown. The numbers 0.5 and 1200 dp/s and the 24 dp edge zone are guesses copied from the other drawers in this library.",
+   "Angle and camera distance trade off: the clip gives two edge heights only. 10 degrees at 600 dp, 17.5 at 1125 dp and 22 at 1700 dp all fit within 1 px. The pair 17.5 and 1125 was picked. The sign of rotationY differs between platforms (see the code comments); check the right edge looks bigger than the left edge.",
+   "The card right edge is off-screen, so its width after rotation is not measured. Only the left edge position (67%) and the heights at two columns are.",
+   "Item slide distance (40 dp) is estimated from low-contrast frames; the fade and stagger timings are good to about 1 frame.",
+   "Corner radius is measured on screen (about 40 px) and divided by the scale; the start radius is assumed 0 because the screen's own corners are clipped by the device.",
+   "Spring starts with a small initial speed in the best fit (about 0.4 widths/s). Starting from rest fits within about 2 px as well."
+  ],
+  "placements": [
+   "Main navigation of a media, notes or mail app where the profile sits at the top of the menu.",
+   "Account or workspace switcher that keeps a peek of the current screen.",
+   "Any hamburger menu that should feel like pushing the page away, not sliding over it."
+  ],
+  "prompt": "Build NAV-07 (Navigation \u00b7 Push-Over Drawer) as the main menu of the Home screen. The hamburger button opens it, the visible strip of the page closes it.",
+  "snippet": "var open by remember { mutableStateOf(false) }\nPushOverDrawer(open, onOpenChange = { open = it },\n    drawer = { item ->\n        ProfileHeader(Modifier.then(item(0)))\n        listOf(\"Home\", \"Library\", \"Downloads\").forEachIndexed { i, t -> MenuRow(t, Modifier.then(item(i + 1))) }\n    }) {\n    HomeScreen(onMenuClick = { open = true })\n}",
+  "alias": "NAV-07"
+ },
+ {
+  "code": "NAV-08",
+  "group": "Navigation",
+  "stage": "phone",
+  "measured": true,
+  "folder": "31-hero-title-collapse",
+  "name": "Navigation \u00b7 Hero Title Collapse",
+  "kt": "HeroTitleCollapse.kt",
+  "entry": "HeroTitleCollapse",
+  "video": "Video by arshan.adili (nav #9)",
+  "summary": "A big left-aligned title sits above a rounded hero image at the top of a scrolling list. As the list scrolls up, the title does not just scroll away: it shrinks to 37% and glides into the centre of the top bar, where it stays pinned. Title size, position and the move are tied to the scroll distance (146 dp) with a smoothstep curve. The hero and the list scroll 1:1 and slide under a frosted top bar, so only a thin strip of the hero is left under the bar at the end. The subtitle scrolls away under the bar. Differs from NAV-04: a hero image sits under the title, the title moves to the bar instead of fading, and the bar is always frosted.",
+  "trigger": "Scroll the list up and down. Everything is linked to the scroll offset, so scrolling back down reverses it (assumed, the clip only scrolls up).",
+  "anatomy": [
+   "Top bar: 103 dp tall including the status area (about 47 dp), fixed. Back button left, action button right (both 38 dp circles centred at y=78 dp). Frosted: about 80% page-colour tint plus blur. Content scrolls under it and is hidden by the tint and blur.",
+   "Large title: starts at x=27 dp, vertically centred at y=134 dp, font about 48 sp. Overlay, not part of the scrolling content.",
+   "Subtitle line: small caps line under the title at y=176 dp. Scrolls rigidly with the content and ends up under the bar.",
+   "Hero: rounded image block, 17 dp side inset, top at 193 dp, 226 dp tall, 25 dp corners, caption inside at the bottom. Part of the scrolling content. No parallax, no scale.",
+   "List cards below the hero: 17 dp inset, rounded, scroll rigidly.",
+   "Collapse curve: t = scroll / 146 dp (0 to 1), s = smoothstep(t) = 3t^2 - 2t^3. Title scale = 1 + (0.37 - 1) x s. Title centre x moves from its start to 52% of the width with s. Title centre y = (start y - scroll) x (1 - s) + 77 dp x s, which blends from 'scrolls with content' to 'pinned in the bar'. This makes the title dip a few dp above its pinned spot around 60% of the collapse before it settles down.",
+   "After 146 dp the title is fixed at the bar centre at 17.8 sp equivalent (48 x 0.37). Further scrolling only moves the list."
+  ],
+  "timeline": [
+   [
+    "-190",
+    "Scene slides in with the title at rest",
+    "scroll 0",
+    "scroll 0",
+    "title scale 1.0; ms are counted from the first scroll movement"
+   ],
+   [
+    "0-380",
+    "Finger drag up: scroll speed ramps up",
+    "0 dp/s",
+    "about 470 dp/s",
+    "not constant speed (human drag); scroll 0 to about 130 dp"
+   ],
+   [
+    "0-146 dp",
+    "Title scale",
+    "1.0",
+    "0.37",
+    "smoothstep of scroll distance"
+   ],
+   [
+    "0-146 dp",
+    "Title centre x",
+    "27 dp + half the title width",
+    "52% of the width",
+    "same smoothstep"
+   ],
+   [
+    "0-146 dp",
+    "Title centre y",
+    "scrolls with content (134 dp - scroll)",
+    "pinned at 77 dp",
+    "blend by the smoothstep; passes about 10 dp above the pinned y at s about 0.75"
+   ],
+   [
+    "0-146 dp",
+    "Hero and list",
+    "scroll 0",
+    "scroll 146 dp",
+    "rigid 1:1, hero top slides under the bar at about 90 dp of scroll"
+   ],
+   [
+    "about 70-90 dp",
+    "Subtitle disappears",
+    "visible",
+    "hidden",
+    "it reaches the frosted bar and is covered"
+   ],
+   [
+    "550-830",
+    "Release: fling decays",
+    "about 400 dp/s",
+    "0",
+    "velocity falls about linearly, stops after 0.28 s, covers about 65 dp"
+   ],
+   [
+    "830",
+    "Rest",
+    "scroll 256 dp",
+    "scroll 256 dp",
+    "title pinned; hero strip about 64 dp visible under the bar"
+   ],
+   [
+    "reverse",
+    "Scroll down",
+    "\u2014",
+    "\u2014",
+    "same curve backwards (assumed)"
+   ]
+  ],
+  "values": {
+   "barHeightDp": 103,
+   "collapseDistanceDp": 146,
+   "titleFontSp": 48,
+   "titleStartLeftDp": 27,
+   "titleStartCenterYDp": 134,
+   "titleEndScale": 0.37,
+   "titleEndCenterXFraction": 0.52,
+   "titleEndCenterYDp": 77,
+   "subtitleCenterYDp": 176,
+   "heroTopDp": 193,
+   "heroHeightDp": 226,
+   "heroInsetDp": 17,
+   "heroCornerDp": 25,
+   "barTintAlpha": 0.8,
+   "barBlurDp": 20,
+   "demoScrollDp": 256
+  },
+  "gaps": [
+   "The clip only scrolls up. Scrolling back down is assumed to be the same curve backwards because every measured value is a function of the scroll offset (fit within 2 px).",
+   "The title centre ends 7 dp to the right of the screen centre (52%). This looks like a layout choice of the source app and is kept as measured. Use 50% for a true centre.",
+   "Bar blur radius is not measurable; 20 dp is a guess. The tint (about 80%) is measured from the colour over a dark hero.",
+   "No hairline under the bar is measured; one very faint line may appear while content slides under. Not included.",
+   "Overscroll (pull down) is not shown.",
+   "Fling shape (about linear decay in 0.28 s) is the clip's own scroll physics. Use the platform scroll physics on device."
+  ],
+  "placements": [
+   "Place, trail or destination detail pages with a hero photo.",
+   "Playlist, album or profile pages with a cover block above a list.",
+   "Product category pages with a banner above the items."
+  ],
+  "prompt": "Build NAV-08 (Navigation \u00b7 Hero Title Collapse) for the Trail Region screen: big title and subtitle over a hero image, list below. The title shrinks into the top bar while the list scrolls.",
+  "snippet": "HeroTitleCollapse(\n    title = \"Dolomites\", subtitle = \"ITALY \u00b7 24 TRAILS\",\n    navigationIcon = { BackButton() }, actionIcon = { ShareButton() },\n    hero = { TrailHeroImage() },\n) {\n    trails.forEach { TrailCard(it) }\n}",
+  "alias": "NAV-08"
+ },
+ {
   "code": "TAB-01",
   "group": "Tab Bars",
   "stage": "phone",
@@ -1207,6 +1486,732 @@
    "spring": "measured"
   },
   "alias": "TAB-01"
+ },
+ {
+  "code": "TAB-02",
+  "group": "Tab Bars",
+  "stage": "phone",
+  "measured": true,
+  "folder": "24-tab-bar-floating-pill",
+  "name": "Tab Bar \u00b7 Floating Pill",
+  "kt": "TabBarFloatingPill.kt",
+  "entry": "TabBarFloatingPill",
+  "video": "Video by arshan.adili (nav #2)",
+  "summary": "A wide floating pill holds 4 tabs. The selected tab sits in a round highlight lens. Tapping another tab stretches the lens like elastic: the edge facing the new tab runs ahead and overshoots a little, the other edge follows about 100 ms later, so the lens is longest in the middle of the move and then shrinks back to a circle on the new tab. The pill itself never moves.",
+  "trigger": "Tap a tab. Selection changes at once; the lens animation is time-based (two springs), not finger-linked. Tapping again mid-flight retargets from the current edge positions.",
+  "anatomy": [
+   "Pill: floating capsule, 70 dp tall, 308 dp wide (inset about 41 dp left and right on a 390 dp screen), 30 dp above the bottom edge. Translucent dark glass in the clip (colour not copied).",
+   "Tabs: 4 equal cells of 75 dp (4 dp padding left and right), icon over a short label.",
+   "Lens: 53 dp circle-ended highlight behind the selected tab, vertically centred (about 8 dp above and below). At rest it is a circle on the cell centre.",
+   "Lens edges: left edge and right edge are two separate animated values. The edge toward the destination is the leading edge.",
+   "Selected tab icon and label take the accent tint; the others stay neutral (tint timing not measured)."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap a tab",
+    "\u2014",
+    "\u2014",
+    "selection changes immediately; this starts both springs"
+   ],
+   [
+    "0-450",
+    "Lens leading edge (the edge on the destination side)",
+    "old tab edge",
+    "new tab edge, overshooting about 14% of the travel at about 215 ms",
+    "spring d=0.55 k=215, mass 1"
+   ],
+   [
+    "100-550",
+    "Lens trailing edge",
+    "old tab edge",
+    "new tab edge",
+    "starts 100 ms after the leading edge, spring d=0.8 k=250, almost no overshoot"
+   ],
+   [
+    "100-450",
+    "Lens width (result of the two edges)",
+    "53 dp",
+    "up to about 158 dp (move of 2 tabs) or 108 dp (move of 1 tab), then back to 53 dp",
+    "no separate animation"
+   ],
+   [
+    "0-150",
+    "Selected icon and label tint",
+    "neutral",
+    "accent",
+    "not measured, 150 ms tween assumed"
+   ],
+   [
+    "0-550",
+    "Pill",
+    "unchanged",
+    "unchanged",
+    "no scale, no movement"
+   ],
+   [
+    "retarget",
+    "Tap during a move",
+    "current edge values",
+    "new tab edges",
+    "springs keep their velocity, delay applies again to the trailing edge"
+   ]
+  ],
+  "values": {
+   "barHeightDp": 70,
+   "sideInsetDp": 41,
+   "bottomInsetDp": 30,
+   "cellPaddingDp": 4,
+   "lensDp": 53,
+   "iconDp": 22,
+   "tabCount": 4,
+   "trailDelayMs": 100,
+   "spring": {
+    "dampingRatio": 0.55,
+    "stiffness": 215
+   },
+   "trailSpring": {
+    "dampingRatio": 0.8,
+    "stiffness": 250
+   }
+  },
+  "gaps": [
+   "Both taps in the clip were short taps (a touch dot sits on the bar for about 170 ms, the motion starts at release). Dragging the lens with a finger is not shown; if you want a finger-following lens, that is a guess.",
+   "Only two moves are shown: Home to Library (2 tabs right) and Library to Search (1 tab left). Moving a different distance uses the same springs; the trailing delay may scale with distance (100 ms in both clips, so it is kept constant).",
+   "The clip ends about 100 ms before the second move has settled; the last 100 ms of that move are extrapolated.",
+   "Fit quality: edge positions read to about 1 px (1.1 dp) on 60 fps frames. Overshoot of the leading edge is 14-17% in both moves. The trailing spring of the one-tab move fits a slightly softer value (d=0.65, k=196); one value for both moves is used.",
+   "Tint change of icon and label, label weight change, and any press feedback on the pill are not measured. The pill shows an entry transition at the start of the clip that belongs to the clip cut, not to this animation.",
+   "Glass blur / translucency of the pill is visible but not specified."
+  ],
+  "placements": [
+   "Music or media app: Home, Search, Library, Radio.",
+   "Any main screen with 3 to 5 bottom tabs over a scrolling list.",
+   "Retail or booking app where the tab bar floats over content."
+  ],
+  "prompt": "Build TAB-02 (Tab Bar \u00b7 Floating Pill) as the main bottom navigation. When a tab is tapped the highlight lens stretches to it like elastic: the leading edge overshoots, the trailing edge follows 100 ms later.",
+  "snippet": "var sel by remember { mutableIntStateOf(0) }\nBox(Modifier.fillMaxSize()) {\n    LazyColumn(Modifier.fillMaxSize()) { /* items */ }\n    TabBarFloatingPill(\n        labels = listOf(\"Home\", \"Search\", \"Library\", \"Radio\"),\n        selected = sel, onSelect = { sel = it },\n        modifier = Modifier.align(Alignment.BottomCenter),\n    )\n}",
+  "confidence": {
+   "barHeightDp": "measured",
+   "sideInsetDp": "measured",
+   "bottomInsetDp": "measured",
+   "cellPaddingDp": "estimated",
+   "lensDp": "measured",
+   "iconDp": "estimated",
+   "tabCount": "measured",
+   "trailDelayMs": "measured",
+   "spring": "measured",
+   "trailSpring": "measured"
+  },
+  "alias": "TAB-02"
+ },
+ {
+  "code": "TAB-03",
+  "group": "Tab Bars",
+  "stage": "phone",
+  "measured": true,
+  "folder": "25-tab-bar-grows-into-menu",
+  "name": "Tab Bar \u00b7 Grows Into Menu",
+  "kt": "TabBarGrowsIntoMenu.kt",
+  "entry": "TabBarGrowsIntoMenu",
+  "video": "Video by arshan.adili (nav #3)",
+  "summary": "A floating bar holds 4 tabs and a round action button at its right end. Tapping the action button makes the bar itself grow upward into a menu panel (bottom edge fixed, a little wider, same corner radius) with a springy overshoot. The tabs fade out first, the page behind blurs and dims, the action button turns its plus into a cross, and the menu rows fade in one after another. Closing is the reverse (not shown in the clip).",
+  "trigger": "Tap the action button. Close with the same button (assumed), a tap outside, or Back. One time-based spring drives the shape; row fades are timed after it.",
+  "anatomy": [
+   "Bar: floating capsule, 62 dp tall, 335 dp wide (inset 28 dp left and right), 25 dp above the bottom edge. 4 tab icons on the left, round action button at the right end.",
+   "Action button: 45 dp circle, 9 dp from the bar's right and bottom edges. It stays in the bottom-right corner of the growing shape.",
+   "Panel (same surface as the bar): 360 dp wide (inset 16 dp), 420 dp tall, same bottom edge, corner radius about 30 dp the whole time.",
+   "Panel content: a small section label at the top, then 4 rows (icon tile, title, subtitle) about 69 dp apart. Content is anchored to the panel's top edge and moves with it.",
+   "Backdrop: the page behind blurs and dims, driven by the same progress."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap the action button",
+    "\u2014",
+    "\u2014",
+    "trigger; the first visible movement is 1 frame later"
+   ],
+   [
+    "0-900",
+    "Panel top edge (bottom edge fixed)",
+    "62 dp tall",
+    "420 dp tall, overshoot about 9% (about 32 dp) at about 440 ms",
+    "spring d=0.62 k=86, mass 1"
+   ],
+   [
+    "0-900",
+    "Panel left and right edges",
+    "inset 28 dp",
+    "inset 16 dp, same overshoot",
+    "same progress as the top edge"
+   ],
+   [
+    "0-900",
+    "Corner radius",
+    "about 30 dp",
+    "about 30 dp",
+    "does not change (bar is a fully round capsule of 62 dp)"
+   ],
+   [
+    "30-130",
+    "Tab icons alpha",
+    "1",
+    "0",
+    "fast fade, gone before the panel is a third open"
+   ],
+   [
+    "0-300",
+    "Backdrop dim and blur",
+    "none",
+    "dim about 28% black, blur about 6 dp",
+    "linear in the same progress, clamped at 1"
+   ],
+   [
+    "0-300",
+    "Action button size and place",
+    "45 dp, 9 dp from corner",
+    "49 dp, 6 dp from corner",
+    "follows the bottom-right corner"
+   ],
+   [
+    "170-300",
+    "Action button glyph",
+    "plus",
+    "cross (rotated 45 deg)",
+    "short rotation, late in the opening"
+   ],
+   [
+    "200-250",
+    "Section label",
+    "hidden",
+    "visible",
+    "fade"
+   ],
+   [
+    "250-480",
+    "Menu rows",
+    "alpha 0, slightly blurred",
+    "alpha 1",
+    "each row fades in about 70 ms, rows start 67 ms apart"
+   ],
+   [
+    "reverse",
+    "Close",
+    "420 dp",
+    "62 dp",
+    "not in the clip; same spring assumed, rows and tabs fade fast"
+   ]
+  ],
+  "values": {
+   "barHeightDp": 62,
+   "barInsetDp": 28,
+   "bottomInsetDp": 25,
+   "panelInsetDp": 16,
+   "panelHeightDp": 420,
+   "cornerDp": 30,
+   "fabDp": 45,
+   "fabScaleOpen": 1.1,
+   "fabInsetClosedDp": 9,
+   "fabInsetOpenDp": 6,
+   "fabRotateDeg": 45,
+   "tabsFadeDelayMs": 30,
+   "tabsFadeMs": 100,
+   "scrimAlpha": 0.285,
+   "backdropBlurDp": 6,
+   "itemsStartMs": 250,
+   "itemStaggerMs": 67,
+   "itemFadeMs": 70,
+   "itemBlurDp": 4,
+   "spring": {
+    "dampingRatio": 0.62,
+    "stiffness": 86
+   }
+  },
+  "gaps": [
+   "The clip shows only the opening. Closing (reverse), the close trigger and any drag to close are not shown; the same spring is assumed.",
+   "Backdrop blur radius is a guess (about 6 dp): the video compression hides it. Dim is measured (page brightness falls to 72%).",
+   "The action button looks like two layers in the clip (the bar's button rotates and fades while a panel button appears and rotates later). One button that grows slightly and rotates 45 degrees is used.",
+   "Row fade shape (opacity plus a little blur) is read from 3 to 4 frames per row; the fade length could be 70 to 100 ms.",
+   "Overshoot is measured on the top edge only; width overshoots about 1 px on each side."
+  ],
+  "placements": [
+   "Recipe, notes or finance app: a create menu that comes out of the bottom bar.",
+   "Any app whose bottom bar has one primary add button.",
+   "Quick-actions menu that should feel attached to the bar."
+  ],
+  "prompt": "Build TAB-03 (Tab Bar \u00b7 Grows Into Menu) on the bottom bar. Tapping the round add button makes the bar grow upward into a menu panel with a springy overshoot; tabs fade out, the page blurs and dims, menu rows fade in one by one.",
+  "snippet": "val state = rememberTabBarGrowsIntoMenuState()\nBox(Modifier.fillMaxSize()) {\n    Box(Modifier.fillMaxSize().menuBackdrop(state)) { /* page */ }\n    TabBarGrowsIntoMenu(\n        state = state,\n        tabs = { i -> /* icon i */ }, tabCount = 4,\n        items = listOf(\"New list\", \"Scan\", \"Add recipe\", \"Plan week\"),\n        onItem = { /* ... */ state.close() },\n        modifier = Modifier.align(Alignment.BottomCenter),\n    )\n}",
+  "confidence": {
+   "barHeightDp": "measured",
+   "barInsetDp": "measured",
+   "bottomInsetDp": "measured",
+   "panelInsetDp": "measured",
+   "panelHeightDp": "measured",
+   "cornerDp": "measured",
+   "fabDp": "measured",
+   "fabScaleOpen": "measured",
+   "fabInsetClosedDp": "estimated",
+   "fabInsetOpenDp": "estimated",
+   "fabRotateDeg": "measured",
+   "tabsFadeDelayMs": "measured",
+   "tabsFadeMs": "measured",
+   "scrimAlpha": "measured",
+   "backdropBlurDp": "estimated",
+   "itemsStartMs": "measured",
+   "itemStaggerMs": "measured",
+   "itemFadeMs": "estimated",
+   "itemBlurDp": "estimated",
+   "spring": "measured"
+  },
+  "alias": "TAB-03"
+ },
+ {
+  "code": "TAB-04",
+  "group": "Tab Bars",
+  "stage": "phone",
+  "measured": true,
+  "folder": "26-tab-bar-swipe-between-tabs",
+  "name": "Tab Bar \u00b7 Swipe Between Tabs",
+  "kt": "TabBarSwipeTabs.kt",
+  "entry": "TabBarSwipeTabs",
+  "video": "Video by arshan.adili (nav #4)",
+  "summary": "Full-width pages sit side by side in a horizontal pager. Dragging sideways moves the pages 1:1 with the finger. A floating tab bar at the bottom holds 4 tabs; a dark capsule behind the selected tab is slid by the same offset, so it travels between tabs while the pages travel, and each label turns light as the capsule passes under it and dark as it leaves. On release the pages settle with a critically damped spring and the capsule settles with them.",
+  "trigger": "Horizontal drag on the page area (or a tap on a tab). Scroll-linked while the finger is down; spring after release.",
+  "anatomy": [
+   "Pager: 4 pages, each as wide as the screen, content padded about 20 dp on each side. No parallax, scale or fade on the pages.",
+   "Tab bar: floating pill 64 dp tall, 24 dp in from the left and right, 25 dp above the bottom; 4 equal cells (about 86 dp), icon + label side by side in each.",
+   "Capsule: dark rounded indicator, 72 x 56 dp, centred in the selected cell (4 dp inside the pill height). Moves by one cell width (about 86 dp) per page.",
+   "Labels: the label whose cell the capsule overlaps turns light, others stay dark. Colour follows the overlap, not a timer."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Finger down, drag sideways",
+    "pages at rest",
+    "page offset = finger distance",
+    "1:1, scroll-linked"
+   ],
+   [
+    "0 to drag end",
+    "Capsule x",
+    "cell i",
+    "cell i +- 86 dp * (offset / 346 dp)",
+    "same value as the pages"
+   ],
+   [
+    "0 to drag end",
+    "Label colours",
+    "dark / light",
+    "blend with overlap",
+    "linear in overlap"
+   ],
+   [
+    "release",
+    "Pages + capsule settle",
+    "remaining distance (about 20% of a page in the clip)",
+    "nearest page",
+    "critically damped spring d=1.0 k=400, starts with the finger velocity (about 480 px/s = 540 dp/s)"
+   ],
+   [
+    "release + 250",
+    "Settled (within 1 px)",
+    "\u2014",
+    "\u2014",
+    "about 0.25 s after release"
+   ],
+   [
+    "tap tab",
+    "Pages + capsule",
+    "current",
+    "tapped page",
+    "same spring (tap not shown in the clip, assumed)"
+   ]
+  ],
+  "values": {
+   "pages": 4,
+   "barHeightDp": 64,
+   "barInsetDp": 24,
+   "barBottomDp": 25,
+   "capsuleWidthDp": 72,
+   "capsuleHeightDp": 56,
+   "pageInsetDp": 20,
+   "iconDp": 20,
+   "snapFraction": 0.5,
+   "flingVelocityDpPerSec": 400,
+   "spring": {
+    "dampingRatio": 1.0,
+    "stiffness": 400
+   }
+  },
+  "gaps": [
+   "The clip is a screen demo: both swipes show a quick drag to about 80% of a page, a short pause, then release. The commit threshold (snapFraction 0.5) and fling velocity (400 dp/s) are guesses (standard pager values).",
+   "Edge overscroll (swiping left of the first page) is not shown.",
+   "Spring fit is from the tail of two releases at 60 fps, +-1 px noise in video; initial finger velocity is read from the last drag frames.",
+   "Page gap: the pages look to meet edge to edge (pitch = screen width); a small gap (about 30 dp) between cards in one mid-drag frame is the cards' own side padding.",
+   "Icon size and label size are not measured (about 20 dp icon, 12 sp label).",
+   "Tap on a tab is not shown; assumed to run the same spring."
+  ],
+  "placements": [
+   "Coffee, plants or shop app: 4 sections, each a full page of cards.",
+   "Media app: Songs, Albums, Artists, Playlists.",
+   "Any app with 3-5 peer sections where swiping feels natural."
+  ],
+  "prompt": "Build TAB-04 (Tab Bar \u00b7 Swipe Between Tabs) as the main screen. Pages swipe sideways and the floating bar's capsule follows the swipe.",
+  "snippet": "val pager = rememberPagerState { 4 }\nTabBarSwipeTabs(\n    labels = listOf(\"Beans\", \"Brew\", \"Cafes\", \"Bag\"),\n    state = pager,\n) { index -> ScreenFor(index) }",
+  "confidence": {
+   "barHeightDp": "measured",
+   "barInsetDp": "measured",
+   "barBottomDp": "measured",
+   "capsuleWidthDp": "measured",
+   "capsuleHeightDp": "measured",
+   "pageInsetDp": "measured",
+   "iconDp": "estimated",
+   "snapFraction": "estimated",
+   "flingVelocityDpPerSec": "estimated",
+   "spring": "measured"
+  },
+  "alias": "TAB-04"
+ },
+ {
+  "code": "TAB-05",
+  "group": "Tab Bars",
+  "stage": "phone",
+  "measured": true,
+  "folder": "27-tab-bar-animated-icons",
+  "name": "Tab Bar \u00b7 Animated Icons",
+  "kt": "TabBarAnimatedIcons.kt",
+  "entry": "TabBarAnimatedIcons",
+  "video": "Video by arshan.adili (nav #5)",
+  "summary": "A plain floating bottom bar with 4 icon + label tabs. Tapping a tab makes its own icon play a short one-shot animation (about 0.8 s) and the label takes the tab's colour. In the clip, the drop icon lifts as an outline, fills from the bottom, falls back and bursts a ring and a fan of small dots; the leaf icon pops 25% bigger while turning solid and straightening, and two small specks float up and fade.",
+  "trigger": "Tap a tab. Time-based tween (no spring), plays once, restarts from 0 on every tap.",
+  "anatomy": [
+   "Bar: floating pill 82 dp tall, 16 dp in from each side, 27 dp above the bottom; 4 equal cells; no moving indicator.",
+   "Cell: 30 dp icon box over a short label (11 sp). The selected cell has a coloured, semi-bold label; the others are grey.",
+   "Icon: outline when idle; solid in the tab colour after the tap. Each tab has its own animation style.",
+   "Burst layer: ring and dots (drop style) or floating specks (leaf style) drawn around the icon, not clipped by the bar, fading to 0 on their own."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap (release)",
+    "idle outline",
+    "\u2014",
+    "trigger"
+   ],
+   [
+    "0-100",
+    "DROP: icon lifts",
+    "0 dp",
+    "-24 dp",
+    "ease-out"
+   ],
+   [
+    "80-220",
+    "DROP: fills from the bottom",
+    "outline",
+    "solid",
+    "linear"
+   ],
+   [
+    "180-260",
+    "DROP: falls back, small squash (scale up to 1.12)",
+    "-24 dp",
+    "0",
+    "ease-in"
+   ],
+   [
+    "210-650",
+    "DROP: ring radius, opacity",
+    "14 dp, 0.5",
+    "68 dp, 0",
+    "ease-out radius, linear fade"
+   ],
+   [
+    "210-800",
+    "DROP: 7 dots fan across the top, size 8 -> 4 dp",
+    "radius 24 dp",
+    "radius 60 dp",
+    "ease-out, fade ease-in"
+   ],
+   [
+    "0-150",
+    "LEAF: outline -> solid",
+    "outline",
+    "solid",
+    "linear"
+   ],
+   [
+    "0-140",
+    "LEAF: scale",
+    "1.0",
+    "1.25",
+    "ease-out"
+   ],
+   [
+    "140-300",
+    "LEAF: scale back, rotation -25 deg -> 0",
+    "1.25",
+    "1.0",
+    "ease-out"
+   ],
+   [
+    "150-750",
+    "LEAF: 2 specks rise 28 dp and fade",
+    "opacity 0.8",
+    "0",
+    "ease-out"
+   ],
+   [
+    "0-150",
+    "Label colour",
+    "grey",
+    "tab colour",
+    "linear"
+   ]
+  ],
+  "values": {
+   "barHeightDp": 82,
+   "barInsetDp": 16,
+   "barBottomDp": 27,
+   "iconDp": 30,
+   "labelFadeMs": 150,
+   "liftDp": 24,
+   "liftMs": 100,
+   "fillStartMs": 80,
+   "fillMs": 140,
+   "fallStartMs": 180,
+   "fallMs": 80,
+   "ringStartMs": 210,
+   "ringMs": 440,
+   "ringStartRadiusDp": 14,
+   "ringEndRadiusDp": 68,
+   "dotCount": 7,
+   "dotsMs": 590,
+   "dotStartRadiusDp": 24,
+   "dotEndRadiusDp": 60,
+   "dotSizeDp": 8,
+   "leafFillMs": 150,
+   "leafScalePeak": 1.25,
+   "leafPopMs": 140,
+   "leafSettleMs": 160,
+   "leafRotateDeg": 25,
+   "leafSpecks": 2,
+   "leafSpeckRiseDp": 28,
+   "leafSpeckMs": 600,
+   "totalMs": 800
+  },
+  "gaps": [
+   "Only 2 of 4 tabs are tapped in the clip (the drop and the leaf); the calendar and person tabs are not shown. A simple pop (scale 1.2) is a guess.",
+   "Easing is read from frame positions (+-1 frame), not fitted exactly; no spring overshoot is visible except the small leaf pop.",
+   "Times start at the finger release; the clip shows a grey touch circle (a screen-recording overlay) for about 0.12 s before, which is not part of the app and is not copied.",
+   "Dot angles and counts are read from the frames (7 dots over the top arc); exact angles are within about 10 degrees.",
+   "Switching away from a tab (the old tab going back to outline) is not shown; assumed instant to the grey outline.",
+   "Burst layers are drawn outside the bar bounds in the clip (ring reaches 68 dp radius, wider than the bar is tall); keep the bar unclipped."
+  ],
+  "placements": [
+   "Plant, habit or weather app: each tab icon reacts in its own way (leaf grows, drop falls).",
+   "Playful consumer app with 4-5 tabs.",
+   "Any bottom bar where the tap needs a small reward."
+  ],
+  "prompt": "Build TAB-05 (Tab Bar \u00b7 Animated Icons) as the bottom bar. Each tab icon plays a short one-shot animation when tapped.",
+  "snippet": "var sel by remember { mutableIntStateOf(0) }\nTabBarAnimatedIcons(\n    labels = listOf(\"Plants\", \"Water\", \"Schedule\", \"Profile\"),\n    selected = sel, onSelect = { sel = it },\n    modifier = Modifier.align(Alignment.BottomCenter),\n)",
+  "confidence": {
+   "barHeightDp": "measured",
+   "barInsetDp": "measured",
+   "barBottomDp": "measured",
+   "iconDp": "measured",
+   "liftDp": "measured",
+   "liftMs": "measured",
+   "fillMs": "measured",
+   "ringMs": "measured",
+   "ringEndRadiusDp": "measured",
+   "dotCount": "measured",
+   "dotsMs": "measured",
+   "leafScalePeak": "estimated",
+   "leafRotateDeg": "estimated",
+   "leafSpeckRiseDp": "estimated",
+   "labelFadeMs": "estimated"
+  },
+  "alias": "TAB-05"
+ },
+ {
+  "code": "TAB-06",
+  "group": "Tab Bars",
+  "stage": "phone",
+  "measured": true,
+  "folder": "28-tab-bar-hold-for-shortcuts",
+  "name": "Tab Bar \u00b7 Hold For Shortcuts",
+  "kt": "TabBarHoldShortcuts.kt",
+  "entry": "TabBarHoldShortcuts",
+  "video": "Video by arshan.adili (nav #8)",
+  "summary": "Press and hold one tab of a floating bottom bar. A thin ring fills around the pressed tab; at about 0.4 s the page behind blurs and dims and a rounded shortcut card pops out above the tab, growing from about 62% with a small overshoot while its rows fade in one after another. The tab bar itself stays sharp.",
+  "trigger": "Press and hold a tab for about 390 ms without moving (long press). A quick tap still selects the tab. Dismiss: tap outside, tap a shortcut or Back (dismiss not shown in the clip).",
+  "anatomy": [
+   "Page: full-screen content behind the bar. Gets blurred and dimmed; not interactive while the menu is open.",
+   "Tab bar: floating rounded bar, 4 equal tabs (icon over label), about 17 dp from the sides and 25 dp above the bottom. Stays sharp above the blur.",
+   "Press highlight: a light circle (about 52 dp) behind the pressed tab icon, with a ring (about 74 dp, 4.5 dp stroke) that fills clockwise during the hold.",
+   "Scrim: dark overlay on the page only, about 33% black.",
+   "Shortcut card: 247 x 274 dp, corner 28 dp, light surface, 4 rows (icon, title, subtitle) with 13 dp padding. Sits 29 dp above the bar, about 21 dp left of the pressed tab centre."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Finger down on a tab",
+    "\u2014",
+    "\u2014",
+    "long-press timer starts"
+   ],
+   [
+    "0-30",
+    "Press highlight circle appears",
+    "0",
+    "1",
+    "no ring yet"
+   ],
+   [
+    "30-230",
+    "Ring fills clockwise",
+    "0%",
+    "100%",
+    "linear, about 200 ms"
+   ],
+   [
+    "230-390",
+    "Ring complete, finger holds",
+    "100%",
+    "100%",
+    "nothing moves"
+   ],
+   [
+    "390",
+    "Long press fires (trigger)",
+    "\u2014",
+    "\u2014",
+    "hold time about 0.39 s after down"
+   ],
+   [
+    "390-550",
+    "Page blur and dim",
+    "blur 0, scrim 0",
+    "blur about 16 dp, scrim 0.33",
+    "near linear tween 160 ms, tab bar excluded"
+   ],
+   [
+    "390-440",
+    "Ring",
+    "scale 1, alpha 1",
+    "scale 1.15, alpha 0",
+    "fades out as the menu starts"
+   ],
+   [
+    "400-900",
+    "Card scale",
+    "0.62",
+    "1.0",
+    "spring d=0.58 k=190, overshoot to 1.04 at about 290 ms"
+   ],
+   [
+    "400-900",
+    "Card alpha",
+    "0",
+    "1",
+    "same progress, mostly opaque by 100 ms"
+   ],
+   [
+    "520-760",
+    "Row fade-in",
+    "0",
+    "1",
+    "4 rows, first at about 130 ms after the card starts, 50 ms stagger, 130 ms each"
+   ],
+   [
+    "reverse",
+    "Tap outside, tap a row, Back",
+    "1",
+    "0",
+    "not in the clip; guessed tween 180 ms ease-in, blur and dim 160 ms"
+   ]
+  ],
+  "values": {
+   "barHeightDp": 78,
+   "barSideInsetDp": 17,
+   "barBottomInsetDp": 25,
+   "pressCircleDp": 52,
+   "ringDp": 74,
+   "ringStrokeDp": 4.5,
+   "ringStartMs": 30,
+   "ringFillMs": 200,
+   "longPressMs": 390,
+   "ringExitScale": 1.15,
+   "blurDp": 16,
+   "scrimAlpha": 0.33,
+   "blurDimMs": 160,
+   "menuWidthDp": 247,
+   "menuHeightDp": 274,
+   "menuCornerDp": 28,
+   "menuRowDp": 62,
+   "menuPadDp": 13,
+   "menuGapAboveBarDp": 29,
+   "menuShiftLeftOfTabDp": 21,
+   "menuEdgeInsetDp": 16,
+   "menuStartScale": 0.62,
+   "menuOriginBelowBottomDp": 126,
+   "rowFadeStartProgress": 0.55,
+   "rowStaggerProgress": 0.06,
+   "rowFadeProgress": 0.25,
+   "closeTweenMs": 180,
+   "spring": {
+    "dampingRatio": 0.58,
+    "stiffness": 190
+   }
+  },
+  "confidence": {
+   "barHeightDp": "estimated",
+   "barSideInsetDp": "measured",
+   "barBottomInsetDp": "measured",
+   "pressCircleDp": "estimated",
+   "ringDp": "measured",
+   "ringStrokeDp": "estimated",
+   "ringStartMs": "measured",
+   "ringFillMs": "measured",
+   "longPressMs": "measured",
+   "ringExitScale": "estimated",
+   "blurDp": "estimated",
+   "scrimAlpha": "measured",
+   "blurDimMs": "measured",
+   "menuWidthDp": "measured",
+   "menuHeightDp": "measured",
+   "menuCornerDp": "estimated",
+   "menuRowDp": "estimated",
+   "menuPadDp": "estimated",
+   "menuGapAboveBarDp": "measured",
+   "menuShiftLeftOfTabDp": "measured",
+   "menuEdgeInsetDp": "estimated",
+   "menuStartScale": "measured",
+   "menuOriginBelowBottomDp": "measured",
+   "rowFadeStartProgress": "estimated",
+   "rowStaggerProgress": "estimated",
+   "rowFadeProgress": "estimated",
+   "closeTweenMs": "guessed",
+   "spring": "measured"
+  },
+  "gaps": [
+   "Dismiss is not in the clip (it cuts to the next phone while the card is still open). Close animation, tap-outside and Back are guesses: 180 ms ease-in on the card, 160 ms on blur and dim.",
+   "Only the third tab was held. Card position for other tabs is guessed: same offset from the tab centre, clamped 16 dp from the screen edges.",
+   "Blur radius is estimated from image sharpness (drops by about 90%); the exact radius is unknown.",
+   "Row icons, titles and the card colour are not copied (motion only). Row fade timing is read from 4 frames at 60 fps (+-1 frame).",
+   "Release without moving the finger after the card opened: not shown. Assumed the card stays open (a drag onto a row to pick is not shown either).",
+   "Haptic or sound at the trigger moment cannot be seen in a screen recording."
+  ],
+  "placements": [
+   "Smart-home or settings app: hold Scenes to pick a scene.",
+   "Social or media app: hold Compose or Library for new post, upload, playlist shortcuts.",
+   "Shopping app: hold Orders or Cart for recent orders, track, reorder.",
+   "Any bottom tab bar where a tab has 3-5 quick actions."
+  ],
+  "prompt": "Build TAB-06 (Tab Bar \u00b7 Hold For Shortcuts) on the main bottom tab bar. Long-pressing the Scenes tab fills a ring, blurs and dims the page and pops a shortcut card above the tab.",
+  "snippet": "var sel by remember { mutableIntStateOf(0) }\nTabBarHoldShortcuts(\n    tabs = listOf(\"Home\", \"Rooms\", \"Scenes\", \"Climate\"),\n    selected = sel, onSelect = { sel = it },\n    shortcuts = { tab -> if (tab == 2) listOf(ShortcutItem(\"Good morning\", \"Blinds up\"), ShortcutItem(\"Movie night\", \"Dim lights\")) else emptyList() },\n    onShortcut = { tab, index -> /* run it */ },\n) {\n    /* page content: blurred and dimmed while the card is open */\n}",
+  "alias": "TAB-06"
  },
  {
   "code": "OVL-01",
@@ -1713,6 +2718,152 @@
   "group": "Search",
   "stage": "phone",
   "measured": true
+ },
+ {
+  "code": "SRC-02",
+  "group": "Search",
+  "stage": "phone",
+  "measured": true,
+  "folder": "29-search-at-the-bottom",
+  "name": "Search \u00b7 At The Bottom",
+  "kt": "SearchAtBottom.kt",
+  "entry": "SearchAtBottom",
+  "video": "Video by arshan.adili (nav #6)",
+  "summary": "A search field floats near the bottom of the screen, within thumb reach. Tapping it raises the keyboard; the field rides on top of the keyboard while the page behind blurs and dims in step with it. As the user types, result rows stack upward from the field, nearest row first, each fading in while rising about 20 dp into place.",
+  "trigger": "Tap the field (focus) opens the keyboard. Each typed character updates the results; rows are added above the field. Dismiss: tap the dimmed page, hide the keyboard or Back (dismiss not shown in the clip).",
+  "anatomy": [
+   "Page: full-screen content. Blurs and dims while the keyboard is up.",
+   "Field: rounded pill, 58 dp tall, 18 dp from each side. Rests 24 dp above the bottom edge; with the keyboard open it sits about 2 dp above the keyboard.",
+   "Keyboard: system keyboard, about 309 dp tall including the bottom safe area.",
+   "Result rows: 3 cards, 70 dp tall, 11 dp apart, 22 dp from each side, stacked above the field with a 25 dp gap. The row nearest the field is the first result."
+  ],
+  "timeline": [
+   [
+    "0",
+    "Tap the field",
+    "\u2014",
+    "\u2014",
+    "focus"
+   ],
+   [
+    "0-290",
+    "Keyboard rises",
+    "hidden",
+    "309 dp",
+    "system motion, fit as spring d=0.95 k=290 (RMS 7 px)"
+   ],
+   [
+    "20-290",
+    "Field follows the keyboard",
+    "24 dp above bottom",
+    "2 dp above keyboard",
+    "bottom = max(24, keyboard height + 2); starts moving when the keyboard top reaches the field"
+   ],
+   [
+    "0-250",
+    "Page blur and dim",
+    "blur 0, scrim 0",
+    "blur about 16 dp, scrim 0.45",
+    "same progress as the keyboard (done at about 85% of its travel)"
+   ],
+   [
+    "~290 (first key)",
+    "Typing begins",
+    "empty",
+    "characters appear",
+    "about 100 ms between characters in the clip"
+   ],
+   [
+    "+200 after 2nd char",
+    "Result row 1 (nearest the field)",
+    "alpha 0, 20 dp lower",
+    "alpha 1, in place",
+    "fade about 70 ms; rise about 120 ms, ease-out, no overshoot"
+   ],
+   [
+    "+90",
+    "Result row 2 (above row 1)",
+    "alpha 0, 20 dp lower",
+    "alpha 1, in place",
+    "same motion, 90 ms after row 1"
+   ],
+   [
+    "+180",
+    "Result row 3",
+    "alpha 0, 20 dp lower",
+    "alpha 1, in place",
+    "same motion, 90 ms after row 2"
+   ],
+   [
+    "reverse",
+    "Dismiss keyboard",
+    "open",
+    "closed",
+    "not in the clip; guessed 220 ms ease-in, rows removed at once"
+   ]
+  ],
+  "values": {
+   "fieldHeightDp": 58,
+   "sideInsetDp": 18,
+   "restBottomInsetDp": 24,
+   "gapAboveKeyboardDp": 2,
+   "keyboardHeightDp": 309,
+   "blurDp": 16,
+   "scrimAlpha": 0.45,
+   "resultRowDp": 70,
+   "resultGapDp": 11,
+   "resultToFieldDp": 25,
+   "resultSideInsetDp": 22,
+   "resultCornerDp": 18,
+   "maxResults": 3,
+   "rowRiseDp": 20,
+   "rowFadeMs": 70,
+   "rowRiseMs": 130,
+   "rowStaggerMs": 90,
+   "closeTweenMs": 220,
+   "spring": {
+    "dampingRatio": 0.95,
+    "stiffness": 290
+   }
+  },
+  "confidence": {
+   "fieldHeightDp": "measured",
+   "sideInsetDp": "measured",
+   "restBottomInsetDp": "measured",
+   "gapAboveKeyboardDp": "measured",
+   "keyboardHeightDp": "measured",
+   "blurDp": "estimated",
+   "scrimAlpha": "estimated",
+   "resultRowDp": "measured",
+   "resultGapDp": "measured",
+   "resultToFieldDp": "measured",
+   "resultSideInsetDp": "measured",
+   "resultCornerDp": "estimated",
+   "maxResults": "measured",
+   "rowRiseDp": "measured",
+   "rowFadeMs": "measured",
+   "rowRiseMs": "measured",
+   "rowStaggerMs": "measured",
+   "closeTweenMs": "guessed",
+   "spring": "estimated"
+  },
+  "gaps": [
+   "The keyboard is a system animation; its curve here is a spring fit (RMS error about 7 px of 263 px, with a 5 px overshoot and settle). On Android follow the real IME inset (WindowInsets.ime) instead of animating a value.",
+   "Dismiss is not in the clip. Tap-outside, keyboard hide and Back are guesses; the close tween (220 ms) is invented.",
+   "Blur radius and scrim strength are estimated from image sharpness and brightness (the page is a dark photo, so the scrim may read stronger than it is).",
+   "Row stagger (90 ms) follows the typing speed in the clip (rows appear after the 2nd, 3rd and 4th character); with real search results they arrive when the data arrives.",
+   "Row corner radius, row contents and the field's inner layout (icon, cursor) are not copied.",
+   "What happens when more than 3 results exist or when results shrink (rows leaving) is not shown."
+  ],
+  "placements": [
+   "Travel or stays app: search bar at the bottom of the home feed.",
+   "Maps or places app: place search within thumb reach.",
+   "Music or podcast app: quick find above the keyboard.",
+   "Any large-phone app where the top search bar is hard to reach."
+  ],
+  "prompt": "Build SRC-02 (Search \u00b7 At The Bottom) as the home screen's search. The field floats near the bottom, rides on the keyboard, blurs the page, and shows up to three result rows above it as the user types.",
+  "snippet": "var query by remember { mutableStateOf(\"\") }\nSearchAtBottom(\n    query = query, onQueryChange = { query = it },\n    results = places.filter { it.name.contains(query, true) }.take(3).map { SearchResult(it.id, it.name, it.detail) },\n    onResult = { /* open it */ },\n) {\n    /* page content: blurred and dimmed while the keyboard is up */\n}",
+  "alias": "SRC-02"
  },
  {
   "code": "CTL-01",

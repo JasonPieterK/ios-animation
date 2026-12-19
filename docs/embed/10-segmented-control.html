@@ -37,7 +37,7 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="09-toggle-switch.html">‹ CTL-01</a><span class=mid>CTL-02 · 19 of 23 · ← → keys</span><a class=next href="20-picker-wheel.html">CTL-03 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="09-toggle-switch.html">‹ CTL-01</a><span class=mid>CTL-02 · 27 of 31 · ← → keys</span><a class=next href="20-picker-wheel.html">CTL-03 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
 <div class=codeline><span class=mark id=mark></span><span class=chip>CTL-02</span></div><h1>Segmented Control · Sliding Pill</h1><p>A grey rounded bar holds 2-5 equal text segments. A white pill marks the selected one. Tapping another segment slides the pill there with a springy glide; the pressed segment&#x27;s pill shrinks slightly while the finger is down.</p>
@@ -48,5 +48,5 @@ body.mini:not(.bare){padding:14px!important}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build CTL-02 (Segmented Control · Sliding Pill) as the All/Unread/Starred filter above the inbox list.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/10-segmented-control/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "CTL-02", "id": "10-segmented-control", "name": "Segmented Control \u00b7 Sliding Pill", "stage": "bare", "values": {"heightDp": 32, "trackCornerDp": 9, "pillInsetDp": 2, "pillCornerDp": 7, "pillPressedScale": 0.95, "labelSp": 13, "pillShadowDp": 2, "trackColor": "#EDEDED", "pillColor": "#FFFFFF", "dragSnapOnRelease": true, "spring": {"dampingRatio": 0.85, "stiffness": 450}, "pressSpring": {"dampingRatio": 0.8, "stiffness": 900}}}</script><script src=../preview.js?v=3ae2bac5></script>
+<script>window.SPEC={"code": "CTL-02", "id": "10-segmented-control", "name": "Segmented Control \u00b7 Sliding Pill", "stage": "bare", "values": {"heightDp": 32, "trackCornerDp": 9, "pillInsetDp": 2, "pillCornerDp": 7, "pillPressedScale": 0.95, "labelSp": 13, "pillShadowDp": 2, "trackColor": "#EDEDED", "pillColor": "#FFFFFF", "dragSnapOnRelease": true, "spring": {"dampingRatio": 0.85, "stiffness": 450}, "pressSpring": {"dampingRatio": 0.8, "stiffness": 900}}}</script><script src=../preview.js?v=e1b73f18></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

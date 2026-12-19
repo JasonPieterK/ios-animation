@@ -37,7 +37,7 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="02-floating-sheet-inset.html">‹ SHT-02</a><span class=mid>SHT-03 · 3 of 23 · ← → keys</span><a class=next href="19-sheet-detents.html">SHT-04 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="02-floating-sheet-inset.html">‹ SHT-02</a><span class=mid>SHT-03 · 3 of 31 · ← → keys</span><a class=next href="19-sheet-detents.html">SHT-04 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
 <div class=codeline><span class=mark id=mark></span><span class=chip>SHT-03</span></div><h1>Docked Sheet · Full Height</h1><p>A tall sheet that touches the left, right and bottom edges rises almost to the top. The page only dims.</p>
@@ -48,5 +48,5 @@ body.mini:not(.bare){padding:14px!important}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build SHT-03 (Docked Sheet · Full Height) for the Activity screen. Open it from the clock button in the header.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/04-docked-sheet-full-height/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "SHT-03", "id": "04-docked-sheet-full-height", "name": "Docked Sheet \u00b7 Full Height", "stage": "phone", "values": {"sideInsetDp": 0, "bottomInsetDp": 0, "topCornerDp": 40, "heightFraction": 0.92, "scrimAlpha": 0.25, "spring": {"dampingRatio": 0.9, "stiffness": 450}, "backgroundScale": 1.0, "dismiss": {"fractionThreshold": 0.4, "velocityDpPerSec": 700}}}</script><script src=../preview.js?v=3ae2bac5></script>
+<script>window.SPEC={"code": "SHT-03", "id": "04-docked-sheet-full-height", "name": "Docked Sheet \u00b7 Full Height", "stage": "phone", "values": {"sideInsetDp": 0, "bottomInsetDp": 0, "topCornerDp": 40, "heightFraction": 0.92, "scrimAlpha": 0.25, "spring": {"dampingRatio": 0.9, "stiffness": 450}, "backgroundScale": 1.0, "dismiss": {"fractionThreshold": 0.4, "velocityDpPerSec": 700}}}</script><script src=../preview.js?v=e1b73f18></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

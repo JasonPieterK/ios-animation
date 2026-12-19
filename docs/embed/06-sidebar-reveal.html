@@ -37,7 +37,7 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="05-push-navigation-slide.html">‹ NAV-01</a><span class=mid>NAV-02 · 7 of 23 · ← → keys</span><a class=next href="08-sidebar-scaled-card.html">NAV-03 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="05-push-navigation-slide.html">‹ NAV-01</a><span class=mid>NAV-02 · 7 of 31 · ← → keys</span><a class=next href="08-sidebar-scaled-card.html">NAV-03 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
 <div class=codeline><span class=mark id=mark></span><span class=chip>NAV-02</span></div><h1>Sidebar · Reveal</h1><p>The whole page slides right and reveals a sidebar behind it. A strip of the page stays visible on the right. The sidebar content drifts in from the left and un-dims.</p>
@@ -48,5 +48,5 @@ body.mini:not(.bare){padding:14px!important}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build NAV-02 (Sidebar · Reveal) as the main navigation. Open it from the hamburger icon in the home top bar.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/06-sidebar-reveal/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "NAV-02", "id": "06-sidebar-reveal", "name": "Sidebar \u00b7 Reveal", "stage": "phone", "values": {"pageOffsetFraction": 0.82, "sidebarParallax": 0.25, "sidebarDim": 0.2, "pageCornerDp": 40, "spring": {"dampingRatio": 1.0, "stiffness": 420}, "flingVelocityDpPerSec": 1200}}</script><script src=../preview.js?v=3ae2bac5></script>
+<script>window.SPEC={"code": "NAV-02", "id": "06-sidebar-reveal", "name": "Sidebar \u00b7 Reveal", "stage": "phone", "values": {"pageOffsetFraction": 0.82, "sidebarParallax": 0.25, "sidebarDim": 0.2, "pageCornerDp": 40, "spring": {"dampingRatio": 1.0, "stiffness": 420}, "flingVelocityDpPerSec": 1200}}</script><script src=../preview.js?v=e1b73f18></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

@@ -37,7 +37,7 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="22-tab-bar-shrink-on-scroll.html">‹ TAB-01</a><span class=mid>OVL-01 · 13 of 23 · ← → keys</span><a class=next href="15-alert-dialog.html">OVL-02 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="28-tab-bar-hold-for-shortcuts.html">‹ TAB-06</a><span class=mid>OVL-01 · 20 of 31 · ← → keys</span><a class=next href="15-alert-dialog.html">OVL-02 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
 <div class=codeline><span class=mark id=mark></span><span class=chip>OVL-01</span></div><h1>Context Menu · Morph</h1><p>Tapping a round &#x27;...&#x27; button grows a menu out of that button&#x27;s corner. Content starts big and blurry, then settles sharp. Dismiss shrinks it back into the button.</p>
@@ -48,5 +48,5 @@ body.mini:not(.bare){padding:14px!important}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build OVL-01 (Context Menu · Morph) on the &#x27;...&#x27; button in the chat screen top bar with items Pin, Rename, Share, Archive, Send feedback.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/03-context-menu-morph/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "OVL-01", "id": "03-context-menu-morph", "name": "Context Menu \u00b7 Morph", "stage": "phone", "values": {"widthDp": 240, "cornerDp": 20, "rowHeightDp": 45, "iconDp": 20, "labelSp": 16, "startScale": 0.25, "contentStartScale": 1.5, "blurStartDp": 14, "openSpring": {"dampingRatio": 0.78, "stiffness": 520}, "closeTweenMs": 180, "surfaceColor": "#F2FFFFFF"}}</script><script src=../preview.js?v=3ae2bac5></script>
+<script>window.SPEC={"code": "OVL-01", "id": "03-context-menu-morph", "name": "Context Menu \u00b7 Morph", "stage": "phone", "values": {"widthDp": 240, "cornerDp": 20, "rowHeightDp": 45, "iconDp": 20, "labelSp": 16, "startScale": 0.25, "contentStartScale": 1.5, "blurStartDp": 14, "openSpring": {"dampingRatio": 0.78, "stiffness": 520}, "closeTweenMs": 180, "surfaceColor": "#F2FFFFFF"}}</script><script src=../preview.js?v=e1b73f18></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

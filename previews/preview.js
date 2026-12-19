@@ -544,6 +544,411 @@ scenes['23-swipe-back-anywhere'] = () => {
       d.style.boxShadow = p < 0.999 ? `-6px 0 ${V.shadowDp}px rgba(0,0,0,${V.shadowAlpha})` : 'none'; };
   };
 
+// ---- TAB-02 Tab Bar · Floating Pill ----
+scenes['24-tab-bar-floating-pill'] = () => {
+  const pg = page(phone);
+  header(pg, 'Library', null, null);
+  rows(pg, 10, 120);
+  const BH = V.barHeightDp, SI = V.sideInsetDp, BI = V.bottomInsetDp, PAD = V.cellPaddingDp, LD = V.lensDp;
+  const labels = ['Home', 'Search', 'Library', 'Radio'], N = labels.length;
+  const barW = W - SI * 2, cell = (barW - PAD * 2) / N;
+  const leftOf = (i) => PAD + i * cell + (cell - LD) / 2;
+  const bar = el('', { position: 'absolute', left: SI + 'px', right: SI + 'px', bottom: BI + 'px', height: BH + 'px', borderRadius: BH / 2 + 'px', background: 'rgba(255,255,255,.93)', boxShadow: '0 6px 24px #0002, 0 0 0 1px #0001', overflow: 'hidden' }, phone);
+  const lens = el('', { position: 'absolute', top: (BH - LD) / 2 + 'px', height: LD + 'px', borderRadius: LD / 2 + 'px', background: 'rgba(0,0,0,.09)' }, bar);
+  const row = el('', { position: 'absolute', inset: 0, display: 'flex', padding: '0 ' + PAD + 'px' }, bar);
+  let sel = 0;
+  const ACC = '#b8532f', NEU = '#555';
+  const tabs = labels.map((t, i) => {
+    const c = el('u', { flex: 1, height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '3px', font: '11px system-ui', cursor: 'pointer', transition: 'color .15s' }, row);
+    const ic = el('', { width: V.iconDp + 'px', height: V.iconDp + 'px', borderRadius: '6px', transition: 'background .15s' }, c);
+    const lab = el('', {}, c); lab.textContent = t;
+    c.addEventListener('click', () => select(i));
+    return { c, ic };
+  });
+  const tint = () => tabs.forEach((t, i) => { const a = i === sel; t.ic.style.background = a ? ACC : NEU; t.c.style.color = a ? ACC : NEU; });
+  const hint = el('', { position: 'absolute', left: 0, right: 0, top: '96px', textAlign: 'center', font: '12px system-ui', color: '#0007', pointerEvents: 'none' }, pg); hint.textContent = 'Tap a tab. The lens stretches like elastic.';
+
+  // leading edge = the global spring sp (0..1, V.spring). trailing edge = own spring, starts trailDelayMs later.
+  let fromL = leftOf(0), fromR = leftOf(0) + LD, toL = fromL, toR = fromR, curL = fromL, curR = fromR, lead = 'r';
+  const tr = { x: 1, v: 0, wait: 0 };
+  let lastNow = performance.now(), lastT = sp.t, auto = 0;
+  const AUTO = [2, 1, 3, 0];
+  function select(i, fromAuto) {
+    if (i === sel && !fromAuto) return;
+    sel = i; tint();
+    fromL = curL; fromR = curR; toL = leftOf(i); toR = toL + LD;
+    lead = toR >= fromR ? 'r' : 'l';
+    sp.x = 0; sp.v = 0; sp.manual = false; sp.t = 1; lastT = 1; tween = null;
+    tr.x = 0; tr.v = 0; tr.wait = V.trailDelayMs / 1000;
+    $('#toggle').textContent = 'Next tab';
+  }
+  tint();
+  ['#toggle', '#replay'].forEach((s) => $(s).addEventListener('click', (e) => { e.stopImmediatePropagation(); select(AUTO[auto++ % AUTO.length], true); }, true));
+  $('#toggle').textContent = 'Next tab';
+
+  return (p) => {
+    const now = performance.now(), dt = Math.min(0.05, (now - lastNow) / 1000) * (slowOn ? 0.2 : 1); lastNow = now;
+    if (sp.t !== lastT) { lastT = sp.t; select(AUTO[auto++ % AUTO.length], true); }   // external toggle (mini loop)
+    // trailing edge spring
+    if (tr.wait > 0) tr.wait -= dt;
+    else {
+      const s = V.trailSpring, c = 2 * s.dampingRatio * Math.sqrt(s.stiffness), n = Math.max(1, Math.ceil(dt / 0.004)), h = dt / n;
+      for (let k = 0; k < n; k++) { tr.v += (-s.stiffness * (tr.x - 1) - c * tr.v) * h; tr.x += tr.v * h; }
+    }
+    if (lead === 'r') { curR = lerp(fromR, toR, p); curL = lerp(fromL, toL, tr.x); }
+    else { curL = lerp(fromL, toL, p); curR = lerp(fromR, toR, tr.x); }
+    const r = Math.max(curR, curL + LD * 0.6);
+    lens.style.left = curL + 'px'; lens.style.width = (r - curL) + 'px';
+  };
+};
+
+// ---- TAB-03 Tab Bar · Grows Into Menu ----
+scenes['25-tab-bar-grows-into-menu'] = () => {
+  const pg = page(phone);
+  const body = el('', { position: 'absolute', inset: 0 }, pg);
+  header(body, 'This week', null, null);
+  for (let i = 0; i < 4; i++) {
+    const c = el('', { position: 'absolute', left: '16px', right: '16px', top: 120 + i * 120 + 'px', height: '104px', borderRadius: '20px', background: '#fff', boxShadow: '0 0 0 1px #0001' }, body);
+    el('', { position: 'absolute', left: '12px', top: '12px', width: '80px', height: '80px', borderRadius: '14px', background: '#e4e2de' }, c);
+    el('', { position: 'absolute', left: '106px', top: '36px', width: 90 + i * 20 + 'px', height: '12px', borderRadius: '6px', background: '#d6d3cd' }, c);
+    el('', { position: 'absolute', left: '106px', top: '58px', width: '70px', height: '8px', borderRadius: '5px', background: '#e4e2de' }, c);
+  }
+  const scrim = el('', { position: 'absolute', inset: 0, background: '#000', opacity: 0, pointerEvents: 'none' }, phone);
+  scrim.addEventListener('click', () => close());
+  const BH = V.barHeightDp, BI = V.barInsetDp, PI = V.panelInsetDp, PH = V.panelHeightDp, BOT = V.bottomInsetDp, FAB = V.fabDp;
+  const panel = el('', { position: 'absolute', bottom: BOT + 'px', left: BI + 'px', right: BI + 'px', height: BH + 'px', borderRadius: V.cornerDp + 'px', background: '#2f2f31', boxShadow: '0 8px 30px #0003', overflow: 'hidden' }, phone);
+  const menu = el('', { position: 'absolute', left: '20px', right: '20px', top: '18px' }, panel);
+  const lab = el('', { font: '10px system-ui', letterSpacing: '1.5px', color: '#fff8', marginBottom: '10px' }, menu); lab.textContent = 'CREATE';
+  const itemsEl = [0, 1, 2, 3].map((i) => {
+    const r = el('u', { height: '69px', display: 'flex', alignItems: 'center', gap: '14px' }, menu);
+    el('', { width: '36px', height: '36px', borderRadius: '10px', background: '#fff2' }, r);
+    const t = el('', {}, r); el('', { width: 100 + (i * 23) % 50 + 'px', height: '11px', borderRadius: '6px', background: '#fff6', marginBottom: '6px' }, t); el('', { width: '80px', height: '7px', borderRadius: '4px', background: '#fff3' }, t);
+    r.addEventListener('click', () => close());
+    return r;
+  });
+  const tabs = el('', { position: 'absolute', left: 0, bottom: 0, height: BH + 'px', right: FAB + V.fabInsetClosedDp + 'px', display: 'flex', justifyContent: 'space-evenly', alignItems: 'center', pointerEvents: 'none' }, panel);
+  for (let i = 0; i < 4; i++) el('', { width: '22px', height: '22px', borderRadius: '6px', background: i === 0 ? '#fff' : '#fff8' }, tabs);
+  const fab = el('u', { position: 'absolute', width: FAB + 'px', height: FAB + 'px', borderRadius: '50%', background: '#e4e2de', display: 'flex', alignItems: 'center', justifyContent: 'center' }, panel);
+  const glyph = el('', { position: 'relative', width: '18px', height: '18px' }, fab);
+  el('', { position: 'absolute', left: 0, top: '8px', width: '18px', height: '2px', background: '#333' }, glyph);
+  el('', { position: 'absolute', left: '8px', top: 0, width: '2px', height: '18px', background: '#333' }, glyph);
+  fab.addEventListener('click', () => (isOpen() ? close() : open()));
+  // items fade on timers after the open tap (in animation time: slow-mo stretches them)
+  let openedAt = null, simT = 0, lastNow = performance.now(), lastT = sp.t;
+  return (p) => {
+    const now = performance.now(), dt = Math.min(0.05, (now - lastNow) / 1000) * (slowOn ? 0.2 : 1); lastNow = now;
+    if (sp.t !== lastT) { lastT = sp.t; if (sp.t > 0.5) { openedAt = 0; simT = 0; } else openedAt = null; }
+    if (openedAt !== null) simT += dt * 1000;
+    const q = clamp(p);
+    panel.style.left = panel.style.right = ''; panel.style.left = lerp(BI, PI, p) + 'px'; panel.style.right = lerp(BI, PI, p) + 'px';
+    panel.style.height = lerp(BH, PH, p) + 'px';
+    scrim.style.opacity = V.scrimAlpha * q; scrim.style.pointerEvents = p > 0.5 ? 'auto' : 'none';
+    body.style.filter = `blur(${V.backdropBlurDp * q}px)`;
+    tabs.style.opacity = clamp(1 - (p - 0.03) / 0.2);
+    lab.style.opacity = clamp((p - 0.6) / 0.3);
+    const inset = lerp(V.fabInsetClosedDp, V.fabInsetOpenDp, q);
+    fab.style.right = inset + 'px'; fab.style.bottom = inset + 'px'; fab.style.transform = `scale(${lerp(1, V.fabScaleOpen, q)})`;
+    glyph.style.transform = `rotate(${V.fabRotateDeg * clamp((p - 0.55) / 0.4)}deg)`;
+    itemsEl.forEach((r, i) => {
+      let a;
+      if (sp.t > 0.5) a = openedAt !== null ? clamp((simT - (V.itemsStartMs + i * V.itemStaggerMs)) / V.itemFadeMs) : clamp((p - 0.85) / 0.1);   // scrubbed: follow p
+      else a = clamp((p - 0.7) / 0.25);   // closing: rows leave early (not in the clip)
+      r.style.opacity = a; r.style.filter = `blur(${V.itemBlurDp * (1 - a)}px)`; r.style.pointerEvents = a > 0.5 ? 'auto' : 'none';
+    });
+  };
+};
+
+scenes['26-tab-bar-swipe-between-tabs'] = () => {
+  const NT = 4, labels = ['Beans', 'Brew', 'Cafes', 'Bag'];
+  const pg = page(phone);
+  const track = el('', { position: 'absolute', left: 0, top: 0, width: W * NT + 'px', height: '100%', display: 'flex' }, pg);
+  const shade = ['#d9d3ca', '#cfc8bd', '#dcd6cc', '#d3ccc1'];
+  for (let i = 0; i < NT; i++) {
+    const c = el('', { width: W + 'px', height: '100%', position: 'relative', flex: 'none' }, track);
+    el('', { position: 'absolute', left: V.pageInsetDp + 'px', top: '64px', height: '12px', width: '120px', borderRadius: '6px', background: '#cfc8bd' }, c);
+    el('', { position: 'absolute', left: V.pageInsetDp + 'px', right: V.pageInsetDp + 'px', top: '100px', bottom: '170px', borderRadius: '24px', background: shade[i] }, c);
+    el('', { position: 'absolute', left: V.pageInsetDp + 'px', width: '140px', height: '10px', borderRadius: '5px', background: '#c4bcaf', bottom: '236px', top: 'auto' }, c);
+    el('', { position: 'absolute', left: V.pageInsetDp + 'px', right: V.pageInsetDp + 'px', bottom: '118px', height: '44px', borderRadius: '22px', background: '#2a1f18' }, c);
+  }
+  const BW = W - V.barInsetDp * 2, cell = BW / NT;
+  const bar = el('', { position: 'absolute', left: V.barInsetDp + 'px', bottom: V.barBottomDp + 'px', width: BW + 'px', height: V.barHeightDp + 'px', borderRadius: '999px', background: 'rgba(255,255,255,.95)', boxShadow: '0 6px 24px #0002, 0 0 0 1px #0001' }, phone);
+  const cap = el('', { position: 'absolute', left: (cell - V.capsuleWidthDp) / 2 + 'px', top: (V.barHeightDp - V.capsuleHeightDp) / 2 + 'px', width: V.capsuleWidthDp + 'px', height: V.capsuleHeightDp + 'px', borderRadius: '999px', background: '#2a1f18' }, bar);
+  const tabs = labels.map((t, i) => {
+    const c = el('', { position: 'absolute', left: i * cell + 'px', top: 0, width: cell + 'px', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', font: '12px system-ui', cursor: 'pointer' }, bar);
+    const ic = el('', { width: '18px', height: '18px', borderRadius: '5px' }, c); const lb = el('', {}, c); lb.textContent = t;
+    c.addEventListener('click', () => goPage(i));
+    return { ic, lb };
+  });
+  let pos = 0, vel = 0, dragging = false, pos0 = 0, userDriven = false, target = 0, tPrev = performance.now();
+  const goPage = (i) => { userDriven = true; target = i; };
+  const rel = (x) => 'rgb(' + [42, 31, 24].map((d, k) => Math.round(d + (255 - d) * x)).join(',') + ')';
+  drag(pg, () => { pos0 = pos; dragging = true; userDriven = true; vel = 0; },
+    (dx) => { pos = clamp(pos0 - dx / W, -0.15, NT - 1 + 0.15); },
+    (vx) => { dragging = false; const v = -vx / W; // pages per second
+      target = clamp(Math.round(pos + v * 0.12), Math.round(pos0) - 1, Math.round(pos0) + 1); target = clamp(target, 0, NT - 1); vel = v; });
+  ['#toggle', '#replay'].forEach((q) => $(q).addEventListener('click', () => { userDriven = false; }, true));
+  return (p) => {
+    const now = performance.now(), dt = Math.min(0.05, (now - tPrev) / 1000); tPrev = now;
+    if (userDriven && !dragging) {
+      const k = V.spring.stiffness, c = 2 * V.spring.dampingRatio * Math.sqrt(k), n = Math.max(1, Math.ceil(dt / 0.004)), h = dt / n;
+      for (let i = 0; i < n; i++) { vel += (-k * (pos - target) - c * vel) * h; pos += vel * h; }
+    }
+    if (!userDriven) pos = clamp(p) * 1; // toggle / scrub: swipe page 1 -> page 2
+    track.style.transform = `translateX(${-pos * W}px)`;
+    cap.style.transform = `translateX(${pos * cell}px)`;
+    tabs.forEach((t, i) => { const on = clamp(1 - Math.abs(pos - i)); t.lb.style.color = rel(on); t.ic.style.background = rel(on); });
+  };
+};
+
+scenes['27-tab-bar-animated-icons'] = () => {
+  const labels = ['Plants', 'Water', 'Schedule', 'Profile'], tints = ['#3f8f4f', '#3e8ed0', '#8a5cc0', '#c0773e'], styles = ['leaf', 'drop', 'pop', 'pop'];
+  const pg = page(phone, { background: '#eef0e6' });
+  header(pg, 'Water today', null, null);
+  for (let i = 0; i < 4; i++) el('', { position: 'absolute', left: 16 + (i % 2) * 190 + 'px', top: 120 + Math.floor(i / 2) * 220 + 'px', width: '178px', height: '204px', borderRadius: '22px', background: '#fff' }, pg);
+  const bar = el('', { position: 'absolute', left: V.barInsetDp + 'px', right: V.barInsetDp + 'px', bottom: V.barBottomDp + 'px', height: V.barHeightDp + 'px', borderRadius: '999px', background: 'rgba(255,255,255,.95)', boxShadow: '0 6px 24px #0002, 0 0 0 1px #0001', display: 'flex' }, phone);
+  const seg = (ms, a, d) => clamp((ms - a) / d), eo = (t) => 1 - (1 - t) * (1 - t), ei = (t) => t * t;
+  const mix = (c, k) => { const h = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)); const a = h('#8a8a8a'), b = h(c); return 'rgb(' + a.map((x, j) => Math.round(x + (b[j] - x) * k)).join(',') + ')'; };
+  let sel = 0, t0 = performance.now() - 5000, userDriven = false;
+  const pose = (st, ms) => {
+    if (st === 'drop') { const up = eo(seg(ms, 0, V.liftMs)), ft = seg(ms, V.fallStartMs, V.fallMs); return { lift: -V.liftDp * (up - ei(ft)), fill: seg(ms, V.fillStartMs, V.fillMs), scale: 1 + 0.12 * Math.sin(Math.PI * ft), rot: 0 }; }
+    if (st === 'leaf') { const pop = eo(seg(ms, 0, V.leafPopMs)), se = eo(seg(ms, V.leafPopMs, V.leafSettleMs)); return { lift: 0, fill: seg(ms, 0, V.leafFillMs), scale: 1 + (V.leafScalePeak - 1) * (pop - se), rot: -V.leafRotateDeg * (1 - eo(seg(ms, 0, V.leafPopMs + V.leafSettleMs))) }; }
+    const pop = eo(seg(ms, 0, 120)), se = eo(seg(ms, 120, 160)); return { lift: 0, fill: 1, scale: 1 + 0.2 * (pop - se), rot: 0 };
+  };
+  const tabs = labels.map((t, i) => {
+    const c = el('', { flex: 1, position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '4px', font: '11px system-ui', cursor: 'pointer' }, bar);
+    const box = el('', { position: 'relative', width: V.iconDp + 'px', height: V.iconDp + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center' }, c);
+    const ring = el('', { position: 'absolute', left: '50%', top: '50%', border: '2px solid ' + tints[i], borderRadius: '50%', opacity: 0, boxSizing: 'border-box' }, box);
+    const dots = []; const nd = styles[i] === 'drop' ? V.dotCount : styles[i] === 'leaf' ? V.leafSpecks : 0;
+    for (let k = 0; k < nd; k++) { const s = styles[i] === 'drop' ? V.dotSizeDp : 6; dots.push(el('', { position: 'absolute', left: '50%', top: '50%', width: s + 'px', height: s + 'px', marginLeft: -s / 2 + 'px', marginTop: -s / 2 + 'px', borderRadius: '50%', background: tints[i], opacity: 0 }, box)); }
+    const ic = el('', { width: V.iconDp - 8 + 'px', height: V.iconDp - 8 + 'px', borderRadius: styles[i] === 'drop' ? '50% 50% 50% 50% / 60% 60% 40% 40%' : '8px', border: '2.5px solid #8a8a8a', boxSizing: 'border-box', position: 'relative' }, box);
+    const lb = el('', {}, c); lb.textContent = t;
+    c.addEventListener('click', () => { sel = i; userDriven = true; t0 = performance.now(); });
+    return { c, ring, dots, ic, lb, st: styles[i], tint: tints[i] };
+  });
+  ['#toggle', '#replay'].forEach((s) => $(s).addEventListener('click', () => { userDriven = false; }, true));
+  return (p) => {
+    const ms = userDriven ? performance.now() - t0 : clamp(p) * V.totalMs;
+    const auto = userDriven ? sel : (sel = 1);   // toggle plays the drop tab
+    tabs.forEach((t, i) => {
+      const on = i === auto, m = on ? ms : 0, P = on ? pose(t.st, m) : { lift: 0, fill: 0, scale: 1, rot: 0 };
+      t.ic.style.transform = `translateY(${P.lift}px) scale(${P.scale}) rotate(${P.rot}deg)`;
+      t.ic.style.borderColor = on ? t.tint : '#8a8a8a'; t.ic.style.background = on ? `linear-gradient(to top, ${t.tint} ${P.fill * 100}%, transparent ${P.fill * 100}%)` : 'transparent';
+      t.lb.style.color = on ? mix(t.tint, seg(m, 0, V.labelFadeMs)) : '#8a8a8a'; t.lb.style.fontWeight = on ? 600 : 400;
+      const r = on && t.st === 'drop' ? seg(m, V.ringStartMs, V.ringMs) : 0, rad = V.ringStartRadiusDp + (V.ringEndRadiusDp - V.ringStartRadiusDp) * eo(r);
+      Object.assign(t.ring.style, { opacity: r > 0 && r < 1 ? 0.5 * (1 - r) : 0, width: rad * 2 + 'px', height: rad * 2 + 'px', marginLeft: -rad + 'px', marginTop: -rad + 'px' });
+      t.dots.forEach((d, k) => {
+        if (!on) { d.style.opacity = 0; return; }
+        if (t.st === 'drop') { const q = seg(m, V.ringStartMs, V.dotsMs), a = (200 + k * (140 / (V.dotCount - 1))) * Math.PI / 180, rr = V.dotStartRadiusDp + (V.dotEndRadiusDp - V.dotStartRadiusDp) * eo(q); d.style.opacity = q > 0 && q < 1 ? 1 - ei(q) : 0; d.style.transform = `translate(${Math.cos(a) * rr}px,${Math.sin(a) * rr}px) scale(${1 - 0.5 * q})`; }
+        else { const q = seg(m, V.leafFillMs, V.leafSpeckMs); d.style.opacity = q > 0 && q < 1 ? 0.8 * (1 - q) : 0; d.style.transform = `translate(${-14 + k * 22 - q * 6 * (1 - k)}px,${-(12 + V.leafSpeckRiseDp * eo(q))}px)`; }
+      });
+    });
+  };
+};
+
+scenes['28-tab-bar-hold-for-shortcuts'] = () => {
+  const pg = page(phone);
+  // page content (gets blurred + dimmed)
+  const content = el('', { position: 'absolute', inset: 0 }, pg);
+  header(content, 'Good evening', null, null);
+  for (let i = 0; i < 3; i++) {
+    const c = el('', { position: 'absolute', left: '16px', right: '16px', top: 112 + i * 190 + 'px', height: '170px', borderRadius: '22px', background: i % 2 ? '#e4e2de' : '#ebe9e5' }, content);
+    el('', { position: 'absolute', left: '16px', bottom: '34px', height: '12px', width: 120 + i * 40 + 'px', borderRadius: '6px', background: '#d0cdc7' }, c);
+    el('', { position: 'absolute', left: '16px', bottom: '14px', height: '8px', width: '90px', borderRadius: '5px', background: '#dcd9d3' }, c);
+  }
+  const hint = el('', { position: 'absolute', left: 0, right: 0, top: '92px', textAlign: 'center', font: '12px system-ui', color: '#0007', pointerEvents: 'none' }, content);
+  hint.textContent = 'Press and hold the 3rd tab (about 0.4 s).';
+  // blur + scrim layers (under the bar)
+  const blurL = el('', { position: 'absolute', inset: 0, backdropFilter: 'blur(0px)', webkitBackdropFilter: 'blur(0px)', pointerEvents: 'none' }, pg);
+  const scrim = el('', { position: 'absolute', inset: 0, background: '#000', opacity: 0, pointerEvents: 'none' }, pg);
+  scrim.addEventListener('click', () => close());
+  // bar
+  const BH = V.barHeightDp, SI = V.barSideInsetDp, BB = V.barBottomInsetDp, n = 4, barW = W - SI * 2, cellW = barW / n;
+  const labels = ['Home', 'Rooms', 'Scenes', 'Climate'];
+  let sel = 0, pressed = -1, holdTimer = null, t0 = 0, opened = false;
+  const bar = el('', { position: 'absolute', left: SI + 'px', bottom: BB + 'px', width: barW + 'px', height: BH + 'px', borderRadius: BH / 2 + 'px', background: 'rgba(255,255,255,.95)', boxShadow: '0 6px 24px #0002, 0 0 0 1px #0001', display: 'flex' }, phone);
+  const cells = labels.map((t, i) => {
+    const c = el('', { flex: 1, height: '100%', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '3px', font: '11px system-ui', color: '#888', cursor: 'pointer', touchAction: 'none', userSelect: 'none' }, bar);
+    const circ = el('', { position: 'absolute', left: '50%', top: '50%', width: V.pressCircleDp + 'px', height: V.pressCircleDp + 'px', marginLeft: -V.pressCircleDp / 2 + 'px', marginTop: -V.pressCircleDp / 2 + 'px', borderRadius: '50%', background: '#fff', boxShadow: '0 0 0 1px #0001', opacity: 0, pointerEvents: 'none' }, c);
+    const R = V.ringDp, sw = V.ringStrokeDp, r = (R - sw) / 2, C = 2 * Math.PI * r;
+    const ringWrap = el('', { position: 'absolute', left: '50%', top: '50%', width: R + 'px', height: R + 'px', marginLeft: -R / 2 + 'px', marginTop: -R / 2 + 'px', opacity: 0, pointerEvents: 'none' }, c);
+    ringWrap.innerHTML = `<svg width="${R}" height="${R}" style="transform:rotate(-90deg)"><circle cx="${R / 2}" cy="${R / 2}" r="${r}" fill="none" stroke="#b9852f" stroke-width="${sw}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>`;
+    const ic = el('', { width: '22px', height: '22px', borderRadius: '6px', background: i === 0 ? '#222' : '#999', position: 'relative' }, c);
+    const lab = el('', { position: 'relative' }, c); lab.textContent = t;
+    c.addEventListener('pointerdown', (e) => {
+      if (opened || sp.t > 0.5) return; pressed = i; t0 = performance.now();
+      if (i === 2) holdTimer = setTimeout(() => { holdTimer = null; opened = true; pressed = -1; open(); }, V.longPressMs * (slowFactor()));
+    });
+    const end = () => {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; if (pressed === i) { sel = i; refresh(); } }
+      else if (pressed === i && !opened) { sel = i; refresh(); }
+      pressed = -1;
+    };
+    c.addEventListener('pointerup', end); c.addEventListener('pointerleave', () => { if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } pressed = -1; });
+    c.addEventListener('contextmenu', (e) => e.preventDefault());
+    return { c, circ, ringWrap, circle: ringWrap.querySelector('circle'), C, ic, lab };
+  });
+  const slowFactor = () => (document.querySelector('#slow') && document.querySelector('#slow').checked ? 5 : 1);
+  const refresh = () => cells.forEach((x, k) => { x.ic.style.background = k === sel ? '#222' : '#999'; x.lab.style.color = k === sel ? '#222' : '#888'; });
+  // card
+  const CW = V.menuWidthDp, CH = V.menuHeightDp, tabCenter = SI + cellW * 2.5;
+  const left = clamp(tabCenter - V.menuShiftLeftOfTabDp - CW / 2, V.menuEdgeInsetDp, W - V.menuEdgeInsetDp - CW);
+  const card = el('', { position: 'absolute', left: left + 'px', bottom: BB + BH + V.menuGapAboveBarDp + 'px', width: CW + 'px', height: CH + 'px', borderRadius: V.menuCornerDp + 'px', background: 'rgba(255,255,255,.97)', boxShadow: '0 12px 40px #0004', padding: V.menuPadDp + 'px 0', boxSizing: 'border-box', transformOrigin: `50% ${CH + V.menuOriginBelowBottomDp}px`, visibility: 'hidden', opacity: 0 }, phone);
+  const rowsEl = ['Good morning', 'Movie night', 'Leaving home', 'Goodnight'].map((t, i) => {
+    const r = el('u', { height: V.menuRowDp + 'px', display: 'flex', alignItems: 'center', gap: '14px', padding: '0 16px', font: '15px system-ui', color: '#222', cursor: 'pointer' }, card);
+    el('', { width: '30px', height: '30px', borderRadius: '9px', background: '#0002' }, r);
+    const w = el('', { display: 'flex', flexDirection: 'column' }, r); w.append(t);
+    el('', { font: '12px system-ui', color: '#888' }, w).textContent = ['Blinds up', 'Dim lights', 'Lock doors', 'Everything off'][i];
+    r.addEventListener('click', () => close());
+    return r;
+  });
+  const hide = () => { opened = false; };
+  return (p) => {
+    const now = performance.now();
+    if (sp.t < 0.5 && p < 0.01) hide();
+    const dimP = clamp(p * 1.3);
+    blurL.style.backdropFilter = blurL.style.webkitBackdropFilter = `blur(${V.blurDp * dimP}px)`;
+    scrim.style.opacity = V.scrimAlpha * dimP; scrim.style.pointerEvents = p > 0.3 ? 'auto' : 'none';
+    const sc = V.menuStartScale + (1 - V.menuStartScale) * p;
+    card.style.transform = `scale(${sc})`; card.style.opacity = clamp(p); card.style.visibility = p < 0.003 ? 'hidden' : 'visible';
+    card.style.pointerEvents = p > 0.5 ? 'auto' : 'none';
+    rowsEl.forEach((r, i) => { r.style.opacity = clamp((p - (V.rowFadeStartProgress + V.rowStaggerProgress * i)) / V.rowFadeProgress); });
+    cells.forEach((x, i) => {
+      const held = pressed === i && i === 2 && holdTimer;
+      const show = held || (i === 2 && p > 0.003);
+      x.circ.style.opacity = show ? 1 : (pressed === i ? 1 : 0);
+      let f = 0, ex = 0;
+      if (held) f = clamp(((now - t0) / (slowFactor()) - V.ringStartMs) / V.ringFillMs);
+      if (i === 2 && p > 0.003) { f = 1; ex = clamp(dimP); }
+      x.ringWrap.style.opacity = (held || (i === 2 && p > 0.003)) ? 1 - ex : 0;
+      x.ringWrap.style.transform = `scale(${1 + (V.ringExitScale - 1) * ex})`;
+      x.circle.style.strokeDashoffset = x.C * (1 - f);
+    });
+  };
+};
+
+scenes['29-search-at-the-bottom'] = () => {
+  const pg = page(phone);
+  const content = el('', { position: 'absolute', inset: 0 }, pg);
+  header(content, 'Where next?', null, null);
+  for (let i = 0; i < 3; i++) {
+    const c = el('', { position: 'absolute', left: '16px', right: '16px', top: 112 + i * 190 + 'px', height: '170px', borderRadius: '22px', background: i % 2 ? '#e4e2de' : '#ebe9e5' }, content);
+    el('', { position: 'absolute', left: '16px', bottom: '34px', height: '12px', width: 120 + i * 40 + 'px', borderRadius: '6px', background: '#d0cdc7' }, c);
+  }
+  const blurL = el('', { position: 'absolute', inset: 0, pointerEvents: 'none' }, pg);
+  const scrim = el('', { position: 'absolute', inset: 0, background: '#000', opacity: 0, pointerEvents: 'none' }, pg);
+  const kbH = V.keyboardHeightDp;
+  const kbEl = el('', { position: 'absolute', left: 0, right: 0, bottom: 0, height: kbH + 'px', transform: `translateY(${kbH}px)` }, phone);
+  const kb = keyboard(kbEl); kb.style.position = 'absolute'; kb.style.inset = 0; kb.style.height = '100%'; kb.style.boxSizing = 'border-box';
+  let text = '';
+  const field = el('u', { position: 'absolute', left: V.sideInsetDp + 'px', right: V.sideInsetDp + 'px', height: V.fieldHeightDp + 'px', borderRadius: V.fieldHeightDp / 2 + 'px', background: '#fff', boxShadow: '0 4px 18px #0002, 0 0 0 1px #0001', display: 'flex', alignItems: 'center', padding: '0 20px', font: '16px system-ui', color: '#999', cursor: 'text' }, phone);
+  const ftxt = el('', {}, field); ftxt.textContent = 'Search';
+  const rowsWrap = el('', { position: 'absolute', left: V.resultSideInsetDp + 'px', right: V.resultSideInsetDp + 'px', height: '0' }, phone);
+  const R = [];
+  const names = ['Kyoto, Japan', 'Kyoto Station', 'Gion, Kyoto'];
+  const mk = (i) => { const r = el('', { position: 'absolute', left: 0, right: 0, height: V.resultRowDp + 'px', borderRadius: V.resultCornerDp + 'px', background: '#fff', boxShadow: '0 2px 10px #0002', padding: '0 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center', font: '15px system-ui', color: '#222', opacity: 0, pointerEvents: 'none' }, rowsWrap); r.textContent = names[i]; el('', { font: '12px system-ui', color: '#888' }, r).textContent = 'stays'; return { r, t0: 0, on: false }; };
+  for (let i = 0; i < V.maxResults; i++) R.push(mk(i));
+  let typing = null;
+  const setText = (t) => {
+    text = t; ftxt.textContent = t || 'Search'; ftxt.style.color = t ? '#222' : '#999';
+    const n = t.length >= 4 ? 3 : t.length >= 3 ? 2 : t.length >= 2 ? 1 : 0;
+    const now = performance.now();
+    R.forEach((x, i) => { const want = i < n; if (want && !x.on) x.t0 = now; if (!want) x.t0 = 0; x.on = want; });
+  };
+  const autoType = () => { clearInterval(typing); let k = 0; setText(''); typing = setInterval(() => { k++; setText('Kyoto'.slice(0, k)); if (k >= 5) clearInterval(typing); }, 100); };
+  field.addEventListener('click', () => { if (!isOpen()) { open(); setTimeout(autoType, 330); } });
+  scrim.addEventListener('click', () => { clearInterval(typing); close(); setText(''); });
+  kb.addEventListener('click', (e) => { if (text.length < 8) setText(text + 'Kyoto'[text.length % 5]); });
+  $('#toggle').addEventListener('click', () => { if (sp.t > 0.5) setTimeout(autoType, 330); else { clearInterval(typing); setText(''); } }, true);
+  $('#replay').addEventListener('click', () => { setTimeout(autoType, 330); }, true);
+  const hint = el('', { position: 'absolute', left: 0, right: 0, top: '92px', textAlign: 'center', font: '12px system-ui', color: '#0007', pointerEvents: 'none' }, content); hint.textContent = 'Tap the search field. Tap the page to close.';
+  return (p) => {
+    const q = clamp(p);
+    kbEl.style.transform = `translateY(${(1 - p) * kbH}px)`;
+    const bottom = Math.max(V.restBottomInsetDp, p * kbH + V.gapAboveKeyboardDp);
+    field.style.bottom = bottom + 'px'; rowsWrap.style.bottom = bottom + V.fieldHeightDp + V.resultToFieldDp + 'px';
+    blurL.style.backdropFilter = blurL.style.webkitBackdropFilter = `blur(${V.blurDp * q}px)`;
+    scrim.style.opacity = V.scrimAlpha * q; scrim.style.pointerEvents = p > 0.2 ? 'auto' : 'none';
+    const now = performance.now(), pitch = V.resultRowDp + V.resultGapDp;
+    R.forEach((x, i) => {
+      const age = x.on ? (now - x.t0) : -1;
+      const a = age < 0 ? 0 : clamp(age / V.rowFadeMs), u = age < 0 ? 0 : clamp(age / V.rowRiseMs), rise = Math.pow(1 - u, 3);
+      x.r.style.opacity = p > 0.05 ? a : 0; x.r.style.bottom = i * pitch + 'px'; x.r.style.transform = `translateY(${rise * V.rowRiseDp}px)`;
+    });
+  };
+};
+
+scenes['30-push-over-drawer'] = () => {
+    const bg = el('', { position: 'absolute', inset: 0, background: '#26222c' }, phone);
+    const dItems = [];
+    const hdr = el('', { position: 'absolute', left: V.drawerPadStartDp + 'px', top: V.headerCenterYDp - V.avatarDp / 2 + 'px', width: '220px', height: V.avatarDp + 40 + 'px' }, bg);
+    el('', { width: V.avatarDp + 'px', height: V.avatarDp + 'px', borderRadius: '50%', background: '#5a5560' }, hdr);
+    el('', { position: 'absolute', left: V.avatarDp + 14 + 'px', top: '10px', width: '110px', height: '14px', borderRadius: '7px', background: '#8b8693' }, hdr);
+    el('', { position: 'absolute', left: V.avatarDp + 14 + 'px', top: '34px', width: '70px', height: '9px', borderRadius: '5px', background: '#6d6874' }, hdr);
+    dItems.push(hdr);
+    for (let i = 0; i < 6; i++) {
+      const r = el('u', { position: 'absolute', left: V.drawerPadStartDp + 'px', top: V.itemFirstCenterDp + i * V.itemPitchDp - 22 + 'px', width: '230px', height: '44px', display: 'flex', alignItems: 'center', gap: '14px' }, bg);
+      el('', { width: '22px', height: '22px', borderRadius: '6px', background: '#6d6874' }, r);
+      el('', { width: 70 + (i * 23) % 60 + 'px', height: '11px', borderRadius: '6px', background: '#a09aa8' }, r);
+      r.addEventListener('click', () => close()); dItems.push(r);
+    }
+    const card = page(phone, { transformOrigin: '50% 50%', background: '#f7f6f3' });
+    header(card, 'Home', { t: '☰', f: () => (isOpen() ? close() : open()) }, null); rows(card, 9, 120);
+    const cover = el('', { position: 'absolute', inset: 0, display: 'none' }, card); cover.addEventListener('click', () => close());
+    const edge = el('', { position: 'absolute', left: 0, top: 0, bottom: 0, width: V.edgeOpenZoneDp + 'px', zIndex: 20 }, phone);
+    const travel = V.cardLeftFraction * W; let p0 = 0;
+    const onEnd = (vx) => { (vx < -V.dismiss.velocityDpPerSec || (sp.x < V.dismiss.fractionThreshold && vx < V.dismiss.velocityDpPerSec)) ? close(vx / travel) : open(vx / travel); };
+    drag(card, () => { p0 = sp.x; }, (dx) => { if (!isOpen() && !sp.manual && sp.x < 0.02) return; sp.manual = true; sp.x = clamp(p0 + dx / travel, 0, 1.1); sp.v = 0; }, onEnd);
+    drag(edge, () => { p0 = sp.x; }, (dx) => { sp.manual = true; sp.x = clamp(p0 + dx / travel, 0, 1.1); sp.v = 0; }, onEnd);
+    // drawer items run on their own clock, started when the drawer opens
+    let wasOpen = false, t0 = 0;
+    const itemX = (t) => { if (t <= 0) return 0; const z = V.itemSpring.dampingRatio, w0 = Math.sqrt(V.itemSpring.stiffness), wd = w0 * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + (z * w0 / wd) * Math.sin(wd * t)); };
+    return (p) => {
+      const o = sp.t > 0.5; if (o && !wasOpen) t0 = performance.now(); wasOpen = o;
+      const el_ = (performance.now() - t0) / 1000 / (slowOn ? 5 : 1);
+      dItems.forEach((n, i) => {
+        const dl = (i === 0 ? V.headerDelayMs : V.itemStartDelayMs + V.itemStaggerMs * (i - 1)) / 1000;
+        const x = scrubbing ? clamp((p - 0.3 - 0.05 * i) / 0.25) : (o ? itemX(el_ - dl) : clamp(p / 0.5) * clamp(p));
+        n.style.opacity = clamp(x); n.style.transform = `translateX(${-V.itemSlideDp * (1 - x)}px)`;
+      });
+      card.style.transform = `translateX(${V.cardTranslateFraction * W * p}px) perspective(${V.cameraDistanceDp}px) rotateY(${-V.cardRotateYDeg * p}deg) scale(${lerp(1, V.cardScale, p)})`;
+      card.style.borderRadius = V.cardCornerDp * clamp(p, 0, 1.1) + 'px';
+      card.style.boxShadow = p > 0.001 ? `0 0 ${V.shadowDp}px rgba(0,0,0,${V.shadowAlpha * clamp(p)})` : 'none';
+      cover.style.display = p > 0.5 ? 'block' : 'none'; edge.style.display = p < 0.3 ? 'block' : 'none';
+    };
+  };
+
+scenes['31-hero-title-collapse'] = () => {
+    const pg = page(phone, { background: '#f2f0ec' });
+    const N = 9, CH = 106, PITCH = 122, top0 = V.heroTopDp + V.heroHeightDp + 17, total = top0 + N * PITCH + 160, maxOff = total - H;
+    const list = el('', { position: 'absolute', left: 0, right: 0, top: 0, height: total + 'px' }, pg);
+    const sub = el('', { position: 'absolute', left: V.titleStartLeftDp + 'px', top: V.subtitleCenterYDp - 6 + 'px', width: '120px', height: '12px', borderRadius: '6px', background: '#c9c6c0' }, list);
+    const hero = el('', { position: 'absolute', left: V.heroInsetDp + 'px', right: V.heroInsetDp + 'px', top: V.heroTopDp + 'px', height: V.heroHeightDp + 'px', borderRadius: V.heroCornerDp + 'px', background: 'linear-gradient(#8a8f86,#4f5549)' }, list);
+    el('', { position: 'absolute', left: '14px', bottom: '14px', width: '130px', height: '10px', borderRadius: '5px', background: '#fff7' }, hero);
+    for (let i = 0; i < N; i++) { const c = el('', { position: 'absolute', left: V.heroInsetDp + 'px', right: V.heroInsetDp + 'px', top: top0 + i * PITCH + 'px', height: CH + 'px', borderRadius: '22px', background: '#fff', boxShadow: '0 0 0 1px #0000000a' }, list);
+      el('', { position: 'absolute', left: '12px', top: '12px', width: '82px', height: '82px', borderRadius: '16px', background: '#d6d3cd' }, c);
+      el('', { position: 'absolute', left: '110px', top: '28px', width: 100 + (i * 29) % 60 + 'px', height: '13px', borderRadius: '7px', background: '#cfccc6' }, c);
+      el('', { position: 'absolute', left: '110px', top: '54px', width: '80px', height: '9px', borderRadius: '5px', background: '#e2dfd9' }, c); }
+    // frosted top bar: content slides under it
+    const bar = el('', { position: 'absolute', left: 0, right: 0, top: 0, height: V.barHeightDp + 'px', background: `rgba(242,240,236,${V.barTintAlpha})`, backdropFilter: `blur(${V.barBlurDp}px)`, zIndex: 3 }, phone);
+    const big = el('', { position: 'absolute', left: V.titleStartLeftDp + 'px', top: 0, font: `700 ${V.titleFontSp}px system-ui`, color: '#222', whiteSpace: 'nowrap', transformOrigin: '50% 50%', pointerEvents: 'none', zIndex: 4 }, phone); big.textContent = 'Title';
+    const tw = big.offsetWidth, th = big.offsetHeight; big.style.top = V.titleStartCenterYDp - th / 2 + 'px';
+    btn(phone, { left: '17px', top: '59px', width: '38px', height: '38px', zIndex: 5 }, '‹', null); btn(phone, { right: '17px', top: '59px', width: '38px', height: '38px', zIndex: 5 }, '↑', null);
+    let off = 0, off0 = 0, vel = 0, userDriven = false, autoBase = 0, dragging = false, tPrev = performance.now();
+    const setOff = (v) => { off = clamp(v, 0, maxOff); };
+    drag(pg, () => { off0 = off; dragging = true; vel = 0; userDriven = true; }, (dx, dy) => { const prev = off; setOff(off0 - dy); const now = performance.now(); vel = lerp(vel, (off - prev) / Math.max(0.001, (now - tPrev) / 1000), 0.4); tPrev = now; }, (vx, vy) => { dragging = false; vel = -vy; });
+    phone.addEventListener('wheel', (e) => { e.preventDefault(); userDriven = true; vel = 0; setOff(off + e.deltaY); }, { passive: false });
+    ['#toggle', '#replay'].forEach((s) => $(s).addEventListener('click', () => { userDriven = false; vel = 0; }, true));
+    return (p) => {
+      const now = performance.now(), dt = Math.min(0.05, (now - tPrev) / 1000); tPrev = now;
+      if (!dragging && userDriven && Math.abs(vel) > 8) { setOff(off + vel * dt); vel *= Math.pow(0.05, dt); }
+      if (!userDriven) off = clamp(clamp(p) * V.demoScrollDp, 0, maxOff);
+      list.style.transform = `translateY(${-off}px)`;
+      const t = clamp(off / V.collapseDistanceDp), ss = t * t * (3 - 2 * t);
+      const cy = lerp(V.titleStartCenterYDp - off, V.titleEndCenterYDp, ss), sx = V.titleStartLeftDp + tw / 2, cx = lerp(sx, V.titleEndCenterXFraction * W, ss);
+      big.style.transform = `translate(${cx - sx}px, ${cy - V.titleStartCenterYDp}px) scale(${lerp(1, V.titleEndScale, ss)})`;
+    };
+  };
+
   const update = scenes[SPEC.id]();
   // status bar clock on top (no dynamic island)
   if (!BARE) el('', { position: 'absolute', top: '20px', left: '34px', font: '600 15px system-ui', color: '#111', zIndex: 51, pointerEvents: 'none' }, phone).textContent = '9:41';

@@ -1,0 +1,26 @@
+{
+  "code": "NAV-08",
+  "id": "31-hero-title-collapse",
+  "name": "Navigation \u00b7 Hero Title Collapse",
+  "source_video": "Video by arshan.adili (nav #9)",
+  "android_entry": "android-compose/HeroTitleCollapse.kt::HeroTitleCollapse",
+  "values": {
+    "barHeightDp": 103,
+    "collapseDistanceDp": 146,
+    "titleFontSp": 48,
+    "titleStartLeftDp": 27,
+    "titleStartCenterYDp": 134,
+    "titleEndScale": 0.37,
+    "titleEndCenterXFraction": 0.52,
+    "titleEndCenterYDp": 77,
+    "subtitleCenterYDp": 176,
+    "heroTopDp": 193,
+    "heroHeightDp": 226,
+    "heroInsetDp": 17,
+    "heroCornerDp": 25,
+    "barTintAlpha": 0.8,
+    "barBlurDp": 20,
+    "demoScrollDp": 256
+  },
+  "confidence": {}
+}
