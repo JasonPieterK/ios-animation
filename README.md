@@ -13,6 +13,7 @@ Specs and Android (Jetpack Compose) reference code that copy the **motion** of n
 | `NAV-04` | [Big title](animations/12-large-title-collapse/SPEC.md) | `animations/12-large-title-collapse/` | [preview](previews/12-large-title-collapse.html) |
 | `NAV-05` | [Tab highlight](animations/18-tab-bar-selection/SPEC.md) | `animations/18-tab-bar-selection/` | [preview](previews/18-tab-bar-selection.html) |
 | `NAV-06` | [Swipe back anywhere](animations/23-swipe-back-anywhere/SPEC.md) | `animations/23-swipe-back-anywhere/` | [preview](previews/23-swipe-back-anywhere.html) |
+| `NAV-07` | [Push drawer](animations/30-push-over-drawer/SPEC.md) | `animations/30-push-over-drawer/` | [preview](previews/30-push-over-drawer.html) |
 | `NAV-08` | [Hero title](animations/31-hero-title-collapse/SPEC.md) | `animations/31-hero-title-collapse/` | [preview](previews/31-hero-title-collapse.html) |
 | `TAB-01` | [Shrinking tab bar](animations/22-tab-bar-shrink-on-scroll/SPEC.md) | `animations/22-tab-bar-shrink-on-scroll/` | [preview](previews/22-tab-bar-shrink-on-scroll.html) |
 | `TAB-03` | [Tab bar with menu](animations/25-tab-bar-grows-into-menu/SPEC.md) | `animations/25-tab-bar-grows-into-menu/` | [preview](previews/25-tab-bar-grows-into-menu.html) |

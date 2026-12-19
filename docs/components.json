@@ -161,6 +161,23 @@
     "description": "Drag right from anywhere on the screen to go back."
    },
    {
+    "code": "NAV-07",
+    "alias": "NAV-07",
+    "group": "Screens",
+    "stage": "phone",
+    "folder": "30-push-over-drawer",
+    "name": "Push drawer",
+    "summary": "Tap the menu button and the whole screen is pushed over to the right and turned slightly away, like a card seen in perspective. About 33% of it stays visible on the right, shrunk to 87%, with large rounded corners and a soft shadow. A drawer menu is revealed behind it. The card springs out with a visible overshoot (about 9% past its rest position) and settles in about 0.8 s. The drawer rows then fade in and slide in from the left one after another, about 53 ms apart. No dimming, no parallax on the drawer.",
+    "measured": true,
+    "page": "https://motionbit-two.vercel.app/c/push-drawer",
+    "spec": "https://motionbit-two.vercel.app/raw/push-drawer/SPEC.md",
+    "spec_json": "https://motionbit-two.vercel.app/raw/push-drawer/spec.json",
+    "android": "https://motionbit-two.vercel.app/raw/push-drawer/android/",
+    "expo": "https://motionbit-two.vercel.app/raw/push-drawer/expo/",
+    "slug": "push-drawer",
+    "description": "A menu button pushes the whole screen aside and shows a drawer behind it."
+   },
+   {
     "code": "NAV-08",
     "alias": "NAV-08",
     "group": "Screens",

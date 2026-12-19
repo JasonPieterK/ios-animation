@@ -13,6 +13,7 @@ Tell your agent the **code**. Example: *"Build OVL-01 on the chat top bar."* Age
 | `NAV-04` | Big title | `12-large-title-collapse` | Inbox or mail list screen. |
 | `NAV-05` | Tab highlight | `18-tab-bar-selection` | Main app shell: Home, Search, Library, Profile. |
 | `NAV-06` | Swipe back anywhere | `23-swipe-back-anywhere` | Any pushed detail screen: list to detail, feed to post, settings sub-pages. |
+| `NAV-07` | Push drawer | `30-push-over-drawer` | Main navigation of a media, notes or mail app where the profile sits at the top of the menu. |
 | `NAV-08` | Hero title | `31-hero-title-collapse` | Place, trail or destination detail pages with a hero photo. |
 | `TAB-01` | Shrinking tab bar | `22-tab-bar-shrink-on-scroll` | Travel or listing app: Explore, Saved, Trips, You with a search button. |
 | `TAB-03` | Tab bar with menu | `25-tab-bar-grows-into-menu` | Recipe, notes or finance app: a create menu that comes out of the bottom bar. |
@@ -207,6 +208,28 @@ var open by remember { mutableStateOf(false) }
 SwipeBackAnywhere(open, onBack = { open = false },
     root = { LessonList(onItemClick = { open = true }) },
     detail = { LessonDetail() })
+```
+
+## NAV-07 · Push drawer
+
+**Where to put it**
+- Main navigation of a media, notes or mail app where the profile sits at the top of the menu.
+- Account or workspace switcher that keeps a peek of the current screen.
+- Any hamburger menu that should feel like pushing the page away, not sliding over it.
+
+**Prompt to copy**
+> Build the "Push drawer" motion as the main menu of the Home screen. The hamburger button opens it, the visible strip of the page closes it.
+
+**Wiring**
+```kotlin
+var open by remember { mutableStateOf(false) }
+PushOverDrawer(open, onOpenChange = { open = it },
+    drawer = { item ->
+        ProfileHeader(Modifier.then(item(0)))
+        listOf("Home", "Library", "Downloads").forEachIndexed { i, t -> MenuRow(t, Modifier.then(item(i + 1))) }
+    }) {
+    HomeScreen(onMenuClick = { open = true })
+}
 ```
 
 ## NAV-08 · Hero title
