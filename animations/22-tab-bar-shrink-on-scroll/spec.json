@@ -1,7 +1,7 @@
 {
   "code": "TAB-01",
   "id": "22-tab-bar-shrink-on-scroll",
-  "name": "Tab Bar \u00b7 Shrinks On Scroll",
+  "name": "Shrinking tab bar",
   "source_video": "Video by arshan.adili (nav #1)",
   "android_entry": "android-compose/TabBarShrink.kt::TabBarShrink",
   "values": {

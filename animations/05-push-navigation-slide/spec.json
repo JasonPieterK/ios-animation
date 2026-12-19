@@ -1,7 +1,7 @@
 {
   "code": "NAV-01",
   "id": "05-push-navigation-slide",
-  "name": "Push Navigation \u00b7 Slide",
+  "name": "Push screen",
   "source_video": "ScreenRecording 21-09-06 (2.35 s)",
   "android_entry": "android-compose/PushNavigation.kt::PushNavigation",
   "values": {

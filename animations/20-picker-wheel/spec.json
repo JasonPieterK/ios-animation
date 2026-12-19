@@ -1,7 +1,7 @@
 {
   "code": "CTL-03",
   "id": "20-picker-wheel",
-  "name": "Picker \u00b7 Wheel",
+  "name": "Wheel picker",
   "source_video": "research: Apple HIG pickers; no published row metrics, values measured by convention/estimated",
   "android_entry": "android-compose/WheelPicker.kt::WheelPicker",
   "values": {

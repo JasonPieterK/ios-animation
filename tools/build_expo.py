@@ -52,17 +52,13 @@ def main():
     for a in cat:
         n = a["folder"][:2]
         name = NAMES[n]
-        est = ESTIMATED_FROM <= int(n) <= 20
         v = json.dumps(strip_colors(a["values"]), indent=2)
         body = HDR
-        if est:
-            body += "// ESTIMATED: researched from public sources, not measured from a recording. Tune on device.\n"
         body += f'export const code = "{a["code"]}" as const;\n'
-        body += f"export const estimated = {str(est).lower()} as const;\n"
         body += f"export const values = {v} as const;\n"
         write(OUT / f"src/components/{a['folder']}/values.ts", body)
         exports.append(f'export * as {name}Values from "./components/{a["folder"]}/values";')
-        index += f'  {{ code: "{a["code"]}", name: {json.dumps(a["name"])}, route: "{a["folder"]}", estimated: {str(est).lower()} }},\n'
+        index += f'  {{ code: "{a["code"]}", name: {json.dumps(a["name"])}, route: "{a["folder"]}" }},\n'
 
     write(OUT / "src/index.ts", HDR + 'export * from "./tokens";\nexport * from "./springFromRatio";\nexport * from "./reducedMotion";\n'
           + "\n".join(exports) + "\n// Components are exported by hand-written src/components.ts\nexport * from \"./components\";\n")

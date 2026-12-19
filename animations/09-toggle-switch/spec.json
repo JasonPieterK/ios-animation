@@ -1,7 +1,7 @@
 {
   "code": "CTL-01",
   "id": "09-toggle-switch",
-  "name": "Toggle Switch \u00b7 Thumb Slide",
+  "name": "Toggle",
   "source_video": "research: Apple UISwitch docs (fixed-size control), public measurements 51x31 pt, community write-ups; no video",
   "android_entry": "android-compose/ToggleSwitch.kt::ToggleSwitch",
   "values": {
@@ -15,11 +15,11 @@
     "trackOffColor": "#E3E3E3",
     "trackOnColor": "#34B058",
     "spring": {
-      "dampingRatio": 0.75,
+      "dampingRatio": 1.0,
       "stiffness": 500
     },
     "pressSpring": {
-      "dampingRatio": 0.8,
+      "dampingRatio": 1.0,
       "stiffness": 900
     }
   },

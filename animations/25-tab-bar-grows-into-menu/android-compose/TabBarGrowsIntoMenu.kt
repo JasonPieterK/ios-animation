@@ -53,7 +53,7 @@ object TabBarGrowsIntoMenuSpec {
     const val itemsStartMs = 250L
     const val itemStaggerMs = 67L
     const val itemFadeMs = 70
-    const val damping = 0.62f
+    const val damping = 1f
     const val stiffness = 86f
 }
 

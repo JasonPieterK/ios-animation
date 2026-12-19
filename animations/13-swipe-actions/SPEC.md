@@ -1,4 +1,4 @@
-# LST-02 · Row · Swipe Actions
+# LST-02 · Swipe row
 
 - **Code:** `LST-02`  **Folder:** `animations/13-swipe-actions/`
 - **Source video:** research: Apple UIKit docs UISwipeActionsConfiguration (performsFirstActionWithFullSwipe); community measurements (no video) (only motion is specified; ignore app visuals in `frames/`)
@@ -43,7 +43,7 @@ Horizontal drag on a row, leftward. Tap an open row to close.
   "fullSwipeCollapseMs": 250,
   "rowHeightDp": 64,
   "spring": {
-    "dampingRatio": 0.9,
+    "dampingRatio": 1.0,
     "stiffness": 500
   }
 }
@@ -76,7 +76,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Notes list: pin and delete.
 
 ## Example prompt
-> Build LST-02 (Row · Swipe Actions) on the chat list with Mute and Delete, full swipe deletes.
+> Build the "Swipe row" motion on the chat list with Mute and Delete, full swipe deletes.
 
 ## Example wiring (Compose)
 ```kotlin

@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>TAB-03 · Tab Bar · Grows Into Menu</title>
+<!doctype html><meta charset=utf-8><title>TAB-03 · Tab bar with menu</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}
 :root{--red:#E63222;--blue:#1F3FA8;--yellow:#F6C400;--black:#111;--paper:#F2EDE1;--white:#fff;--f:"Futura","Century Gothic","Avenir Next","Helvetica Neue",Arial,sans-serif}
@@ -36,17 +36,20 @@ body.mini{padding:0!important;background:transparent;display:flex;align-items:fl
 body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.mini.bare #stage{transform-origin:50% 50%}body.mini.bare #phone{box-shadow:none;border:0}
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
+
+html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
+body.mini{background:transparent}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="24-tab-bar-floating-pill.html">‹ TAB-02</a><span class=mid>TAB-03 · 16 of 31 · ← → keys</span><a class=next href="26-tab-bar-swipe-between-tabs.html">TAB-04 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="22-tab-bar-shrink-on-scroll.html">‹ TAB-01</a><span class=mid>TAB-03 · 12 of 26 · ← → keys</span><a class=next href="26-tab-bar-swipe-between-tabs.html">TAB-04 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<div class=codeline><span class=mark id=mark></span><span class=chip>TAB-03</span></div><h1>Tab Bar · Grows Into Menu</h1><p>A floating bar holds 4 tabs and a round action button at its right end. Tapping the action button makes the bar itself grow upward into a menu panel (bottom edge fixed, a little wider, same corner radius) with a springy overshoot. The tabs fade out first, the page behind blurs and dims, the action button turns its plus into a cross, and the menu rows fade in one after another. Closing is the reverse (not shown in the clip).</p>
+<div class=codeline><span class=mark id=mark></span><span class=chip>TAB-03</span></div><h1>Tab bar with menu</h1><p>A floating bar holds 4 tabs and a round action button at its right end. Tapping the action button makes the bar itself grow upward into a menu panel (bottom edge fixed, a little wider, same corner radius) with a springy overshoot. The tabs fade out first, the page behind blurs and dims, the action button turns its plus into a cross, and the menu rows fade in one after another. Closing is the reverse (not shown in the clip).</p>
 <div class=hint><b>Try it</b>Tap the action button. Close with the same button (assumed), a tap outside, or Back. One time-based spring drives the shape; row fades are timed after it. You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> SLOW-MO 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build TAB-03 (Tab Bar · Grows Into Menu) on the bottom bar. Tapping the round add button makes the bar grow upward into a menu panel with a springy overshoot; tabs fade out, the page blurs and dims, menu rows fade in one by one.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/25-tab-bar-grows-into-menu/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Tab bar with menu&quot; motion on the bottom bar. Tapping the round add button makes the bar grow upward into a menu panel with a springy overshoot; tabs fade out, the page blurs and dims, menu rows fade in one by one.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/25-tab-bar-grows-into-menu/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "TAB-03", "id": "25-tab-bar-grows-into-menu", "name": "Tab Bar \u00b7 Grows Into Menu", "stage": "phone", "values": {"barHeightDp": 62, "barInsetDp": 28, "bottomInsetDp": 25, "panelInsetDp": 16, "panelHeightDp": 420, "cornerDp": 30, "fabDp": 45, "fabScaleOpen": 1.1, "fabInsetClosedDp": 9, "fabInsetOpenDp": 6, "fabRotateDeg": 45, "tabsFadeDelayMs": 30, "tabsFadeMs": 100, "scrimAlpha": 0.285, "backdropBlurDp": 6, "itemsStartMs": 250, "itemStaggerMs": 67, "itemFadeMs": 70, "itemBlurDp": 4, "spring": {"dampingRatio": 0.62, "stiffness": 86}}}</script><script src=preview.js></script>
+<script>window.SPEC={"code": "TAB-03", "id": "25-tab-bar-grows-into-menu", "name": "Tab bar with menu", "stage": "phone", "values": {"barHeightDp": 62, "barInsetDp": 28, "bottomInsetDp": 25, "panelInsetDp": 16, "panelHeightDp": 420, "cornerDp": 30, "fabDp": 45, "fabScaleOpen": 1.1, "fabInsetClosedDp": 9, "fabInsetOpenDp": 6, "fabRotateDeg": 45, "tabsFadeDelayMs": 30, "tabsFadeMs": 100, "scrimAlpha": 0.285, "backdropBlurDp": 6, "itemsStartMs": 250, "itemStaggerMs": 67, "itemFadeMs": 70, "itemBlurDp": 4, "spring": {"dampingRatio": 1.0, "stiffness": 86}}}</script><script src=preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

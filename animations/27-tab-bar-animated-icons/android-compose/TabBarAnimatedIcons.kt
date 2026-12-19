@@ -72,7 +72,7 @@ fun iconAnimAt(style: IconStyle, ms: Float): IconAnim {
             val down = easeIn(seg(ms, s.fallStartMs, s.fallMs))
             val fall = seg(ms, s.fallStartMs, s.fallMs)
             IconAnim(lift = -s.liftDp * (up - down), fill = seg(ms, s.fillStartMs, s.fillMs),
-                scale = 1f + 0.12f * kotlin.math.sin(PI.toFloat() * fall))
+                scale = 1f)
         }
         IconStyle.LEAF -> {
             val pop = easeOut(seg(ms, 0, s.leafPopMs))

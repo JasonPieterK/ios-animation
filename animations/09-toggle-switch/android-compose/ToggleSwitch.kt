@@ -30,9 +30,9 @@ object ToggleSpec {
     const val commitFraction = 0.5f
     val trackOff = Color(0xFFE3E3E3)
     val trackOn = Color(0xFF34B058)
-    const val damping = 0.75f
+    const val damping = 1f
     const val stiffness = 500f
-    const val pressDamping = 0.8f
+    const val pressDamping = 1f
     const val pressStiffness = 900f
 }
 

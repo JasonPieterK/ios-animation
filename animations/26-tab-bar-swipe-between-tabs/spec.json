@@ -1,7 +1,7 @@
 {
   "code": "TAB-04",
   "id": "26-tab-bar-swipe-between-tabs",
-  "name": "Tab Bar \u00b7 Swipe Between Tabs",
+  "name": "Swipe between tabs",
   "source_video": "Video by arshan.adili (nav #4)",
   "android_entry": "android-compose/TabBarSwipeTabs.kt::TabBarSwipeTabs",
   "values": {

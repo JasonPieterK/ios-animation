@@ -22,7 +22,7 @@ export function iconPose(style: IconStyle, ms: number) {
   if (style === "drop") {
     const up = easeOut(seg(ms, 0, v.liftMs));
     const fallT = seg(ms, v.fallStartMs, v.fallMs);
-    return { lift: -v.liftDp * (up - easeIn(fallT)), fill: seg(ms, v.fillStartMs, v.fillMs), scale: 1 + 0.12 * Math.sin(Math.PI * fallT), rotation: 0 };
+    return { lift: -v.liftDp * (up - easeIn(fallT)), fill: seg(ms, v.fillStartMs, v.fillMs), scale: 1, rotation: 0 };
   }
   if (style === "leaf") {
     const pop = easeOut(seg(ms, 0, v.leafPopMs));

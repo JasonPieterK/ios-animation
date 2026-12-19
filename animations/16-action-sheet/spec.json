@@ -1,7 +1,7 @@
 {
   "code": "OVL-03",
   "id": "16-action-sheet",
-  "name": "Action \u00b7 Sheet",
+  "name": "Action sheet",
   "source_video": "research: Apple HIG action sheets (behavior); community-measured sizes; no video",
   "android_entry": "android-compose/ActionSheet.kt::ActionSheetHost",
   "values": {

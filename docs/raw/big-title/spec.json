@@ -1,0 +1,40 @@
+{
+  "code": "NAV-04",
+  "id": "12-large-title-collapse",
+  "name": "Big title",
+  "source_video": "research: Apple HIG Navigation bars; WWDC17 session 810; community measurements (no video)",
+  "android_entry": "android-compose/LargeTitle.kt::LargeTitleScaffold",
+  "values": {
+    "largeTitleSp": 34,
+    "inlineTitleSp": 17,
+    "navBarDp": 44,
+    "largeAreaDp": 52,
+    "collapseDistanceDp": 52,
+    "largeFadeEndFraction": 0.6,
+    "inlineFadeStartFraction": 0.6,
+    "blurRampDp": 12,
+    "hairlineDp": 0.5,
+    "stretchMaxScale": 1.12,
+    "stretchPerDp": 0.0012,
+    "snapThreshold": 0.5,
+    "spring": {
+      "dampingRatio": 1.0,
+      "stiffness": 400
+    }
+  },
+  "confidence": {
+    "largeTitleSp": "documented",
+    "inlineTitleSp": "documented",
+    "navBarDp": "documented",
+    "largeAreaDp": "measured",
+    "collapseDistanceDp": "measured",
+    "largeFadeEndFraction": "estimated",
+    "inlineFadeStartFraction": "estimated",
+    "blurRampDp": "estimated",
+    "hairlineDp": "measured",
+    "stretchMaxScale": "estimated",
+    "stretchPerDp": "estimated",
+    "snapThreshold": "estimated",
+    "spring": "estimated"
+  }
+}

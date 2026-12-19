@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>OVL-03 · Action · Sheet</title>
+<!doctype html><meta charset=utf-8><title>OVL-03 · Action sheet</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}
 :root{--red:#E63222;--blue:#1F3FA8;--yellow:#F6C400;--black:#111;--paper:#F2EDE1;--white:#fff;--f:"Futura","Century Gothic","Avenir Next","Helvetica Neue",Arial,sans-serif}
@@ -36,17 +36,20 @@ body.mini{padding:0!important;background:transparent;display:flex;align-items:fl
 body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.mini.bare #stage{transform-origin:50% 50%}body.mini.bare #phone{box-shadow:none;border:0}
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
+
+html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
+body.mini{background:transparent}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="15-alert-dialog.html">‹ OVL-02</a><span class=mid>OVL-03 · 22 of 31 · ← → keys</span><a class=next href="17-banner-notification.html">OVL-04 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="15-alert-dialog.html">‹ OVL-02</a><span class=mid>OVL-03 · 18 of 26 · ← → keys</span><a class=next href="17-banner-notification.html">OVL-04 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<div class=codeline><span class=mark id=mark></span><span class=chip>OVL-03</span></div><h1>Action · Sheet</h1><p>Two floating rounded groups rise from the bottom over a dimmed page: the action list, then a separate Cancel group below it with a small gap. Tapping outside or Cancel dismisses.</p>
+<div class=codeline><span class=mark id=mark></span><span class=chip>OVL-03</span></div><h1>Action sheet</h1><p>Two floating rounded groups rise from the bottom over a dimmed page: the action list, then a separate Cancel group below it with a small gap. Tapping outside or Cancel dismisses.</p>
 <div class=hint><b>Try it</b>Tap a more or share action; the sheet rises from the bottom edge. You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> SLOW-MO 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build OVL-03 (Action · Sheet) for the attach button in the chat composer with Photos, Camera, File and a Cancel group.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/16-action-sheet/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Action sheet&quot; motion for the attach button in the chat composer with Photos, Camera, File and a Cancel group.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/16-action-sheet/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "OVL-03", "id": "16-action-sheet", "name": "Action \u00b7 Sheet", "stage": "phone", "values": {"sideMarginDp": 8, "bottomMarginDp": 8, "cornerDp": 13, "groupGapDp": 8, "rowHeightDp": 57, "dimAlpha": 0.4, "dividerDp": 0.5, "spring": {"dampingRatio": 1.0, "stiffness": 400}, "dismissFlingDpPerSec": 800}}</script><script src=preview.js></script>
+<script>window.SPEC={"code": "OVL-03", "id": "16-action-sheet", "name": "Action sheet", "stage": "phone", "values": {"sideMarginDp": 8, "bottomMarginDp": 8, "cornerDp": 13, "groupGapDp": 8, "rowHeightDp": 57, "dimAlpha": 0.4, "dividerDp": 0.5, "spring": {"dampingRatio": 1.0, "stiffness": 400}, "dismissFlingDpPerSec": 800}}</script><script src=preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

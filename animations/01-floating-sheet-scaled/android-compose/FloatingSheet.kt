@@ -53,8 +53,8 @@ data class SheetStyle(
     val sheetColor: Color = Color(0xFFF6F5F3),
 ) {
     companion object {
-        val Scaled = SheetStyle(8.dp, 8.dp, 36.dp, 0.88f, 0.92f, 36.dp, 0.35f, 0.86f, 380f)
-        val Inset = SheetStyle(8.dp, 4.dp, 36.dp, 0.50f, 1f, 0.dp, 0.25f, 0.88f, 420f)
+        val Scaled = SheetStyle(8.dp, 8.dp, 36.dp, 0.88f, 0.92f, 36.dp, 0.35f, 1f, 380f)
+        val Inset = SheetStyle(8.dp, 4.dp, 36.dp, 0.50f, 1f, 0.dp, 0.25f, 1f, 420f)
         /** Edge-to-edge sheet: touches left, right, bottom. Only top corners round. */
         val Docked = SheetStyle(0.dp, 0.dp, 40.dp, 0.92f, 1f, 0.dp, 0.25f, 0.90f, 450f)
         /** Page sheet: full width, top corners only, page behind scales back to 0.93 and dims (SHT-05). */

@@ -1,7 +1,7 @@
 {
   "code": "OVL-02",
   "id": "15-alert-dialog",
-  "name": "Alert \u00b7 Dialog",
+  "name": "Alert",
   "source_video": "research: Apple HIG alerts (behavior); community-measured sizes; no video",
   "android_entry": "android-compose/AlertDialog.kt::AlertDialogHost",
   "values": {
@@ -13,7 +13,7 @@
     "pressedFillAlpha": 0.1,
     "paddingDp": 20,
     "spring": {
-      "dampingRatio": 0.9,
+      "dampingRatio": 1.0,
       "stiffness": 500
     }
   },

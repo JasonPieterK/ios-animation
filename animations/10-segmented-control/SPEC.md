@@ -1,4 +1,4 @@
-# CTL-02 · Segmented Control · Sliding Pill
+# CTL-02 · Segmented control
 
 - **Code:** `CTL-02`  **Folder:** `animations/10-segmented-control/`
 - **Source video:** research: Apple HIG segmented controls, UISegmentedControl docs, community measurements; no video (only motion is specified; ignore app visuals in `frames/`)
@@ -43,11 +43,11 @@ Tap a segment, or press the pill and drag across segments.
   "pillColor": "#FFFFFF",
   "dragSnapOnRelease": true,
   "spring": {
-    "dampingRatio": 0.85,
+    "dampingRatio": 1.0,
     "stiffness": 450
   },
   "pressSpring": {
-    "dampingRatio": 0.8,
+    "dampingRatio": 1.0,
     "stiffness": 900
   }
 }
@@ -80,7 +80,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Map/list view mode switch.
 
 ## Example prompt
-> Build CTL-02 (Segmented Control · Sliding Pill) as the All/Unread/Starred filter above the inbox list.
+> Build the "Segmented control" motion as the All/Unread/Starred filter above the inbox list.
 
 ## Example wiring (Compose)
 ```kotlin

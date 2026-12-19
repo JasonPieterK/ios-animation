@@ -1,4 +1,4 @@
-# OVL-01 · Context Menu · Morph
+# OVL-01 · Pop-up menu
 
 - **Code:** `OVL-01`  **Folder:** `animations/03-context-menu-morph/`
 - **Source video:** ScreenRecording 21-08-36 (3.3 s) (only motion is specified; ignore app visuals in `frames/`)
@@ -42,7 +42,7 @@ Tap the top-right '...' button.
   "contentStartScale": 1.5,
   "blurStartDp": 14,
   "openSpring": {
-    "dampingRatio": 0.78,
+    "dampingRatio": 1.0,
     "stiffness": 520
   },
   "closeTweenMs": 180,
@@ -56,7 +56,7 @@ Tap the top-right '...' button.
 - Any toolbar button that opens 4 to 8 quick actions.
 
 ## Example prompt
-> Build OVL-01 (Context Menu · Morph) on the '...' button in the chat screen top bar with items Pin, Rename, Share, Archive, Send feedback.
+> Build the "Pop-up menu" motion on the '...' button in the chat screen top bar with items Pin, Rename, Share, Archive, Send feedback.
 
 ## Example wiring (Compose)
 ```kotlin

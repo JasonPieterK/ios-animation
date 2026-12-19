@@ -1,0 +1,31 @@
+{
+  "code": "CTL-03",
+  "id": "20-picker-wheel",
+  "name": "Wheel picker",
+  "source_video": "research: Apple HIG pickers; no published row metrics, values measured by convention/estimated",
+  "android_entry": "android-compose/WheelPicker.kt::WheelPicker",
+  "values": {
+    "rowHeightDp": 34,
+    "visibleRows": 5,
+    "rowAngleDeg": 24,
+    "alphaFalloffPerRow": 0.28,
+    "cameraDistanceDp": 560,
+    "selectionCornerDp": 8,
+    "flingProjectionMs": 250,
+    "tapToRow": true,
+    "spring": {
+      "dampingRatio": 1.0,
+      "stiffness": 300
+    }
+  },
+  "confidence": {
+    "rowHeightDp": "estimated",
+    "visibleRows": "estimated",
+    "rowAngleDeg": "estimated",
+    "alphaFalloffPerRow": "estimated",
+    "cameraDistanceDp": "estimated",
+    "selectionCornerDp": "estimated",
+    "flingProjectionMs": "estimated",
+    "spring": "estimated"
+  }
+}

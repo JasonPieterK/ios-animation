@@ -1,7 +1,7 @@
 {
   "code": "NAV-08",
   "id": "31-hero-title-collapse",
-  "name": "Navigation \u00b7 Hero Title Collapse",
+  "name": "Hero title",
   "source_video": "Video by arshan.adili (nav #9)",
   "android_entry": "android-compose/HeroTitleCollapse.kt::HeroTitleCollapse",
   "values": {

@@ -1,4 +1,4 @@
-# TAB-03 · Tab Bar · Grows Into Menu
+# TAB-03 · Tab bar with menu
 
 - **Code:** `TAB-03`  **Folder:** `animations/25-tab-bar-grows-into-menu/`
 - **Source video:** Video by arshan.adili (nav #3) (only motion is specified; ignore app visuals in `frames/`)
@@ -59,7 +59,7 @@ Tap the action button. Close with the same button (assumed), a tap outside, or B
   "itemFadeMs": 70,
   "itemBlurDp": 4,
   "spring": {
-    "dampingRatio": 0.62,
+    "dampingRatio": 1.0,
     "stiffness": 86
   }
 }
@@ -98,7 +98,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Quick-actions menu that should feel attached to the bar.
 
 ## Example prompt
-> Build TAB-03 (Tab Bar · Grows Into Menu) on the bottom bar. Tapping the round add button makes the bar grow upward into a menu panel with a springy overshoot; tabs fade out, the page blurs and dims, menu rows fade in one by one.
+> Build the "Tab bar with menu" motion on the bottom bar. Tapping the round add button makes the bar grow upward into a menu panel with a springy overshoot; tabs fade out, the page blurs and dims, menu rows fade in one by one.
 
 ## Example wiring (Compose)
 ```kotlin

@@ -1,7 +1,7 @@
 {
   "code": "NAV-03",
   "id": "08-sidebar-scaled-card",
-  "name": "Sidebar \u00b7 Scaled Card",
+  "name": "Sidebar card",
   "source_video": "1000051292 (5.6 s, iPad split view, dark theme)",
   "android_entry": "android-compose/SidebarCard.kt::SidebarCardHost",
   "values": {

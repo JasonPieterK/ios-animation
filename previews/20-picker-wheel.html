@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>CTL-03 · Picker · Wheel</title>
+<!doctype html><meta charset=utf-8><title>CTL-03 · Wheel picker</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}
 :root{--red:#E63222;--blue:#1F3FA8;--yellow:#F6C400;--black:#111;--paper:#F2EDE1;--white:#fff;--f:"Futura","Century Gothic","Avenir Next","Helvetica Neue",Arial,sans-serif}
@@ -36,17 +36,20 @@ body.mini{padding:0!important;background:transparent;display:flex;align-items:fl
 body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.mini.bare #stage{transform-origin:50% 50%}body.mini.bare #phone{box-shadow:none;border:0}
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
+
+html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
+body.mini{background:transparent}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="10-segmented-control.html">‹ CTL-02</a><span class=mid>CTL-03 · 28 of 31 · ← → keys</span><a class=next href="11-pull-to-refresh.html">LST-01 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="10-segmented-control.html">‹ CTL-02</a><span class=mid>CTL-03 · 24 of 26 · ← → keys</span><a class=next href="11-pull-to-refresh.html">LST-01 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<div class=codeline><span class=mark id=mark></span><span class=chip>CTL-03</span></div><h1>Picker · Wheel</h1><p>A vertical wheel of text rows. Rows near the center are sharp and full size; rows farther away rotate away on a cylinder, shrink, and fade. A flat highlight band marks the selected row. Release snaps to the nearest row with a spring, carrying fling velocity.</p>
+<div class=codeline><span class=mark id=mark></span><span class=chip>CTL-03</span></div><h1>Wheel picker</h1><p>A vertical wheel of text rows. Rows near the center are sharp and full size; rows farther away rotate away on a cylinder, shrink, and fade. A flat highlight band marks the selected row. Release snaps to the nearest row with a spring, carrying fling velocity.</p>
 <div class=hint><b>Try it</b>Drag or fling vertically on the wheel, or tap a visible row. You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> SLOW-MO 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build CTL-03 (Picker · Wheel) for choosing the reminder hour in the schedule form.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/20-picker-wheel/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Wheel picker&quot; motion for choosing the reminder hour in the schedule form.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/20-picker-wheel/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "CTL-03", "id": "20-picker-wheel", "name": "Picker \u00b7 Wheel", "stage": "bare", "values": {"rowHeightDp": 34, "visibleRows": 5, "rowAngleDeg": 24, "alphaFalloffPerRow": 0.28, "cameraDistanceDp": 560, "selectionCornerDp": 8, "flingProjectionMs": 250, "tapToRow": true, "spring": {"dampingRatio": 1.0, "stiffness": 300}}}</script><script src=preview.js></script>
+<script>window.SPEC={"code": "CTL-03", "id": "20-picker-wheel", "name": "Wheel picker", "stage": "bare", "values": {"rowHeightDp": 34, "visibleRows": 5, "rowAngleDeg": 24, "alphaFalloffPerRow": 0.28, "cameraDistanceDp": 560, "selectionCornerDp": 8, "flingProjectionMs": 250, "tapToRow": true, "spring": {"dampingRatio": 1.0, "stiffness": 300}}}</script><script src=preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

@@ -81,7 +81,7 @@ AGENTS.md               rules for coding agents
 
 ## Status
 - Android reference code written, **not compiled** (no Android SDK where it was authored).
-- Measured from screen recordings: {', '.join(a['code'] for a in C if a['measured'])}. Researched from public sources (values mostly estimated, see each SPEC.md 'Sources and confidence'): {', '.join(a['code'] for a in C if not a['measured'])}. Tune on device or replace with measurements.
+- Values come from screen recordings and public research. See each SPEC.md 'Sources and confidence'. Tune on device.
 """)
 
 # previews
@@ -104,7 +104,7 @@ for i, a in enumerate(C):
 GROUPS = []
 for a in C:
     if a['group'] not in GROUPS: GROUPS.append(a['group'])
-MARK = dict(Sheets='sq', Navigation='tri', **{'Tab Bars':'pill'}, Overlays='ci', Search='half', Controls='cb', Lists='bar')
+MARK = dict(Sheets='sq', Screens='tri', **{'Tab bars':'pill'}, **{'Pop-ups':'ci'}, Search='half', Controls='cb', Lists='bar')
 sections = ""
 for gname in GROUPS:
     items = [a for a in C if a['group'] == gname]

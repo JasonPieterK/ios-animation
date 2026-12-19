@@ -1,7 +1,7 @@
 {
   "code": "NAV-02",
   "id": "06-sidebar-reveal",
-  "name": "Sidebar \u00b7 Reveal",
+  "name": "Sidebar",
   "source_video": "ScreenRecording 21-09-20 (3.0 s)",
   "android_entry": "android-compose/Sidebar.kt::SidebarHost",
   "values": {

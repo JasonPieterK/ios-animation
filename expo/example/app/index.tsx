@@ -10,7 +10,7 @@ export default function Index() {
           <View>
             <Text style={{ fontSize: 16 }}>
               {a.code} {a.name}
-              {a.estimated ? "  (estimated)" : ""}
+              
             </Text>
           </View>
         </Link>

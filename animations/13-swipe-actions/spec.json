@@ -1,7 +1,7 @@
 {
   "code": "LST-02",
   "id": "13-swipe-actions",
-  "name": "Row \u00b7 Swipe Actions",
+  "name": "Swipe row",
   "source_video": "research: Apple UIKit docs UISwipeActionsConfiguration (performsFirstActionWithFullSwipe); community measurements (no video)",
   "android_entry": "android-compose/SwipeActions.kt::SwipeActionRow",
   "values": {
@@ -15,7 +15,7 @@
     "fullSwipeCollapseMs": 250,
     "rowHeightDp": 64,
     "spring": {
-      "dampingRatio": 0.9,
+      "dampingRatio": 1.0,
       "stiffness": 500
     }
   },

@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>SHT-01 · Floating Sheet · Scaled Page</title>
+<!doctype html><meta charset=utf-8><title>SHT-01 · Floating sheet</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}
 :root{--red:#E63222;--blue:#1F3FA8;--yellow:#F6C400;--black:#111;--paper:#F2EDE1;--white:#fff;--f:"Futura","Century Gothic","Avenir Next","Helvetica Neue",Arial,sans-serif}
@@ -36,17 +36,20 @@ body.mini{padding:0!important;background:transparent;display:flex;align-items:fl
 body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.mini.bare #stage{transform-origin:50% 50%}body.mini.bare #phone{box-shadow:none;border:0}
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
+
+html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
+body.mini{background:transparent}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class="prev off">‹ Prev</a><span class=mid>SHT-01 · 1 of 31 · ← → keys</span><a class=next href="02-floating-sheet-inset.html">SHT-02 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class="prev off">‹ Prev</a><span class=mid>SHT-01 · 1 of 26 · ← → keys</span><a class=next href="04-docked-sheet-full-height.html">SHT-03 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<div class=codeline><span class=mark id=mark></span><span class=chip>SHT-01</span></div><h1>Floating Sheet · Scaled Page</h1><p>A card with margin on all sides rises from the bottom. The page behind shrinks, rounds its corners and dims.</p>
+<div class=codeline><span class=mark id=mark></span><span class=chip>SHT-01</span></div><h1>Floating sheet</h1><p>A card with margin on all sides rises from the bottom. The page behind shrinks, rounds its corners and dims.</p>
 <div class=hint><b>Try it</b>Tap a row or button (e.g. Settings). You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> SLOW-MO 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build SHT-01 (Floating Sheet · Scaled Page) for the Settings screen. Open it when the user taps the Settings row in the profile menu.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/01-floating-sheet-scaled/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Floating sheet&quot; motion for the Settings screen. Open it when the user taps the Settings row in the profile menu.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/01-floating-sheet-scaled/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "SHT-01", "id": "01-floating-sheet-scaled", "name": "Floating Sheet \u00b7 Scaled Page", "stage": "phone", "values": {"sideInsetDp": 8, "bottomInsetDp": 8, "sheetCornerDp": 36, "heightFraction": 0.88, "backgroundScale": 0.92, "backgroundCornerDp": 36, "scrimAlpha": 0.35, "spring": {"dampingRatio": 0.86, "stiffness": 380}, "dismiss": {"fractionThreshold": 0.4, "velocityDpPerSec": 700}, "behindColor": "#000000"}}</script><script src=preview.js></script>
+<script>window.SPEC={"code": "SHT-01", "id": "01-floating-sheet-scaled", "name": "Floating sheet", "stage": "phone", "values": {"sideInsetDp": 8, "bottomInsetDp": 8, "sheetCornerDp": 36, "heightFraction": 0.88, "backgroundScale": 0.92, "backgroundCornerDp": 36, "scrimAlpha": 0.35, "spring": {"dampingRatio": 1.0, "stiffness": 380}, "dismiss": {"fractionThreshold": 0.4, "velocityDpPerSec": 700}, "behindColor": "#000000"}}</script><script src=preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

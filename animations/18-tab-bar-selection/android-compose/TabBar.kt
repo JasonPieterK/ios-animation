@@ -27,9 +27,9 @@ object TabBarSpec {
     const val unselectedAlpha = 0.45f
     const val pressScale = 0.90f
     const val bounceScale = 1.18f
-    const val damping = 0.6f
+    const val damping = 1f
     const val stiffness = 600f
-    const val bounceDamping = 0.35f
+    const val bounceDamping = 1f
     const val bounceStiffness = 500f
     const val pressDamping = 1.0f
     const val pressStiffness = 900f

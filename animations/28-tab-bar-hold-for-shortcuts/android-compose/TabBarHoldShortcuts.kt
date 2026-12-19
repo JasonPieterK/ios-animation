@@ -67,7 +67,7 @@ object TabBarHoldSpec {
     const val rowStaggerProgress = 0.06f
     const val rowFadeProgress = 0.25f
     const val closeTweenMs = 180                   // guessed, reverse not in the clip
-    const val damping = 0.58f
+    const val damping = 1f
     const val stiffness = 190f
 }
 

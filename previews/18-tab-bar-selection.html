@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>NAV-05 · Tab Bar · Selection</title>
+<!doctype html><meta charset=utf-8><title>NAV-05 · Tab highlight</title>
 <meta name="claude:search" content="Interactive iOS-style motion preview in a phone mockup, drawn with grey placeholder shapes. Tap the buttons, drag, slow it down, scrub the progress and edit spring values. Also known as a motion prototype or animation spec viewer.">
 <style>*{box-sizing:border-box}
 :root{--red:#E63222;--blue:#1F3FA8;--yellow:#F6C400;--black:#111;--paper:#F2EDE1;--white:#fff;--f:"Futura","Century Gothic","Avenir Next","Helvetica Neue",Arial,sans-serif}
@@ -36,17 +36,20 @@ body.mini{padding:0!important;background:transparent;display:flex;align-items:fl
 body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.mini.bare #stage{transform-origin:50% 50%}body.mini.bare #phone{box-shadow:none;border:0}
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
+
+html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
+body.mini{background:transparent}
 </style>
-<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="12-large-title-collapse.html">‹ NAV-04</a><span class=mid>NAV-05 · 10 of 31 · ← → keys</span><a class=next href="23-swipe-back-anywhere.html">NAV-06 ›</a></nav>
+<nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="12-large-title-collapse.html">‹ NAV-04</a><span class=mid>NAV-05 · 8 of 26 · ← → keys</span><a class=next href="23-swipe-back-anywhere.html">NAV-06 ›</a></nav>
 <div id=stage><div id=phone></div></div>
 <div id=side>
-<div class=codeline><span class=mark id=mark></span><span class=chip>NAV-05</span></div><h1>Tab Bar · Selection</h1><p>A bottom bar with 3-5 tabs. Tapping a tab moves a soft pill indicator to it with a spring, brightens the new icon with a small bounce, and fades the old one. Pressing a tab shrinks its icon slightly before release.</p>
+<div class=codeline><span class=mark id=mark></span><span class=chip>NAV-05</span></div><h1>Tab highlight</h1><p>A bottom bar with 3-5 tabs. Tapping a tab moves a soft pill indicator to it with a spring, brightens the new icon with a small bounce, and fades the old one. Pressing a tab shrinks its icon slightly before release.</p>
 <div class=hint><b>Try it</b>Tap a tab. Tap the already selected tab does nothing (or scrolls to top, app decides). You can also drag, or use the buttons below.</div>
 <button class=p id=toggle>Open</button><button class="p g" id=replay>Replay</button>
 <div class=row><label><input type=checkbox id=slow> SLOW-MO 0.2x</label></div>
 <div class=row><input type=range id=scrub min=0 max=1 step=0.001 value=0><span id=readout></span></div>
-<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build NAV-05 (Tab Bar · Selection) as the bottom navigation of the app with four tabs.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/18-tab-bar-selection/SPEC.md</div></div>
+<div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Tab highlight&quot; motion as the bottom navigation of the app with four tabs.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/18-tab-bar-selection/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "NAV-05", "id": "18-tab-bar-selection", "name": "Tab Bar \u00b7 Selection", "stage": "phone", "values": {"barHeightDp": 49, "iconDp": 25, "indicatorWidthDp": 64, "indicatorHeightDp": 32, "unselectedAlpha": 0.45, "pressScale": 0.9, "bounceScale": 1.18, "spring": {"dampingRatio": 0.6, "stiffness": 600}, "bounceSpring": {"dampingRatio": 0.35, "stiffness": 500}, "pressSpring": {"dampingRatio": 1.0, "stiffness": 900}}}</script><script src=preview.js></script>
+<script>window.SPEC={"code": "NAV-05", "id": "18-tab-bar-selection", "name": "Tab highlight", "stage": "phone", "values": {"barHeightDp": 49, "iconDp": 25, "indicatorWidthDp": 64, "indicatorHeightDp": 32, "unselectedAlpha": 0.45, "pressScale": 0.9, "spring": {"dampingRatio": 1.0, "stiffness": 600}, "bounceSpring": {"dampingRatio": 1.0, "stiffness": 500}, "pressSpring": {"dampingRatio": 1.0, "stiffness": 900}, "bounceScale": 1.0}}</script><script src=preview.js></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

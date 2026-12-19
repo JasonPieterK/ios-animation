@@ -1,0 +1,35 @@
+{
+  "code": "TAB-04",
+  "id": "26-tab-bar-swipe-between-tabs",
+  "name": "Swipe between tabs",
+  "source_video": "Video by arshan.adili (nav #4)",
+  "android_entry": "android-compose/TabBarSwipeTabs.kt::TabBarSwipeTabs",
+  "values": {
+    "pages": 4,
+    "barHeightDp": 64,
+    "barInsetDp": 24,
+    "barBottomDp": 25,
+    "capsuleWidthDp": 72,
+    "capsuleHeightDp": 56,
+    "pageInsetDp": 20,
+    "iconDp": 20,
+    "snapFraction": 0.5,
+    "flingVelocityDpPerSec": 400,
+    "spring": {
+      "dampingRatio": 1.0,
+      "stiffness": 400
+    }
+  },
+  "confidence": {
+    "barHeightDp": "measured",
+    "barInsetDp": "measured",
+    "barBottomDp": "measured",
+    "capsuleWidthDp": "measured",
+    "capsuleHeightDp": "measured",
+    "pageInsetDp": "measured",
+    "iconDp": "estimated",
+    "snapFraction": "estimated",
+    "flingVelocityDpPerSec": "estimated",
+    "spring": "measured"
+  }
+}

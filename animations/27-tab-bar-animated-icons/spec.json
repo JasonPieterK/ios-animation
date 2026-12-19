@@ -1,7 +1,7 @@
 {
   "code": "TAB-05",
   "id": "27-tab-bar-animated-icons",
-  "name": "Tab Bar \u00b7 Animated Icons",
+  "name": "Animated tab icons",
   "source_video": "Video by arshan.adili (nav #5)",
   "android_entry": "android-compose/TabBarAnimatedIcons.kt::TabBarAnimatedIcons",
   "values": {

@@ -3,20 +3,16 @@ export * from "./tokens";
 export * from "./springFromRatio";
 export * from "./reducedMotion";
 export * as FloatingSheetScaledValues from "./components/01-floating-sheet-scaled/values";
-export * as FloatingSheetInsetValues from "./components/02-floating-sheet-inset/values";
 export * as DockedSheetValues from "./components/04-docked-sheet-full-height/values";
 export * as SheetDetentsValues from "./components/19-sheet-detents/values";
-export * as PageSheetValues from "./components/21-page-sheet-scaled-back/values";
 export * as PushNavigationValues from "./components/05-push-navigation-slide/values";
 export * as SidebarRevealValues from "./components/06-sidebar-reveal/values";
 export * as SidebarScaledCardValues from "./components/08-sidebar-scaled-card/values";
 export * as LargeTitleCollapseValues from "./components/12-large-title-collapse/values";
 export * as TabBarSelectionValues from "./components/18-tab-bar-selection/values";
 export * as SwipeBackAnywhereValues from "./components/23-swipe-back-anywhere/values";
-export * as PushOverDrawerValues from "./components/30-push-over-drawer/values";
 export * as HeroTitleCollapseValues from "./components/31-hero-title-collapse/values";
 export * as TabBarShrinkValues from "./components/22-tab-bar-shrink-on-scroll/values";
-export * as TabBarFloatingPillValues from "./components/24-tab-bar-floating-pill/values";
 export * as TabBarGrowsIntoMenuValues from "./components/25-tab-bar-grows-into-menu/values";
 export * as TabBarSwipeTabsValues from "./components/26-tab-bar-swipe-between-tabs/values";
 export * as TabBarAnimatedIconsValues from "./components/27-tab-bar-animated-icons/values";
@@ -32,6 +28,5 @@ export * as SegmentedControlValues from "./components/10-segmented-control/value
 export * as PickerWheelValues from "./components/20-picker-wheel/values";
 export * as PullToRefreshValues from "./components/11-pull-to-refresh/values";
 export * as SwipeActionsValues from "./components/13-swipe-actions/values";
-export * as RubberBandScrollValues from "./components/14-rubber-band-overscroll/values";
 // Components are exported by hand-written src/components.ts
 export * from "./components";

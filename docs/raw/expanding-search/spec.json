@@ -1,0 +1,20 @@
+{
+  "code": "SRC-01",
+  "id": "07-search-bar-expand",
+  "name": "Expanding search",
+  "source_video": "ScreenRecording 21-14-29 (3.8 s)",
+  "android_entry": "android-compose/ExpandingSearchBar.kt::ExpandingSearchBar",
+  "values": {
+    "circleDp": 44,
+    "gapDp": 8,
+    "spring": {
+      "dampingRatio": 1.0,
+      "stiffness": 420
+    },
+    "pillSlideDp": 24,
+    "fieldTextFadeStart": 0.3,
+    "pillFadeStart": 0.3,
+    "xStartScale": 0.6
+  },
+  "confidence": {}
+}

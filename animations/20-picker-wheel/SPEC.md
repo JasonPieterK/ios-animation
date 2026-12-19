@@ -1,4 +1,4 @@
-# CTL-03 · Picker · Wheel
+# CTL-03 · Wheel picker
 
 - **Code:** `CTL-03`  **Folder:** `animations/20-picker-wheel/`
 - **Source video:** research: Apple HIG pickers; no published row metrics, values measured by convention/estimated (only motion is specified; ignore app visuals in `frames/`)
@@ -71,7 +71,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Sort or filter option inside a SHT-04 detent sheet.
 
 ## Example prompt
-> Build CTL-03 (Picker · Wheel) for choosing the reminder hour in the schedule form.
+> Build the "Wheel picker" motion for choosing the reminder hour in the schedule form.
 
 ## Example wiring (Compose)
 ```kotlin

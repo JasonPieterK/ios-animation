@@ -1,4 +1,4 @@
-# SHT-01 · Floating Sheet · Scaled Page
+# SHT-01 · Floating sheet
 
 - **Code:** `SHT-01`  **Folder:** `animations/01-floating-sheet-scaled/`
 - **Source video:** ScreenRecording 21-01-52 (4.0 s) (only motion is specified; ignore app visuals in `frames/`)
@@ -41,7 +41,7 @@ Tap a row or button (e.g. Settings).
   "backgroundCornerDp": 36,
   "scrimAlpha": 0.35,
   "spring": {
-    "dampingRatio": 0.86,
+    "dampingRatio": 1.0,
     "stiffness": 380
   },
   "dismiss": {
@@ -59,7 +59,7 @@ Tap a row or button (e.g. Settings).
 - Any secondary screen that should keep the main page visible behind it.
 
 ## Example prompt
-> Build SHT-01 (Floating Sheet · Scaled Page) for the Settings screen. Open it when the user taps the Settings row in the profile menu.
+> Build the "Floating sheet" motion for the Settings screen. Open it when the user taps the Settings row in the profile menu.
 
 ## Example wiring (Compose)
 ```kotlin

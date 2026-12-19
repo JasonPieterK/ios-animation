@@ -8,11 +8,11 @@ export const springRatios = {
     "stiffness": 400
   },
   "snappy": {
-    "dampingRatio": 0.86,
+    "dampingRatio": 1.0,
     "stiffness": 380
   },
   "gentle": {
-    "dampingRatio": 0.9,
+    "dampingRatio": 1.0,
     "stiffness": 420
   }
 } as const;

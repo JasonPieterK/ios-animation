@@ -1,4 +1,4 @@
-# OVL-04 · Banner · Notification
+# OVL-04 · Top banner
 
 - **Code:** `OVL-04`  **Folder:** `animations/17-banner-notification/`
 - **Source video:** research: community-measured banner behavior; no video (only motion is specified; ignore app visuals in `frames/`)
@@ -42,7 +42,7 @@ An in-app event arrives (message, upload done). Tap the card to open its target.
   "swipeFlingDpPerSec": 500,
   "pullDownResistance": 0.2,
   "spring": {
-    "dampingRatio": 0.75,
+    "dampingRatio": 1.0,
     "stiffness": 300
   },
   "exitSpring": {
@@ -77,7 +77,7 @@ Values marked `estimated` are guesses to tune against a device recording. `docum
 - Timer or reminder fired.
 
 ## Example prompt
-> Build OVL-04 (Banner · Notification) to show an in-app message-received banner over any screen.
+> Build the "Top banner" motion to show an in-app message-received banner over any screen.
 
 ## Example wiring (Compose)
 ```kotlin

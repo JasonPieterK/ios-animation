@@ -31,7 +31,7 @@ object AlertSpec {
     const val buttonHeightDp = 44
     const val pressedFillAlpha = 0.1f
     const val paddingDp = 20
-    const val damping = 0.9f
+    const val damping = 1f
     const val stiffness = 500f
 }
 
