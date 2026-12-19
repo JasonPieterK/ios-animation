@@ -6,7 +6,7 @@ import json, html, pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(__import__("os").environ.get("OUT_DIR") or ROOT / "docs")
 REPO = "https://github.com/JasonPieterK/ios-animation"
-SITE = (__import__("os").environ.get("SITE_URL") or "https://motionbit.vercel.app").rstrip("/")
+SITE = (__import__("os").environ.get("SITE_URL") or "https://motionbit-two.vercel.app").rstrip("/")
 APP = "Motionbit"
 ORDER = ["Sheets", "Screens", "Tab bars", "Pop-ups", "Search", "Controls", "Lists"]
 GDESC = {"Sheets": "Cards and panels that rise over the page.", "Screens": "Moving between screens, sidebars and titles.", "Tab bars": "Bottom bars that shrink, float and open.", "Pop-ups": "Menus, alerts and banners above content.",
