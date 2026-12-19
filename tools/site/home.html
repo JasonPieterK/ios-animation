@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Motionbit · iOS motion for Android and Expo</title>
+<title>Iosbit · iOS motion for Android and Expo</title>
 <meta name="description" content="Smooth, no-wiggle iOS-native motion. Copy-paste for Jetpack Compose and Expo. Live previews, specs, and one-click prompts for AI agents.">
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="/brand/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/brand/site.webmanifest"><meta name="theme-color" content="#1F3FA8"><script>(function(){try{var t=localStorage.getItem("mb-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}})()</script><link rel="stylesheet" href="/style.css"></head><body>
-<header class="top"><a class="logo" href="/"><img class="mark" src="/brand/motion-library-symbol.svg" alt="" width="30" height="30">Motionbit</a><span class="sp"></span><a class="l" href="llms.txt">llms.txt</a><a class="l" href="components.json">components.json</a><a class="l" href="%%REPO%%" target="_blank" rel="noopener">GitHub</a><button class="tt" id="tt" type="button" aria-label="Switch light or dark mode"><svg class="moon" viewBox="0 0 20 20"><path d="M16 12.5A7 7 0 0 1 7.5 4 7 7 0 1 0 16 12.5z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4" fill="currentColor"/><path d="M10 1v3M10 16v3M1 10h3M16 10h3M3.6 3.6l2 2M14.4 14.4l2 2M3.6 16.4l2-2M14.4 5.6l2-2" stroke="currentColor" stroke-width="2"/></svg></button></header>
+<header class="top"><a class="logo" href="/"><img class="mark" src="/brand/motion-library-symbol.svg" alt="" width="30" height="30">Iosbit</a><span class="sp"></span><a class="l" href="llms.txt">llms.txt</a><a class="l" href="components.json">components.json</a><a class="l" href="%%REPO%%" target="_blank" rel="noopener">GitHub</a><button class="tt" id="tt" type="button" aria-label="Switch light or dark mode"><svg class="moon" viewBox="0 0 20 20"><path d="M16 12.5A7 7 0 0 1 7.5 4 7 7 0 1 0 16 12.5z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4" fill="currentColor"/><path d="M10 1v3M10 16v3M1 10h3M16 10h3M3.6 3.6l2 2M14.4 14.4l2 2M3.6 16.4l2-2M14.4 5.6l2-2" stroke="currentColor" stroke-width="2"/></svg></button></header>
 <section class="hero"><div class="tx"><h1>Motion<span>bit</span></h1>
 <p>%%COUNT%% smooth iOS-style animations for Jetpack Compose and Expo. No wiggle. Tap, drag, slow it down. Copy the code or a ready prompt for your AI agent.</p>
 <div class="row"><a class="btn pri" href="#lib">Browse components</a><button class="btn ai" id="libAI" type="button">Copy library prompt for AI agents</button></div></div>
@@ -15,7 +15,7 @@
 <div id="secs">%%CARDS%%</div>
 <div class="empty" id="empty"><svg width="48" height="48" viewBox="0 0 20 20"><polygon points="10,1 19,19 1,19" fill="#F6C400" stroke="#111" stroke-width="2"/></svg><h3>Nothing found</h3><p>Try a name like sheet or toggle, or clear the search.</p><button class="btn" id="clr" type="button">Clear search</button></div>
 </main></div>
-<div class="foot">Motionbit · motion only. No Apple code, SF Symbols, fonts or logos.</div>
+<div class="foot">Iosbit · motion only. No Apple code, SF Symbols, fonts or logos.</div>
 <script>
 const SITE='%%SITE%%',REPO='%%REPO%%';
 const secs=[...document.querySelectorAll('.grp')],cards=[...document.querySelectorAll('.card')];
@@ -39,14 +39,14 @@ addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q&&!e.ct
 document.getElementById('tt').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mb-theme',t)}catch(e){}};
 const h=location.hash.slice(1);if(h&&document.querySelector('.grp[data-g="'+h+'"]'))f=h;apply();if(h==='search'){history.replaceState(null,'',location.pathname);q.focus()}
 addEventListener('hashchange',()=>{const x=location.hash.slice(1);setF(document.querySelector('.grp[data-g="'+x+'"]')?x:'all')});
-function cardPrompt(c){const F=c.dataset.slug,N=c.dataset.name;return `Implement the "${N}" motion from Motionbit in my app (Android Jetpack Compose or Expo React Native: ask me which if unclear).
+function cardPrompt(c){const F=c.dataset.slug,N=c.dataset.name;return `Implement the "${N}" motion from Iosbit in my app (Android Jetpack Compose or Expo React Native: ask me which if unclear).
 Spec (source of truth): ${SITE}/raw/${F}/SPEC.md  and ${SITE}/raw/${F}/spec.json
 Android code: ${SITE}/raw/${F}/android/   Expo code: ${SITE}/raw/${F}/expo/
 Live preview to match: ${SITE}/c/${F}
 Rules: copy MOTION only (my colors, fonts, icons; no Apple code or SF Symbols). One progress value, critically damped springs (no overshoot, no wiggle), interruptible, back closes overlays.
 Index of all components: ${SITE}/llms.txt`}
 document.querySelectorAll('.cp').forEach(b=>b.onclick=e=>{e.preventDefault();copyText(cardPrompt(b.closest('.card')),b)});
-document.getElementById('libAI').onclick=e=>copyText(`# Motionbit (for AI agents)
+document.getElementById('libAI').onclick=e=>copyText(`# Iosbit (for AI agents)
 Library: ${SITE}/  Repo: ${REPO}
 Index of all components, grouped (Sheets, Screens, Tab bars, Pop-ups, Search, Controls, Lists), with spec and code URLs: ${SITE}/llms.txt  (machine list: ${SITE}/components.json)
 Per component: ${SITE}/raw/<slug>/SPEC.md, spec.json, android/*.kt (Jetpack Compose), expo/*.tsx (Expo + Reanimated 4).

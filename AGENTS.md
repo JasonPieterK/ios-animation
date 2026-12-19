@@ -20,4 +20,4 @@ The user names an animation by **name**: "Floating sheet", "Sidebar", "Pop-up me
 Do not stack two sheets. Close one before opening another.
 
 ## Names
-Groups: Sheets, Screens, Tab bars, Pop-ups, Search, Controls, Lists. Each entry in `catalog.json` has `name`, `slug` and a one-line `desc`; `code` and `alias` are internal ids. App: Motionbit (Vercel, static `docs/`). Rebuild with `python3 tools/build.py && python3 tools/build_expo.py && python3 tools/build_site.py`.
+Groups: Sheets, Screens, Tab bars, Pop-ups, Search, Controls, Lists. Each entry in `catalog.json` has `name`, `slug` and a one-line `desc`; `code` and `alias` are internal ids. App: Iosbit (Vercel, static `docs/`). Rebuild with `python3 tools/build.py && python3 tools/build_expo.py && python3 tools/build_site.py`.

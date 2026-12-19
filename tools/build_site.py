@@ -6,8 +6,8 @@ import json, html, pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(__import__("os").environ.get("OUT_DIR") or ROOT / "docs")
 REPO = "https://github.com/JasonPieterK/ios-animation"
-SITE = (__import__("os").environ.get("SITE_URL") or "https://motionbit-two.vercel.app").rstrip("/")
-APP = "Motionbit"
+SITE = (__import__("os").environ.get("SITE_URL") or "https://iosbit.vercel.app").rstrip("/")
+APP = "Iosbit"
 ORDER = ["Sheets", "Screens", "Tab bars", "Pop-ups", "Search", "Controls", "Lists"]
 GDESC = {"Sheets": "Cards and panels that rise over the page.", "Screens": "Moving between screens, sidebars and titles.", "Tab bars": "Bottom bars that shrink, float and open.", "Pop-ups": "Menus, alerts and banners above content.",
          "Search": "Search fields that expand and filter.", "Controls": "Small controls. No phone needed.", "Lists": "Scrolling, refresh and swipe rows."}
@@ -128,7 +128,7 @@ def main():
             .replace("%%REPO%%", REPO).replace("%%SITE%%", SITE))
     (OUT / "index.html").write_text(home)
     (OUT / "components.json").write_text(json.dumps([dict(group=g, items=[c for c in comps if c["group"] == g]) for g in ORDER if byg[g]], indent=1))
-    ll = ["# Motionbit", "", "> Native iOS component motion rebuilt for Android (Jetpack Compose) and Expo (React Native + Reanimated 4). Smooth, no wiggle. Motion only: no Apple code, SF Symbols, fonts or logos.", "",
+    ll = ["# Iosbit", "", "> Native iOS component motion rebuilt for Android (Jetpack Compose) and Expo (React Native + Reanimated 4). Smooth, no wiggle. Motion only: no Apple code, SF Symbols, fonts or logos.", "",
           f"Repo: {REPO}", "", "## How to use (agents)", "1. Pick a component by name below.", "2. Read raw/<slug>/SPEC.md (source of truth) and raw/<slug>/spec.json.",
           "3. Copy raw/<slug>/android/*.kt (Compose) or raw/<slug>/expo/*.tsx (Expo) into the app, fix the package line, adapt to the app theme.",
           "4. Match the live preview at c/<slug> (slow-mo + scrub). Copy motion only. No overshoot or wiggle: all springs are critically damped.",
