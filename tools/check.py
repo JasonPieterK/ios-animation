@@ -15,5 +15,15 @@ for p in (ROOT / "animations").glob("*/android-compose/*.kt"):
             if float(m.group(1)) < 1: bad.append(f"{p.relative_to(ROOT)}:{n}: damping {m.group(1)}")
 for p in [ROOT / "tokens/motion-tokens.json"]:
     walk(json.loads(p.read_text()), p.name)
+# ease-out only: no ease-in or linear tweens (spinner and time-clock excepted)
+OK_LINEAR = {"PullToRefresh.kt", "TabBarAnimatedIcons.kt"}
+for p in (ROOT / "animations").glob("*/android-compose/*.kt"):
+    t = p.read_text()
+    if "FastOutLinearInEasing" in t.replace("import androidx.compose.animation.core.FastOutLinearInEasing", ""): bad.append(f"{p.name}: ease-in tween")
+    if "LinearEasing" in re.sub(r"import [^\n]*LinearEasing", "", t.replace("LinearOutSlowInEasing", "")) and p.name not in OK_LINEAR: bad.append(f"{p.name}: linear tween")
+for p in (ROOT / "expo/src/components").glob("*/*.tsx"):
+    t = p.read_text()
+    if "Easing.in(" in t: bad.append(f"{p.name}: ease-in tween")
+    if "Easing.linear" in t and p.name not in ("PullToRefresh.tsx", "TabBarAnimatedIcons.tsx"): bad.append(f"{p.name}: linear tween")
 print("\n".join(bad) or "motion check ok: no wiggle")
 sys.exit(1 if bad else 0)

@@ -1,6 +1,7 @@
 package com.example.ios.pushover // REPLACE_ME
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -86,7 +87,7 @@ fun PushOverDrawer(
                     if (open) {
                         delay(if (i == 0) s.headerDelayMs else s.itemStartDelayMs + s.itemStaggerMs * (i - 1))
                         a.animateTo(1f, itemSpring)
-                    } else a.animateTo(0f, tween(s.closeItemFadeMs))
+                    } else a.animateTo(0f, tween(s.closeItemFadeMs, easing = LinearOutSlowInEasing))
                 }
             }
         }

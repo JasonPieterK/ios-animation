@@ -37,7 +37,6 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 
-html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
 body.mini{background:transparent}
 </style>
 <nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="22-tab-bar-shrink-on-scroll.html">‹ TAB-01</a><span class=mid>TAB-03 · 13 of 27 · ← → keys</span><a class=next href="26-tab-bar-swipe-between-tabs.html">TAB-04 ›</a></nav>
@@ -51,5 +50,5 @@ body.mini{background:transparent}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Tab bar with menu&quot; motion on the bottom bar. Tapping the round add button makes the bar grow upward into a menu panel with a springy overshoot; tabs fade out, the page blurs and dims, menu rows fade in one by one.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/25-tab-bar-grows-into-menu/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "TAB-03", "id": "25-tab-bar-grows-into-menu", "name": "Tab bar with menu", "stage": "phone", "values": {"barHeightDp": 62, "barInsetDp": 28, "bottomInsetDp": 25, "panelInsetDp": 16, "panelHeightDp": 420, "cornerDp": 30, "fabDp": 45, "fabScaleOpen": 1.1, "fabInsetClosedDp": 9, "fabInsetOpenDp": 6, "fabRotateDeg": 45, "tabsFadeDelayMs": 30, "tabsFadeMs": 100, "scrimAlpha": 0.285, "backdropBlurDp": 6, "itemsStartMs": 250, "itemStaggerMs": 67, "itemFadeMs": 70, "itemBlurDp": 4, "spring": {"dampingRatio": 1.0, "stiffness": 86}}}</script><script src=/preview.js?v=167021dc></script>
+<script>window.SPEC={"code": "TAB-03", "id": "25-tab-bar-grows-into-menu", "name": "Tab bar with menu", "stage": "phone", "values": {"barHeightDp": 62, "barInsetDp": 28, "bottomInsetDp": 25, "panelInsetDp": 16, "panelHeightDp": 420, "cornerDp": 30, "fabDp": 45, "fabScaleOpen": 1.1, "fabInsetClosedDp": 9, "fabInsetOpenDp": 6, "fabRotateDeg": 45, "tabsFadeDelayMs": 30, "tabsFadeMs": 100, "scrimAlpha": 0.285, "backdropBlurDp": 6, "itemsStartMs": 250, "itemStaggerMs": 67, "itemFadeMs": 70, "itemBlurDp": 4, "spring": {"dampingRatio": 1.0, "stiffness": 86}}}</script><script src=/preview.js?v=d9596565></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

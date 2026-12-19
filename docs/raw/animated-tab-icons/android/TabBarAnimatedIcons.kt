@@ -69,7 +69,7 @@ fun iconAnimAt(style: IconStyle, ms: Float): IconAnim {
     return when (style) {
         IconStyle.DROP -> {
             val up = easeOut(seg(ms, 0, s.liftMs))
-            val down = easeIn(seg(ms, s.fallStartMs, s.fallMs))
+            val down = easeOut(seg(ms, s.fallStartMs, s.fallMs))
             val fall = seg(ms, s.fallStartMs, s.fallMs)
             IconAnim(lift = -s.liftDp * (up - down), fill = seg(ms, s.fillStartMs, s.fillMs),
                 scale = 1f)

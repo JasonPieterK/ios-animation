@@ -3,7 +3,7 @@ package com.example.ios.tabbar // REPLACE_ME
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -106,17 +106,17 @@ fun TabBarHoldShortcuts(
         ring.snapTo(0f)
         if (pressedTab != null) {
             delay(s.ringStartMs)
-            ring.animateTo(1f, tween(s.ringFillMs, easing = LinearEasing))
+            ring.animateTo(1f, tween(s.ringFillMs, easing = LinearOutSlowInEasing))
         }
     }
     LaunchedEffect(menuTab) {
         if (menuTab != null) {
             shownTab = menuTab!!
-            launch { dim.animateTo(1f, tween(s.blurDimMs, easing = LinearEasing)) }
+            launch { dim.animateTo(1f, tween(s.blurDimMs, easing = LinearOutSlowInEasing)) }
             open.animateTo(1f, spring(s.damping, s.stiffness))
         } else {
-            launch { dim.animateTo(0f, tween(s.blurDimMs, easing = LinearEasing)) }
-            open.animateTo(0f, tween(s.closeTweenMs, easing = FastOutLinearInEasing))
+            launch { dim.animateTo(0f, tween(s.blurDimMs, easing = LinearOutSlowInEasing)) }
+            open.animateTo(0f, tween(s.closeTweenMs, easing = LinearOutSlowInEasing))
         }
     }
     BackHandler(enabled = menuTab != null) { menuTab = null }

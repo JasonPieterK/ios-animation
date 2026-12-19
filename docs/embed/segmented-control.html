@@ -37,7 +37,6 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 
-html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
 body.mini{background:transparent}
 </style>
 <nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="09-toggle-switch.html">‹ CTL-01</a><span class=mid>CTL-02 · 24 of 27 · ← → keys</span><a class=next href="20-picker-wheel.html">CTL-03 ›</a></nav>
@@ -51,5 +50,5 @@ body.mini{background:transparent}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Segmented control&quot; motion as the All/Unread/Starred filter above the inbox list.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/10-segmented-control/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "CTL-02", "id": "10-segmented-control", "name": "Segmented control", "stage": "bare", "values": {"heightDp": 32, "trackCornerDp": 9, "pillInsetDp": 2, "pillCornerDp": 7, "pillPressedScale": 0.95, "labelSp": 13, "pillShadowDp": 2, "trackColor": "#EDEDED", "pillColor": "#FFFFFF", "dragSnapOnRelease": true, "spring": {"dampingRatio": 1.0, "stiffness": 450}, "pressSpring": {"dampingRatio": 1.0, "stiffness": 900}}}</script><script src=/preview.js?v=167021dc></script>
+<script>window.SPEC={"code": "CTL-02", "id": "10-segmented-control", "name": "Segmented control", "stage": "bare", "values": {"heightDp": 32, "trackCornerDp": 9, "pillInsetDp": 2, "pillCornerDp": 7, "pillPressedScale": 0.95, "labelSp": 13, "pillShadowDp": 2, "trackColor": "#EDEDED", "pillColor": "#FFFFFF", "dragSnapOnRelease": true, "spring": {"dampingRatio": 1.0, "stiffness": 450}, "pressSpring": {"dampingRatio": 1.0, "stiffness": 900}}}</script><script src=/preview.js?v=d9596565></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

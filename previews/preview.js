@@ -13,16 +13,11 @@
   const SPEC = window.SPEC, V = SPEC.values;
 
 
-  // ---------- theme (light / dark), shared by site and previews ----------
+  // ---------- colour tokens (light only) ----------
   (function () {
     const st = document.createElement('style');
-    st.textContent = ':root{--w:#fff;--ink:#222;--ink2:#444;--pg:#fbfaf8;--pg2:#f2f0ec;--g1:#e4e2de;--g2:#d6d3cd;--wrgb:255,255,255;--pgrgb:251,250,248;--bezel:#1c1c1e}' +
-      'html[data-theme=dark]{--w:#3a3a3d;--ink:#f5f5f7;--ink2:#d4d4d8;--pg:#1f1f22;--pg2:#26262a;--g1:#333337;--g2:#4a4a50;--wrgb:58,58,61;--pgrgb:31,31,34;--bezel:#5a5a60}';
+    st.textContent = ':root{--w:#fff;--ink:#222;--ink2:#444;--pg:#fbfaf8;--pg2:#f2f0ec;--g1:#e4e2de;--g2:#d6d3cd;--wrgb:255,255,255;--pgrgb:251,250,248;--bezel:#1c1c1e}';
     document.head.appendChild(st);
-    const get = () => { try { const t = localStorage.getItem('mb-theme'); if (t) return t; } catch (e) {} return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; };
-    document.documentElement.dataset.theme = get();
-    addEventListener('storage', (e) => { if (e.key === 'mb-theme') document.documentElement.dataset.theme = get(); });
-    const q = /[?&]theme=(dark|light)/.exec(location.search); if (q) document.documentElement.dataset.theme = q[1];
   })();
 
   // ---------- motion core ----------
@@ -203,7 +198,7 @@ scenes['09-toggle-switch'] = () => {
     w = lerp(w, pressed ? (V.thumbPressedWidthDp - V.thumbDp) * S : 0, 0.25);
     thumb.style.width = TD + w + 'px';
     thumb.style.left = IN + travel * p - w * clamp(p) + 'px';
-    const dk = document.documentElement.dataset.theme === 'dark'; const c = mix(dk ? [62, 62, 66] : [227, 227, 227], dk ? [150, 150, 156] : [76, 76, 76], clamp(p));
+    const c = mix([227, 227, 227], [76, 76, 76], clamp(p));
     track.style.background = `rgb(${c})`;
   };
 };
@@ -224,7 +219,7 @@ scenes['10-segmented-control'] = () => {
   return (p) => {
     sc = lerp(sc, pressed ? V.pillPressedScale : 1, 0.3);
     pill.style.transform = `translateX(${p * (n - 1) * S + ins}px) scale(${sc})`;
-    tx.forEach((c, i) => { const near = clamp(1 - Math.abs(p * (n - 1) - i)); const hi = document.documentElement.dataset.theme === 'dark' ? 240 : 20, g = lerp(130, hi, near); c.style.color = `rgb(${g},${g},${g})`; c.style.fontWeight = near > 0.5 ? 700 : 500; });
+    tx.forEach((c, i) => { const near = clamp(1 - Math.abs(p * (n - 1) - i)); const g = lerp(130, 20, near); c.style.color = `rgb(${g},${g},${g})`; c.style.fontWeight = near > 0.5 ? 700 : 500; });
   };
 };
 
@@ -723,7 +718,7 @@ scenes['27-tab-bar-animated-icons'] = () => {
   const mix = (c, k) => { const h = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)); const a = h('#8a8a8a'), b = h(c); return 'rgb(' + a.map((x, j) => Math.round(x + (b[j] - x) * k)).join(',') + ')'; };
   let sel = 0, t0 = performance.now() - 5000, userDriven = false;
   const pose = (st, ms) => {
-    if (st === 'drop') { const up = eo(seg(ms, 0, V.liftMs)), ft = seg(ms, V.fallStartMs, V.fallMs); return { lift: -V.liftDp * (up - ei(ft)), fill: seg(ms, V.fillStartMs, V.fillMs), scale: 1, rot: 0 }; }
+    if (st === 'drop') { const up = eo(seg(ms, 0, V.liftMs)), ft = seg(ms, V.fallStartMs, V.fallMs); return { lift: -V.liftDp * (up - eo(ft)), fill: seg(ms, V.fillStartMs, V.fillMs), scale: 1, rot: 0 }; }
     if (st === 'leaf') { const pop = eo(seg(ms, 0, V.leafPopMs)), se = eo(seg(ms, V.leafPopMs, V.leafSettleMs)); return { lift: 0, fill: seg(ms, 0, V.leafFillMs), scale: 1 + (V.leafScalePeak - 1) * (pop - se), rot: -V.leafRotateDeg * (1 - eo(seg(ms, 0, V.leafPopMs + V.leafSettleMs))) }; }
     const pop = eo(seg(ms, 0, 120)), se = eo(seg(ms, 120, 160)); return { lift: 0, fill: 1, scale: 1 + 0.2 * (pop - se), rot: 0 };
   };
@@ -976,7 +971,7 @@ scenes['31-hero-title-collapse'] = () => {
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000) * (slowOn ? 0.2 : 1); last = now;
     if (!scrubbing && !sp.manual) {
-      if (tween) { const u = clamp((now - tween.t0) / tween.ms); sp.x = tween.from * (1 - u * u); sp.v = 0; if (u >= 1) tween = null; } else step(dt);
+      if (tween) { const u = clamp((now - tween.t0) / tween.ms); sp.x = tween.from * (1 - (1 - (1 - u) * (1 - u))); sp.v = 0; if (u >= 1) tween = null; } else step(dt);
       scrub.value = clamp(sp.x);
     }
     update(sp.x); out.textContent = 'p ' + sp.x.toFixed(3); requestAnimationFrame(frame);

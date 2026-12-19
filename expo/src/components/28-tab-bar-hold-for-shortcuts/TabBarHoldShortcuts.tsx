@@ -50,11 +50,11 @@ export function TabBarHoldShortcuts({
   useEffect(() => {
     if (menuTab !== null) {
       setShownTab(menuTab);
-      dim.value = withTiming(1, reduced ? calmTiming : { duration: values.blurDimMs, easing: Easing.linear });
+      dim.value = withTiming(1, reduced ? calmTiming : { duration: values.blurDimMs, easing: Easing.out(Easing.quad) });
       open.value = reduced ? withTiming(1, calmTiming) : withSpring(1, spring);
     } else {
-      dim.value = withTiming(0, reduced ? calmTiming : { duration: values.blurDimMs, easing: Easing.linear });
-      open.value = withTiming(0, reduced ? calmTiming : { duration: values.closeTweenMs, easing: Easing.in(Easing.quad) });
+      dim.value = withTiming(0, reduced ? calmTiming : { duration: values.blurDimMs, easing: Easing.out(Easing.quad) });
+      open.value = withTiming(0, reduced ? calmTiming : { duration: values.closeTweenMs, easing: Easing.out(Easing.quad) });
     }
   }, [menuTab]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -72,7 +72,7 @@ export function TabBarHoldShortcuts({
   const pressIn = (i: number) => {
     setPressed(i);
     ring.value = 0;
-    ring.value = withDelay(values.ringStartMs, withTiming(1, { duration: values.ringFillMs, easing: Easing.linear }));
+    ring.value = withDelay(values.ringStartMs, withTiming(1, { duration: values.ringFillMs, easing: Easing.out(Easing.quad) }));
   };
   const pressOut = () => { setPressed(null); cancelAnimation(ring); ring.value = 0; };
 

@@ -37,7 +37,6 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 
-html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
 body.mini{background:transparent}
 </style>
 <nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="18-tab-bar-selection.html">‹ NAV-05</a><span class=mid>NAV-06 · 9 of 27 · ← → keys</span><a class=next href="30-push-over-drawer.html">NAV-07 ›</a></nav>
@@ -51,5 +50,5 @@ body.mini{background:transparent}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Swipe back anywhere&quot; motion for the Lessons list to Lesson detail screen. A right drag anywhere on the detail goes back, vertical scrolling still works.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/23-swipe-back-anywhere/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "NAV-06", "id": "23-swipe-back-anywhere", "name": "Swipe back anywhere", "stage": "phone", "values": {"underlayParallax": 0.27, "underlayDim": 0.25, "underlayScale": 1.0, "followRatio": 1.0, "topCornerDp": 0, "shadowDp": 24, "shadowAlpha": 0.25, "spring": {"dampingRatio": 1.0, "stiffness": 400}, "intentSlopDp": 8, "intentRatio": 1.5, "dismiss": {"fractionThreshold": 0.5, "velocityDpPerSec": 800}}}</script><script src=/preview.js?v=167021dc></script>
+<script>window.SPEC={"code": "NAV-06", "id": "23-swipe-back-anywhere", "name": "Swipe back anywhere", "stage": "phone", "values": {"underlayParallax": 0.27, "underlayDim": 0.25, "underlayScale": 1.0, "followRatio": 1.0, "topCornerDp": 0, "shadowDp": 24, "shadowAlpha": 0.25, "spring": {"dampingRatio": 1.0, "stiffness": 400}, "intentSlopDp": 8, "intentRatio": 1.5, "dismiss": {"fractionThreshold": 0.5, "velocityDpPerSec": 800}}}</script><script src=/preview.js?v=d9596565></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

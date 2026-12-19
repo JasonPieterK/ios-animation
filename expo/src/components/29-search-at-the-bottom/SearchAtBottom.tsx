@@ -40,10 +40,10 @@ export function SearchAtBottom({ query, onQueryChange, results, onResult, childr
     const hideEvt = Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide";
     const move = (to: number, h: number) => {
       kb.value = reduced ? withTiming(h, calmTiming) : withSpring(h, spring);
-      progress.value = reduced ? withTiming(to, calmTiming) : to ? withSpring(to, spring) : withTiming(0, { duration: values.closeTweenMs, easing: Easing.in(Easing.quad) });
+      progress.value = reduced ? withTiming(to, calmTiming) : to ? withSpring(to, spring) : withTiming(0, { duration: values.closeTweenMs, easing: Easing.out(Easing.quad) });
     };
     const a = Keyboard.addListener(showEvt, (e: KeyboardEvent) => move(1, e.endCoordinates.height));
-    const b = Keyboard.addListener(hideEvt, () => { kb.value = withTiming(0, { duration: values.closeTweenMs, easing: Easing.in(Easing.quad) }); move(0, 0); });
+    const b = Keyboard.addListener(hideEvt, () => { kb.value = withTiming(0, { duration: values.closeTweenMs, easing: Easing.out(Easing.quad) }); move(0, 0); });
     return () => { a.remove(); b.remove(); };
   }, [reduced]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -96,7 +96,7 @@ function Row({ item, order, color, onPress }: { item: SearchResult; order: numbe
   const rise = useSharedValue(1);
   useEffect(() => {
     const delay = order * values.rowStaggerMs;
-    alpha.value = withDelay(delay, withTiming(1, reduced ? calmTiming : { duration: values.rowFadeMs }));
+    alpha.value = withDelay(delay, withTiming(1, reduced ? calmTiming : { duration: values.rowFadeMs, easing: Easing.out(Easing.quad) }));
     rise.value = reduced ? 0 : withDelay(delay, withTiming(0, { duration: values.rowRiseMs, easing: Easing.bezier(0, 0, 0.2, 1) }));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const style = useAnimatedStyle(() => ({ opacity: alpha.value, transform: [{ translateY: rise.value * values.rowRiseDp }] }));

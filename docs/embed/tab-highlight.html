@@ -37,7 +37,6 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 
-html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
 body.mini{background:transparent}
 </style>
 <nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="12-large-title-collapse.html">‹ NAV-04</a><span class=mid>NAV-05 · 8 of 27 · ← → keys</span><a class=next href="23-swipe-back-anywhere.html">NAV-06 ›</a></nav>
@@ -51,5 +50,5 @@ body.mini{background:transparent}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Tab highlight&quot; motion as the bottom navigation of the app with four tabs.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/18-tab-bar-selection/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "NAV-05", "id": "18-tab-bar-selection", "name": "Tab highlight", "stage": "phone", "values": {"barHeightDp": 49, "iconDp": 25, "indicatorWidthDp": 64, "indicatorHeightDp": 32, "unselectedAlpha": 0.45, "pressScale": 0.9, "spring": {"dampingRatio": 1.0, "stiffness": 600}, "bounceSpring": {"dampingRatio": 1.0, "stiffness": 500}, "pressSpring": {"dampingRatio": 1.0, "stiffness": 900}, "bounceScale": 1.0}}</script><script src=/preview.js?v=167021dc></script>
+<script>window.SPEC={"code": "NAV-05", "id": "18-tab-bar-selection", "name": "Tab highlight", "stage": "phone", "values": {"barHeightDp": 49, "iconDp": 25, "indicatorWidthDp": 64, "indicatorHeightDp": 32, "unselectedAlpha": 0.45, "pressScale": 0.9, "spring": {"dampingRatio": 1.0, "stiffness": 600}, "bounceSpring": {"dampingRatio": 1.0, "stiffness": 500}, "pressSpring": {"dampingRatio": 1.0, "stiffness": 900}, "bounceScale": 1.0}}</script><script src=/preview.js?v=d9596565></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

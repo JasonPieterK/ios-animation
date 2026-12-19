@@ -37,7 +37,6 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 
-html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
 body.mini{background:transparent}
 </style>
 <nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="25-tab-bar-grows-into-menu.html">‹ TAB-03</a><span class=mid>TAB-04 · 14 of 27 · ← → keys</span><a class=next href="27-tab-bar-animated-icons.html">TAB-05 ›</a></nav>
@@ -51,5 +50,5 @@ body.mini{background:transparent}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Swipe between tabs&quot; motion as the main screen. Pages swipe sideways and the floating bar&#x27;s capsule follows the swipe.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/26-tab-bar-swipe-between-tabs/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "TAB-04", "id": "26-tab-bar-swipe-between-tabs", "name": "Swipe between tabs", "stage": "phone", "values": {"pages": 4, "barHeightDp": 64, "barInsetDp": 24, "barBottomDp": 25, "capsuleWidthDp": 72, "capsuleHeightDp": 56, "pageInsetDp": 20, "iconDp": 20, "snapFraction": 0.5, "flingVelocityDpPerSec": 400, "spring": {"dampingRatio": 1.0, "stiffness": 400}}}</script><script src=/preview.js?v=167021dc></script>
+<script>window.SPEC={"code": "TAB-04", "id": "26-tab-bar-swipe-between-tabs", "name": "Swipe between tabs", "stage": "phone", "values": {"pages": 4, "barHeightDp": 64, "barInsetDp": 24, "barBottomDp": 25, "capsuleWidthDp": 72, "capsuleHeightDp": 56, "pageInsetDp": 20, "iconDp": 20, "snapFraction": 0.5, "flingVelocityDpPerSec": 400, "spring": {"dampingRatio": 1.0, "stiffness": 400}}}</script><script src=/preview.js?v=d9596565></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>

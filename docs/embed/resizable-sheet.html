@@ -37,7 +37,6 @@ body.mini.bare{align-items:center;min-height:100vh;background:var(--paper)}body.
 body.mini:not(.bare){padding:14px!important}
 @media (max-width:860px){body{flex-direction:column;align-items:center}#side{width:393px}}
 
-html[data-theme=dark]{--paper:#121212;--black:#EDE8DB;--white:#1d1d1d;color-scheme:dark}html[data-theme=dark] body{color:var(--black)}html[data-theme=dark] p{color:#bbb}html[data-theme=dark] button.p:not(.g){color:#fff}html[data-theme=dark] .chip{color:#111}html[data-theme=dark] pre{color:var(--black)}
 body.mini{background:transparent}
 </style>
 <nav id=nav><a class=all href=index.html>☰ All</a><a class=prev href="04-docked-sheet-full-height.html">‹ SHT-03</a><span class=mid>SHT-04 · 3 of 27 · ← → keys</span><a class=next href="05-push-navigation-slide.html">NAV-01 ›</a></nav>
@@ -51,5 +50,5 @@ body.mini{background:transparent}
 <div class=hint><b>Prompt for your agent</b><pre id=prompt>Build the &quot;Resizable sheet&quot; motion for the order details panel, opening at medium and expandable to large.</pre><button class="p g" id=copyprompt>Copy prompt</button><div class=spec>Spec: animations/19-sheet-detents/SPEC.md</div></div>
 <details><summary>Tune values</summary><div id=params></div><button class="p g" id=copy style="margin-top:8px">Copy values JSON</button></details>
 </div>
-<script>window.SPEC={"code": "SHT-04", "id": "19-sheet-detents", "name": "Resizable sheet", "stage": "phone", "values": {"mediumFraction": 0.5, "largeTopGapDp": 54, "grabberWidthDp": 36, "grabberHeightDp": 5, "grabberTopDp": 5, "sheetCornerDp": 38, "backgroundScale": 0.92, "backgroundCornerDp": 12, "scrimAlpha": 0.2, "flingVelocityDpPerSec": 800, "projectionMs": 150, "spring": {"dampingRatio": 1.0, "stiffness": 400}}}</script><script src=/preview.js?v=167021dc></script>
+<script>window.SPEC={"code": "SHT-04", "id": "19-sheet-detents", "name": "Resizable sheet", "stage": "phone", "values": {"mediumFraction": 0.5, "largeTopGapDp": 54, "grabberWidthDp": 36, "grabberHeightDp": 5, "grabberTopDp": 5, "sheetCornerDp": 38, "backgroundScale": 0.92, "backgroundCornerDp": 12, "scrimAlpha": 0.2, "flingVelocityDpPerSec": 800, "projectionMs": 150, "spring": {"dampingRatio": 1.0, "stiffness": 400}}}</script><script src=/preview.js?v=d9596565></script>
 <script>addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const a=document.querySelector(e.key==='ArrowLeft'?'#nav .prev':e.key==='ArrowRight'?'#nav .next':'#none');if(a&&a.href)location.href=a.href})</script>
