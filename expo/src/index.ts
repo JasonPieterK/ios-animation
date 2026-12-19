@@ -11,6 +11,7 @@ export * as SidebarScaledCardValues from "./components/08-sidebar-scaled-card/va
 export * as LargeTitleCollapseValues from "./components/12-large-title-collapse/values";
 export * as TabBarSelectionValues from "./components/18-tab-bar-selection/values";
 export * as SwipeBackAnywhereValues from "./components/23-swipe-back-anywhere/values";
+export * as PushOverDrawerValues from "./components/30-push-over-drawer/values";
 export * as HeroTitleCollapseValues from "./components/31-hero-title-collapse/values";
 export * as TabBarShrinkValues from "./components/22-tab-bar-shrink-on-scroll/values";
 export * as TabBarGrowsIntoMenuValues from "./components/25-tab-bar-grows-into-menu/values";

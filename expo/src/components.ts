@@ -8,6 +8,7 @@ export * from "./components/08-sidebar-scaled-card/SidebarScaledCard";
 export * from "./components/12-large-title-collapse/LargeTitleCollapse";
 export * from "./components/18-tab-bar-selection/TabBarSelection";
 export * from "./components/23-swipe-back-anywhere/SwipeBackAnywhere";
+export * from "./components/30-push-over-drawer/PushOverDrawer";
 export * from "./components/31-hero-title-collapse/HeroTitleCollapse";
 export * from "./components/22-tab-bar-shrink-on-scroll/TabBarShrink";
 export * from "./components/25-tab-bar-grows-into-menu/TabBarGrowsIntoMenu";

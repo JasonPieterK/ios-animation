@@ -9,6 +9,7 @@ export const animations = [
   { code: "NAV-04", name: "Big title", route: "12-large-title-collapse" },
   { code: "NAV-05", name: "Tab highlight", route: "18-tab-bar-selection" },
   { code: "NAV-06", name: "Swipe back anywhere", route: "23-swipe-back-anywhere" },
+  { code: "NAV-07", name: "Push drawer", route: "30-push-over-drawer" },
   { code: "NAV-08", name: "Hero title", route: "31-hero-title-collapse" },
   { code: "TAB-01", name: "Shrinking tab bar", route: "22-tab-bar-shrink-on-scroll" },
   { code: "TAB-03", name: "Tab bar with menu", route: "25-tab-bar-grows-into-menu" },
